@@ -1,4 +1,8 @@
-## moler (unreleased)
+## moler 4.14.0
+ * Deprecated ThreadedTerminal (#612)
+ * Device removing (#613)
+ * Test for io raw ssh (#614)
+ * Supported Python 3.10 or later (#617)
  * Python >= 3.10 is required, Python 3.15 added to supported versions
  * Removed dependencies: six, importlib-metadata, mock (unittest.mock is used)
  * Removed code for old, unsupported Pythons (below 3.10)
