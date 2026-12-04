@@ -30,7 +30,7 @@ class Free(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Free, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.options = options
         self._columns = None
 
@@ -58,7 +58,7 @@ class Free(GenericUnixCommand):
                 self._parse_row(line)
             except ParsingDone:
                 pass
-        return super(Free, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     #               total        used        free      shared  buff/cache   available
     _re_header = re.compile(r"^\s*total\s+used\s+free(\s+\S+)*\s*$")
