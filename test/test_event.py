@@ -6,7 +6,7 @@ Event is a type of ConnectionObserver.
 """
 
 __author__ = 'Michal Ernst, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2025, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'michal.ernst@nokia.com, marcin.usielski@nokia.com'
 
 import importlib
@@ -20,6 +20,18 @@ from moler.helpers import instance_id
 from moler.util.moler_test import MolerTest
 from moler.exceptions import MolerException
 from moler.exceptions import ResultAlreadySet
+
+# Timeout for events that are expected to finish quickly. Tests wait for the event (await_done), so a high value
+# does not slow them down, but it protects from flaky failures on loaded CI machines (e.g. macOS runners).
+_EVENT_TIMEOUT = 3.0
+
+
+def _wait_until(condition, deadline=2.0, poll=0.005):
+    """Poll condition until it is true; fail the test if it does not happen within the deadline."""
+    end_time = time.monotonic() + deadline
+    while not condition():
+        assert time.monotonic() < end_time, f"Condition {condition} not met within {deadline} sec."
+        time.sleep(poll)
 
 
 def test_event_has_means_to_retrieve_embedded_detect_pattern(lineevent_class):
@@ -99,8 +111,8 @@ def test_event_output_in_parts(buffer_connection):
     from moler.events.unix.wait4prompt import Wait4prompt
     outputs = ["ba", "sh\n"]
     event = Wait4prompt(connection=buffer_connection.moler_connection, prompt="bash", till_occurs_times=1)
-    event.start(timeout=0.4)
-    time.sleep(0.15)
+    event.start(timeout=_EVENT_TIMEOUT)  # generous timeout: this test is not about timeouts, slow CI must not break it
+    _wait_until(event.running)  # deterministic: feed the data only when the event is really running
     for output in outputs:
         buffer_connection.moler_connection.data_received(output.encode("utf-8"), datetime.datetime.now())
 
@@ -114,7 +126,7 @@ def test_event_whole_output(buffer_connection):
     from moler.events.unix.wait4prompt import Wait4prompt
     output = "bash\n"
     event = Wait4prompt(connection=buffer_connection.moler_connection, prompt="bash", till_occurs_times=1)
-    event.start(timeout=0.1)
+    event.start(timeout=_EVENT_TIMEOUT)
     buffer_connection.moler_connection.data_received(output.encode("utf-8"), datetime.datetime.now())
     event.await_done()
     assert event.done() is True
@@ -125,7 +137,7 @@ def test_event_get_last_occurrence(buffer_connection):
     output = "bash\n"
     dict_output = {'line': u'bash', 'matched': u'bash', 'named_groups': {}, 'groups': (), 'time': 0}
     event = Wait4prompt(connection=buffer_connection.moler_connection, prompt="bash", till_occurs_times=1)
-    event.start(timeout=0.2)
+    event.start(timeout=_EVENT_TIMEOUT)
     buffer_connection.moler_connection.data_received(output.encode("utf-8"), datetime.datetime.now())
     event.await_done()
     occurrence = event.get_last_occurrence()
@@ -149,7 +161,7 @@ def test_event_unicode_error(buffer_connection):
                 raise exc
             super(Wait4promptUnicodeError, self).on_new_line(line, is_full_line)
 
-    timeout = 0.3
+    timeout = _EVENT_TIMEOUT
     output = "bash\n"
     dict_output = {'line': u'abcbash', 'matched': u'bash', 'named_groups': {}, 'groups': (), 'time': 0}
     event = Wait4promptUnicodeError(connection=buffer_connection.moler_connection, prompt="bash", till_occurs_times=1)
