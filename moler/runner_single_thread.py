@@ -43,7 +43,9 @@ class RunnerSingleThread(ConnectionObserverRunner):
             name=f"RunnerSingle-{RunnerSingleThread._th_nr}",
         )
         RunnerSingleThread._th_nr += 1
-        self._connection_observer_lock = threading.Lock()
+        # RLock (not Lock): garbage collector may run __del__ of an object in the thread that already holds the lock
+        # and that __del__ may check the runner (is_connection_observer_running). Lock would deadlock then.
+        self._connection_observer_lock = threading.RLock()
         self._loop_thread.daemon = True
         self._loop_thread.start()
 
