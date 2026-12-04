@@ -20,7 +20,7 @@ remote_files = ls_cmd()                         # foreground "run in the meantim
 file_info = remote_files['files']['readme.txt']
 print("readme.txt file: owner={fi[owner]}, size={fi[size_bytes]}".format(fi=file_info))
 
-ping_stats = ping_cmd.await_done(timeout=6)     # await background command
+ping_stats = ping_cmd.await_done(timeout=10)    # await background command (ping -w 6 needs ~6 s)
 print("ping {}: {}={}, {}={} [{}]".format(host,'packet_loss',
                                           ping_stats['packet_loss'],
                                           'time_avg',
