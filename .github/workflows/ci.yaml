@@ -1,6 +1,13 @@
 name: Python CI
 
-on: [push]
+on:
+  push:
+    # Pushes to other branches are covered by the pull_request trigger below,
+    # so that CI runs only once for a branch with an open PR.
+    branches:
+      - main
+      - 'ver*'
+  pull_request:
 
 jobs:
   test:
