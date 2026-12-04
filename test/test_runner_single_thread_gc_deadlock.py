@@ -3,7 +3,7 @@
 Regression tests for deadlock of RunnerSingleThread caused by garbage collector.
 
 The garbage collector may run __del__ of a device in any thread at any moment, also in the thread that holds the lock
-of the runner (for example when a new Thread object is created inside RunnerSingleThread._add_connection_observer).
+of the runner (any allocation made under the lock in RunnerSingleThread may trigger the garbage collector).
 Then __del__ must neither block on the lock nor wait for the runner.
 """
 
@@ -42,18 +42,17 @@ class _FakePromptsEvent:
 
     def __init__(self, runner):
         self.runner = runner
-        self.cancelled_called = False
-        self.callback_removed = False
+        self.calls = []
 
     def cancel(self):
-        self.cancelled_called = True
+        self.calls.append("cancel")
         return True
 
     def is_in_runner(self):
         return self.runner.is_connection_observer_running(self)
 
     def remove_event_occurred_callback(self):
-        self.callback_removed = True
+        self.calls.append("remove_event_occurred_callback")
 
 
 def test_runner_lock_can_be_taken_again_by_the_same_thread():
@@ -76,12 +75,12 @@ def test_device_del_does_not_block_when_runner_lock_is_held_by_the_same_thread()
         device._prompts_event = event
 
         def check():
-            with runner._connection_observer_lock:  # like GC triggered inside RunnerSingleThread._add_connection_observer
+            with runner._connection_observer_lock:  # like GC triggered while the runner holds its lock
                 device.__del__()
 
         _run_in_thread(check)
-        assert event.cancelled_called is True
-        assert event.callback_removed is True
+        # Callback must be detached before cancel, so it is never called on the device being finalized.
+        assert event.calls == ["remove_event_occurred_callback", "cancel"]
         assert device._prompts_event is None
     finally:
         runner.shutdown()
@@ -90,14 +89,31 @@ def test_device_del_does_not_block_when_runner_lock_is_held_by_the_same_thread()
 def test_device_del_does_not_raise_for_not_initialized_device():
     device = UnixLocal.__new__(UnixLocal)
     device.__del__()
+    assert not hasattr(device, "_prompts_event")
+
+
+def test_device_del_is_idempotent():
+    runner = RunnerSingleThread()
+    try:
+        device = UnixLocal.__new__(UnixLocal)
+        event = _FakePromptsEvent(runner=runner)
+        device._prompts_event = event
+        device.__del__()
+        device.__del__()
+        assert event.calls == ["remove_event_occurred_callback", "cancel"]
+        assert device._prompts_event is None
+    finally:
+        runner.shutdown()
 
 
 def test_garbage_collection_inside_runner_lock_does_not_deadlock():
     runner = RunnerSingleThread()
     try:
+        event = _FakePromptsEvent(runner=runner)
+
         def make_garbage_device():
             device = UnixLocal.__new__(UnixLocal)
-            device._prompts_event = _FakePromptsEvent(runner=runner)
+            device._prompts_event = event
             device._self_cycle = device  # reference cycle: only cyclic garbage collector can free it
 
         make_garbage_device()
@@ -107,5 +123,6 @@ def test_garbage_collection_inside_runner_lock_does_not_deadlock():
                 gc.collect()
 
         _run_in_thread(check)
+        assert event.calls == ["remove_event_occurred_callback", "cancel"]
     finally:
         runner.shutdown()

@@ -527,14 +527,14 @@ class TextualDevice(AbstractDevice):
 
     def __del__(self):
         # __del__ may be called by the garbage collector at any moment, also in the thread that holds a lock of the
-        # runner (e.g. while a new thread object is created inside RunnerSingleThread._add_connection_observer). So it
-        # must never wait for the runner (no is_in_runner(), no sleeping). It only marks the prompts event as done.
+        # runner (any allocation made under the lock in RunnerSingleThread may trigger it). So it must never wait for
+        # the runner (no is_in_runner(), no sleeping). It only detaches the callback and marks the prompts event as done.
         try:
             event = self._prompts_event
             if event is not None:
                 self._prompts_event = None
-                event.cancel()
                 event.remove_event_occurred_callback()
+                event.cancel()
         except Exception:  # pylint: disable=broad-except
             pass
 
