@@ -526,7 +526,17 @@ class TextualDevice(AbstractDevice):
         return cls(io_connection=io_conn)
 
     def __del__(self):
-        self._stop_prompts_observers()
+        # __del__ may be called by the garbage collector at any moment, also in the thread that holds a lock of the
+        # runner (any allocation made under the lock in RunnerSingleThread may trigger it). So it must never wait for
+        # the runner (no is_in_runner(), no sleeping). It only detaches the callback and marks the prompts event as done.
+        try:
+            event = self._prompts_event
+            if event is not None:
+                self._prompts_event = None
+                event.remove_event_occurred_callback()
+                event.cancel()
+        except Exception:  # pylint: disable=broad-except
+            pass
 
     def _load_cmdnames_for_state(self, state):
         """
