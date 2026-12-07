@@ -220,6 +220,14 @@ moler.cmd.unix.find module
    :show-inheritance:
    :undoc-members:
 
+moler.cmd.unix.free module
+--------------------------
+
+.. automodule:: moler.cmd.unix.free
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 moler.cmd.unix.generictelnetssh module
 --------------------------------------
 
