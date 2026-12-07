@@ -67,7 +67,9 @@ class Ps(GenericUnixCommand):
         return super(Ps, self).on_new_line(line, is_full_line)
 
     # USER       PID    VSZ SZ  MEM   RSS COMMAND
-    _re_headers = re.compile(r"(?P<HEADERS>\s*(\S+)\s*)")
+    _re_headers = re.compile(
+        r"(?:^|\s)(PID|PPID|UID|USER|TTY|TIME|STAT|VSZ|RSS|CMD|COMMAND)(?:\s|$)"
+    )
 
     def _parse_headers(self, line):
         """
@@ -625,6 +627,27 @@ COMMAND_RESULT_aux = [
         "START": "Mar01",
         "TIME": "1:16",
         "COMMAND": "/sbin/init",
+    }
+]
+
+COMMAND_OUTPUT_noise_before_headers = """ps -ef
+bash: child setpgid (2407 to 2407): Operation not permitted
+  UID   PID  PPID   C STIME   TTY           TIME CMD
+    0     1     0   0  8:04AM ??         0:07.74 /sbin/launchd
+client@server>"""
+
+COMMAND_KWARGS_noise_before_headers = {"options": "-ef"}
+
+COMMAND_RESULT_noise_before_headers = [
+    {
+        "UID": 0,
+        "PID": 1,
+        "PPID": 0,
+        "C": 0,
+        "STIME": "8:04AM",
+        "TTY": "??",
+        "TIME": "0:07.74",
+        "CMD": "/sbin/launchd",
     }
 ]
 
