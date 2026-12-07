@@ -1,4 +1,4 @@
-[![image](https://img.shields.io/badge/pypi-v4.14.0-blue.svg)](https://pypi.org/project/moler/)
+[![image](https://img.shields.io/badge/pypi-v4.15.0-blue.svg)](https://pypi.org/project/moler/)
 [![image](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue.svg)](https://pypi.org/project/moler/)
 [![Build Status](https://github.com/nokia/moler/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/nokia/moler/actions)
 [![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://github.com/nokia/moler/blob/main/LICENSE)
@@ -198,6 +198,8 @@ Runnable scripts live in the [`examples`](https://github.com/nokia/moler/tree/ma
 
 # What's new
 
+* **4.15** - new `free` command for Unix (current and older `procps` output, `-w`, `-t`, `-h`).
+  Fixed a possible deadlock when the garbage collector destroys a device while the runner is busy.
 * **4.14** - Python 3.10+ is required (3.15 is supported); `six`, `importlib-metadata` and `mock` are no longer
   dependencies. `ThreadedTerminal` (forkpty) is deprecated in favor of `ThreadedTerminalNoFork`.
   Devices can be removed: `DeviceFactory.remove_device()`.

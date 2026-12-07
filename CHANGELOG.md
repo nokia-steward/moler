@@ -1,3 +1,10 @@
+## moler 4.15.0
+ * CI fix for forks (#620)
+ * Docs enhancement (#621)
+ * Possible deadlock in device __del__ (#622)
+ * test_event.py fix (#623)
+ * Add parser for the free command (#619)
+
 ## moler 4.14.0
  * Deprecated ThreadedTerminal (#612)
  * Device removing (#613)
