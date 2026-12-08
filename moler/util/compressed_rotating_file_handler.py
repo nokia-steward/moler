@@ -4,7 +4,7 @@ Compress logs after time rotation.
 """
 
 __author__ = 'Marcin Usielski, Shubham Padkonde'
-__copyright__ = 'Copyright (C) 2022, Nokia'
+__copyright__ = 'Copyright (C) 2022-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com, shubhampadkonde12@gmail.com'
 
 import subprocess

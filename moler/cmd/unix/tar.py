@@ -6,7 +6,7 @@ tar command module.
 from moler.cmd.unix.genericunix import GenericUnixCommand
 
 __author__ = 'Yang Snackwell'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'snackwell.yang@nokia-sbell.com'
 
 

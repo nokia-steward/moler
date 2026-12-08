@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = 'Aleksander Lagierski'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'aleksander.lagierski@nokia.com'
 
 from moler.cmd.unix.genericunix import GenericUnixCommand

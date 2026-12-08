@@ -4,7 +4,7 @@ LxcInfo command module.
 """
 
 __author__ = "Piotr Frydrych, Marcin Usielski"
-__copyright__ = "Copyright (C) 2019-2020, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "piotr.frydrych@nokia.com, marcin.usielski@nokia.com"
 
 

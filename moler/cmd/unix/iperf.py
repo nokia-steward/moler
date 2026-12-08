@@ -11,7 +11,7 @@ This command returned value requires additional parsing and doesn't provide fina
 """
 
 __author__ = "Adrianna Pienkowska"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "adrianna.pienkowska@nokia.com"
 
 

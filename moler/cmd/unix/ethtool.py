@@ -4,7 +4,7 @@ Ethtool command module.
 """
 
 __author__ = 'Julia Patacz, Tomasz Krol'
-__copyright__ = 'Copyright (C) 2018-2022, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'julia.patacz@nokia.com, tomasz.krol@nokia.com'
 
 import re

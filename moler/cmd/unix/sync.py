@@ -4,7 +4,7 @@ Sync command module.
 """
 
 __author__ = 'Julia Patacz, Bartosz Odziomek'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'julia.patacz@nokia.com, bartosz.odziomek@nokia.com'
 
 from moler.cmd.unix.genericunix import GenericUnixCommand

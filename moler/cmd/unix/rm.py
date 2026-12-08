@@ -4,7 +4,7 @@ Rm command module.
 """
 
 __author__ = 'Bartosz Odziomek, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2025, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'bartosz.odziomek@nokia.com, marcin.usielski@nokia.com'
 
 from moler.helpers import copy_list

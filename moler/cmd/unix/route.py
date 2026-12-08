@@ -4,7 +4,7 @@ Route command module.
 """
 
 __author__ = 'Julia Patacz'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'julia.patacz@nokia.com'
 
 import re

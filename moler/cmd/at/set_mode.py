@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Adam Klekowski'
-__copyright__ = 'Copyright (C) 2021, Nokia'
+__copyright__ = 'Copyright (C) 2021-2026, Nokia'
 __email__ = 'adam.klekowski@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand

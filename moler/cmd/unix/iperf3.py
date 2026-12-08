@@ -14,7 +14,7 @@ Important changes (in comparison to Iperf2) to note:
 """
 
 __author__ = "Kacper Kozik,Marcin Usielski"
-__copyright__ = "Copyright (C) 2023-2024, Nokia"
+__copyright__ = "Copyright (C) 2023-2026, Nokia"
 __email__ = "kacper.kozik@nokia.com, marcin.usielski@nokia.com"
 
 

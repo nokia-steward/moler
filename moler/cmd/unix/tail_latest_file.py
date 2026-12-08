@@ -8,7 +8,7 @@ import time
 from moler.cmd.unix.genericunix import GenericUnixCommand
 
 __author__ = 'Tomasz Krol, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2020-2024, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'tomasz.krol@nokia.com, marcin.usielski@nokia.com'
 
 

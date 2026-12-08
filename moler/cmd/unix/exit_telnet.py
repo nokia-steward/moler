@@ -9,7 +9,7 @@ from moler.cmd.commandchangingprompt import CommandChangingPrompt
 from moler.exceptions import ParsingDone
 
 __author__ = 'Michal Ernst, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2019, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'michal.ernst@nokia.com, marcin.usielski@nokia.com'
 
 

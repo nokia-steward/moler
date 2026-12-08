@@ -4,7 +4,7 @@ LxcLs command module.
 """
 
 __author__ = "Agnieszka Bylica, Marcin Usielski"
-__copyright__ = "Copyright (C) 2019-2020, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "agnieszka.bylica@nokia.com, marcin.usielski@nokia.com"
 
 

@@ -9,7 +9,7 @@ from moler.cmd.unix.genericunix import GenericUnixCommand
 from moler.exceptions import ParsingDone
 
 __author__ = 'Sylwester Golonka, Michal Ernst'
-__copyright__ = 'Copyright (C) 2018-2019, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'sylwester.golonka@nokia.com, michal.ernst@nokia.com'
 
 

@@ -4,7 +4,7 @@ Hexdump command module.
 """
 
 __author__ = "Agnieszka Bylica", "Adrianna Pienkowska"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "agnieszka.bylica@nokia.com", "adrianna.pienkowska@nokia.com"
 
 import re

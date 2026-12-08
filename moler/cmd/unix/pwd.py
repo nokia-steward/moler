@@ -8,7 +8,7 @@ from moler.cmd.unix.genericunix import GenericUnixCommand
 from moler.exceptions import ParsingDone
 
 __author__ = 'Yang Snackwell, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2020, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'snackwell.yang@nokia-sbell.com, marcin.usielski@nokia.com'
 
 

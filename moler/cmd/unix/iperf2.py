@@ -17,7 +17,7 @@ Important changes:
 """
 
 __author__ = "Grzegorz Latuszek, Marcin Usielski"
-__copyright__ = "Copyright (C) 2019-2024, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "grzegorz.latuszek@nokia.com, marcin.usielski@nokia.com"
 
 

@@ -4,7 +4,7 @@ iptables command module.
 """
 
 __author__ = "Sylwester Golonka, Marcin Usielski"
-__copyright__ = "Copyright (C) 2018-2021, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "sylwester.golonka@nokia.com, marcin.usielski@nokia.com"
 
 import re

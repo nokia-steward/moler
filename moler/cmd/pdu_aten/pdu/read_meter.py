@@ -9,7 +9,7 @@ from moler.exceptions import ParsingDone
 from moler.util.converterhelper import ConverterHelper
 
 __author__ = 'Marcin Usielski'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com'
 
 

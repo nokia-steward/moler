@@ -4,7 +4,7 @@ Hostname command module.
 """
 
 __author__ = 'Cun Deng'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'cun.deng@nokia-sbell.com'
 
 import re

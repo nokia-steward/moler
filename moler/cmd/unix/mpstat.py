@@ -4,7 +4,7 @@ Mpstat command module.
 """
 
 __author__ = "Julia Patacz, Marcin Usielski, Michal Ernst"
-__copyright__ = "Copyright (C) 2018-2019, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "julia.patacz@nokia.com, marcin.usielski@nokia.com, michal.ernst@nokia.com"
 
 import re

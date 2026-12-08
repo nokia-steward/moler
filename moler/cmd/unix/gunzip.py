@@ -4,7 +4,7 @@ Gunzip command module.
 """
 
 __author__ = "Adrianna Pienkowska, Marcin Usielski"
-__copyright__ = "Copyright (C) 2018-2024, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "adrianna.pienkowska@nokia.com, marcin.usielski@nokia.com"
 
 import re

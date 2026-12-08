@@ -4,7 +4,7 @@ Juniper Generic module.
 """
 
 __author__ = 'Sylwester Golonka, Jakub Kupiec, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2019-2025, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'sylwester.golonka@nokia.com, jakub.kupiec@nokia.com, marcin.usielski@nokia.com'
 
 import logging

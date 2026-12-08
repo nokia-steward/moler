@@ -8,7 +8,7 @@ https://drive.google.com/file/d/1hnt_gnJT55Fr-aR4IhOX4HKuuLxWwhd_/view?pli=1
 """
 
 __author__ = 'Piotr Wojdan, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2024, Nokia'
+__copyright__ = 'Copyright (C) 2024-2026, Nokia'
 __email__ = 'piotr.wojdan@nokia.com, marcin.usielski@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand

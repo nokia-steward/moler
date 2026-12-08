@@ -4,7 +4,7 @@ Hciconfig command module.
 """
 
 __author__ = "Sylwester Golonka"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "sylwester.golonka@nokia.com"
 
 import re

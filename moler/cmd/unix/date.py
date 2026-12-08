@@ -4,7 +4,7 @@ Date command module.
 """
 
 __author__ = 'Tomasz Krol, Michal Ernst'
-__copyright__ = 'Copyright (C) 2018-2019, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'tomasz.krol@nokia.com, michal.ernst@nokia.com'
 
 import re

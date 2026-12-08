@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = "Mateusz Szczurek, Michal Ernst"
-__copyright__ = "Copyright (C) 2019, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "mateusz.m.szczurek@nokia.com, michal.ernst@nokia.com"
 
 import re

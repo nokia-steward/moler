@@ -3,7 +3,7 @@
 Testing of cd command.
 """
 __author__ = 'Michal Ernst'
-__copyright__ = 'Copyright (C) 2018-2020, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'michal.ernst@nokia.com'
 
 import pytest

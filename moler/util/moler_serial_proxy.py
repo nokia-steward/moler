@@ -1,3 +1,5 @@
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
+
 import serial
 import serial.threaded
 import threading

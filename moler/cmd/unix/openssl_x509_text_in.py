@@ -4,7 +4,7 @@ openssl_x509_text_in module.
 """
 
 __author__ = 'Marcin Szlapa, Tomasz Krol'
-__copyright__ = 'Copyright (C) 2019-2020, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'marcin.szlapa@nokia.com, tomasz.krol@nokia.com'
 
 import re

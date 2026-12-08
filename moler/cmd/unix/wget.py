@@ -3,7 +3,7 @@
 Wget command module.
 """
 __author__ = "Agnieszka Bylica, Michal Ernst"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "agnieszka.bylica@nokia.com, michal.ernst@nokia.com"
 
 import re

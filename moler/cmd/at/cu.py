@@ -4,7 +4,7 @@ Run cu -l /dev/ttyS{} -s 19200 command.
 """
 
 __author__ = 'Adam Klekowski'
-__copyright__ = 'Copyright (C) 2020-2021, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'adam.klekowski@nokia.com'
 
 import re

@@ -4,7 +4,7 @@ Whoami command module.
 """
 
 __author__ = 'Yeshu Yang'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'yeshu.yang@nokia-sbell.com'
 
 import re

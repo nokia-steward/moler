@@ -4,7 +4,7 @@ Nping command module.
 """
 
 __author__ = "Marcin Usielski"
-__copyright__ = "Copyright (C) 2021, Nokia"
+__copyright__ = "Copyright (C) 2021-2026, Nokia"
 __email__ = "marcin.usielski@nokia.com"
 
 import re

@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Jakub Kochaniak'
-__copyright__ = 'Copyright (C) 2023, Nokia'
+__copyright__ = 'Copyright (C) 2023-2026, Nokia'
 __email__ = 'jakub.kochaniak@nokia.com'
 
 import re

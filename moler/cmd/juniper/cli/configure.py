@@ -4,7 +4,7 @@ Configure command module.
 """
 
 __author__ = 'Sylwester Golonka'
-__copyright__ = 'Copyright (C) 2019, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'sylwester.golonka@nokia.com'
 
 from moler.cmd.juniper.genericjuniper import GenericJuniperCommand

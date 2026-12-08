@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 __author__ = "Dariusz Rosinski, Marcin Usielski"
-__copyright__ = "Copyright (C) 2018-2020, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "dariusz.rosinski@nokia.com, marcin.usielski@nokia.com"
 
 import re

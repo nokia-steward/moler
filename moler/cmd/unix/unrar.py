@@ -4,7 +4,7 @@ Unrar command module.
 """
 
 __author__ = 'Marcin Usielski'
-__copyright__ = 'Copyright (C) 2024, Nokia'
+__copyright__ = 'Copyright (C) 2024-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com'
 
 

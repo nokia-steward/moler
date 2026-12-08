@@ -8,7 +8,7 @@ from moler.exceptions import ParsingDone
 import re
 
 __author__ = 'Mateusz Szczurek, Sylwester Golonka'
-__copyright__ = 'Copyright (C) 2019, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'mateusz.m.szczurek@nokia.com, sylwester.golonka@nokia.com'
 
 

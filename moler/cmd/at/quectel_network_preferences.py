@@ -9,7 +9,7 @@ This is internal Quectel AT command
 """
 
 __author__ = 'Piotr Wojdan'
-__copyright__ = 'Copyright (C) 2023, Nokia'
+__copyright__ = 'Copyright (C) 2023-2026, Nokia'
 __email__ = 'piotr.wojdan@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand

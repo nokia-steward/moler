@@ -4,7 +4,7 @@ Top command module.
 """
 
 __author__ = "Adrianna Pienkowska, Michal Ernst, Marcin Usielski"
-__copyright__ = "Copyright (C) 2018-2020, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = (
     "adrianna.pienkowska@nokia.com, michal.ernst@nokia.com, marcin.usielski@nokia.com"
 )
