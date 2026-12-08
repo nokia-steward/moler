@@ -47,7 +47,7 @@ class AbstractMolerConnection:
         :param logger_name: take that logger from logging
         :param newline: new line character
         """
-        super(AbstractMolerConnection, self).__init__()
+        super().__init__()
         self.how2send = how2send or self._unknown_send
         self._encoder = encoder
         self._decoder = decoder

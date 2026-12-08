@@ -20,8 +20,8 @@ from moler.connection_observer import ConnectionObserver
 class NetworkToggleDetector(ConnectionObserver):
     def __init__(self, net_ip, detect_pattern, detected_status,
                  connection=None, runner=None):
-        super(NetworkToggleDetector, self).__init__(connection=connection,
-                                                    runner=runner)
+        super().__init__(connection=connection,
+                         runner=runner)
         self.net_ip = net_ip
         self.detect_pattern = detect_pattern
         self.detected_status = detected_status
@@ -45,11 +45,11 @@ class NetworkDownDetector(NetworkToggleDetector):
     def __init__(self, net_ip, connection=None, runner=None):
         detect_pattern = "Network is unreachable"
         detected_status = "is down"
-        super(NetworkDownDetector, self).__init__(net_ip,
-                                                  detect_pattern,
-                                                  detected_status,
-                                                  connection=connection,
-                                                  runner=runner)
+        super().__init__(net_ip,
+                         detect_pattern,
+                         detected_status,
+                         connection=connection,
+                         runner=runner)
 
 
 class NetworkUpDetector(NetworkToggleDetector):
@@ -61,8 +61,8 @@ class NetworkUpDetector(NetworkToggleDetector):
     def __init__(self, net_ip, connection=None, runner=None):
         detect_pattern = f"bytes from {net_ip}"
         detected_status = "is up"
-        super(NetworkUpDetector, self).__init__(net_ip,
-                                                detect_pattern,
-                                                detected_status,
-                                                connection=connection,
-                                                runner=runner)
+        super().__init__(net_ip,
+                         detect_pattern,
+                         detected_status,
+                         connection=connection,
+                         runner=runner)

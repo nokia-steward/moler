@@ -35,7 +35,7 @@ class GetProductInfo(GenericAtCommand):
 
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of GetProductInfo class"""
-        super(GetProductInfo, self).__init__(
+        super().__init__(
             connection,
             operation="execute",
             prompt=prompt,
@@ -73,7 +73,7 @@ class GetProductInfo(GenericAtCommand):
                 self._parse_product_information(line)
             except ParsingDone:
                 pass
-        return super(GetProductInfo, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Manufacturer: QUALCOMM INCORPORATED
     _re_product_information = re.compile(

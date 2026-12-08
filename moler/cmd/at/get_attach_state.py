@@ -27,8 +27,8 @@ class GetAttachState(GenericAtCommand):
     """
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of GetAttachState class"""
-        super(GetAttachState, self).__init__(connection, operation="read", prompt=prompt,
-                                             newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="read", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
 
     def build_command_string(self):
         return "AT+CGATT?"
@@ -51,7 +51,7 @@ class GetAttachState(GenericAtCommand):
                 self._parse_attach_state(line)
             except ParsingDone:
                 pass
-        return super(GetAttachState, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_attach_state = re.compile(r'^\s*\+CGATT:\s*(?P<state_code>[01])\s*$')
     _states = {0: "detached", 1: "attached"}

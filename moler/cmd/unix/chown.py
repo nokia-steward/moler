@@ -14,7 +14,7 @@ from moler.exceptions import ParsingDone
 
 class Chown(GenericUnixCommand):
     def __init__(self, connection, param, filename, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Chown, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.param = param
         self.filename = filename
         self.options = options
@@ -33,7 +33,7 @@ class Chown(GenericUnixCommand):
                 self._parse_error(line)
             except ParsingDone:
                 pass
-        return super(Chown, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _reg_fail = re.compile(
         r'chown: missing operand after\s(?P<FILENAME>.*)'

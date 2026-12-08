@@ -57,7 +57,7 @@ class FibocomGetCellInfo(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(FibocomGetCellInfo, self).__init__(
+        super().__init__(
             connection,
             operation="execute",
             prompt=prompt,
@@ -102,7 +102,7 @@ class FibocomGetCellInfo(GenericAtCommand):
                 self._parse_raw_data(line)
             except ParsingDone:
                 pass
-        return super(FibocomGetCellInfo, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # <technology> <detected_as=service|neighbor> cell:
     _re_service_cell_technology = re.compile(

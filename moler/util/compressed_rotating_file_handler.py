@@ -20,14 +20,14 @@ class CompressedRotatingFileHandler(RotatingFileHandler):
                  *args, **kwargs):
         self.compress_command = compress_command
         self.compressed_file_extension = compressed_file_extension
-        super(CompressedRotatingFileHandler, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
     def rotate(self, source, dest):
-        super(CompressedRotatingFileHandler, self).rotate(source, dest)
+        super().rotate(source, dest)
         self._compress_file(filename=dest)
 
     def close(self):
-        super(CompressedRotatingFileHandler, self).close()
+        super().close()
         self._compress_file(filename=self.baseFilename)
 
     def _compress_file(self, filename):

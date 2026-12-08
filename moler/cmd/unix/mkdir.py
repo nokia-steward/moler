@@ -14,7 +14,7 @@ import re
 
 class Mkdir(GenericUnixCommand):
     def __init__(self, connection, path, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Mkdir, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.path = path
         self.options = options
         self.ret_required = False
@@ -33,7 +33,7 @@ class Mkdir(GenericUnixCommand):
                 self._parse_error(line)
             except ParsingDone:
                 pass
-        return super(Mkdir, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_parse_error = re.compile(r'mkdir:\scannot\screate\sdirectory\s(?P<PATH>.*):\s(?P<ERROR>.*)')
 

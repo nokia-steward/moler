@@ -27,8 +27,8 @@ class OpensslX509TextIn(GenericUnixCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(OpensslX509TextIn, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                                runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.path = path
         self._string_output = ""
 
@@ -56,7 +56,7 @@ class OpensslX509TextIn(GenericUnixCommand):
                 self._convert_string_output(line)
             except ParsingDone:
                 pass
-        return super(OpensslX509TextIn, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _add_line_to_string_output(self, line):
         """

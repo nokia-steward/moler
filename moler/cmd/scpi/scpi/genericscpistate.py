@@ -22,5 +22,5 @@ class GenericScpiState(DefaultGeneric, metaclass=abc.ABCMeta):
         :param runner: runner to run command.
         """
 
-        super(GenericScpiState, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                               runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)

@@ -27,6 +27,6 @@ class GenericPdu(GenericPduAten, metaclass=abc.ABCMeta):
         :param newline_chars:  new line chars on device (a list).
         :param runner: runner to run command.
         """
-        super(GenericPdu, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                         runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.re_fail = re.compile(r_cmd_failure_cause_alternatives, re.IGNORECASE)

@@ -28,7 +28,7 @@ class Mpstat(GenericUnixCommand):
         :param newline_chars: characters to split lines.
         :param runner: Runner to run command.
         """
-        super(Mpstat, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -63,7 +63,7 @@ class Mpstat(GenericUnixCommand):
                 self._parse_line(line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Mpstat, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # 08:27:55     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest   %idle
     _re_headers = re.compile(

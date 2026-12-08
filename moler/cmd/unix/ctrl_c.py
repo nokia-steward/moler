@@ -33,13 +33,13 @@ class CtrlC(CommandChangingPrompt):
         :param prompt_after_login: prompt after login before send export PS1. If you do not change prompt exporting PS1
           then leave it None.
         """
-        super(CtrlC, self).__init__(connection=connection, prompt=prompt, expected_prompt=expected_prompt,
-                                    newline_chars=newline_chars, runner=runner,
-                                    set_timeout=set_timeout, set_prompt=set_prompt,
-                                    target_newline=target_newline,
-                                    prompt_after_login=prompt_after_login,
-                                    allowed_newline_after_prompt=allowed_newline_after_prompt
-                                    )
+        super().__init__(connection=connection, prompt=prompt, expected_prompt=expected_prompt,
+                         newline_chars=newline_chars, runner=runner,
+                         set_timeout=set_timeout, set_prompt=set_prompt,
+                         target_newline=target_newline,
+                         prompt_after_login=prompt_after_login,
+                         allowed_newline_after_prompt=allowed_newline_after_prompt
+                         )
         self.ret_required = False
         self.break_on_timeout = False  # If True then Ctrl+c on timeout
         self.newline_after_command_string = False  # Do not send newline after command string

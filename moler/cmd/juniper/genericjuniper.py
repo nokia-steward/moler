@@ -24,5 +24,5 @@ class GenericJuniperCommand(CommandTextualGeneric, metaclass=abc.ABCMeta):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(GenericJuniperCommand, self).__init__(connection, prompt=prompt, newline_chars=newline_chars,
-                                                    runner=runner)
+        super().__init__(connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)

@@ -50,7 +50,7 @@ class MolerConnectionForSingleThreadRunner(ThreadedMolerConnection):
         If logger_name == "" - take logger "moler.connection.<name>"
         If logger_name is None - don't use logging
         """
-        super(MolerConnectionForSingleThreadRunner, self).__init__(
+        super().__init__(
             how2send,
             encoder,
             decoder,
@@ -68,7 +68,7 @@ class MolerConnectionForSingleThreadRunner(ThreadedMolerConnection):
         :return: None
         """
         self.get_runner()
-        super(MolerConnectionForSingleThreadRunner, self).open()
+        super().open()
 
     def get_runner(self):
         """
@@ -115,7 +115,7 @@ class MolerConnectionForSingleThreadRunner(ThreadedMolerConnection):
         :param recv_time: time of data really read form connection.
         :return None
         """
-        super(MolerConnectionForSingleThreadRunner, self).notify_observers(
+        super().notify_observers(
             data=data, recv_time=recv_time
         )
         for connection_observer in self._connection_observers:

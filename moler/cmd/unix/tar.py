@@ -13,7 +13,7 @@ __email__ = 'snackwell.yang@nokia-sbell.com'
 class Tar(GenericUnixCommand):
 
     def __init__(self, connection, options, file, prompt=None, newline_chars=None, runner=None):
-        super(Tar, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         # Parameters defined by calling the command
         self.options = options
         self.file = file

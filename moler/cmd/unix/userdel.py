@@ -24,7 +24,7 @@ class Userdel(GenericUnixCommand):
         options=None,
         user=None,
     ):
-        super(Userdel, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -51,7 +51,7 @@ class Userdel(GenericUnixCommand):
                 self._command_error(line)
             except ParsingDone:
                 pass
-        return super(Userdel, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_command_error = re.compile(r"userdel:\s(?P<ERROR>.*)", re.IGNORECASE)
     _re_wrong_syntax = re.compile(r"Usage:\s(?P<HELP_MSG>.*)", re.IGNORECASE)

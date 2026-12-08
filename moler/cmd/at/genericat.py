@@ -34,8 +34,8 @@ class GenericAtCommand(CommandTextualGeneric, metaclass=abc.ABCMeta):
         if prompt is None:
             prompt = self._re_default_at_prompt
         self.operation = operation  # for 'read' command ends with '?', for 'test' ends with '=?'
-        super(GenericAtCommand, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                               runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         if operation not in ["execute", "read", "test"]:
             raise CommandFailure(self, f"{operation} mode not supported")
         # TODO: do we have any way to stop AT cmd?
@@ -55,7 +55,7 @@ class GenericAtCommand(CommandTextualGeneric, metaclass=abc.ABCMeta):
                 self._parse_error_response(line)
             except ParsingDone:
                 pass
-        return super(GenericAtCommand, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _is_at_cmd_echo(self, line):
         return self._regex_helper.search_compiled(self._cmd_escaped, line)

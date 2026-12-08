@@ -75,7 +75,7 @@ class TextualDevice(AbstractDevice):
         :param lazy_cmds_events: set False to load all commands and events when device is initialized, set True to load
                         commands and events when they are required for the first time.
         """
-        super(TextualDevice, self).__init__()
+        super().__init__()
         if io_constructor_kwargs is None:
             io_constructor_kwargs = {}
         sm_params = copy_dict(sm_params, deep_copy=True)
@@ -271,7 +271,7 @@ class TextualDevice(AbstractDevice):
                 self._remove_neighbour_devices()
             finally:
                 try:
-                    super(TextualDevice, self).remove()
+                    super().remove()
                 finally:
                     self._log(level=logging.INFO, msg=f"Device '{self.name}' is closed.")
                     self._close_logger()

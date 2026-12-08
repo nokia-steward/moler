@@ -33,8 +33,8 @@ class GetCellId(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(GetCellId, self).__init__(connection, operation='execute', prompt=prompt,
-                                        newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
 
     def build_command_string(self):
         return "AT+CREG?"
@@ -58,7 +58,7 @@ class GetCellId(GenericAtCommand):
                 self._parse_cell_data(line)
             except ParsingDone:
                 pass
-        return super(GetCellId, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # +CREG: <raw_output>
     _re_raw_data = re.compile(r'^\s*\+CREG:\s(?P<raw_output>.*).*$')

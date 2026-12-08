@@ -32,7 +32,7 @@ class SevenZ(GenericUnixCommand):
         :param newline_chars: characters to split lines.
         :param runner: Runner to run command.
         """
-        super(SevenZ, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         # Parameters defined by calling the command
         self.options = options
         self.archive_file = archive_file
@@ -63,7 +63,7 @@ class SevenZ(GenericUnixCommand):
             pass  # line has been fully parsed by one of above parse-methods
         if is_full_line:
             self._all_sent = False
-        return super(SevenZ, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_error_line = re.compile(r'(?P<error>.*(: No more files|ERROR:).*)')
 

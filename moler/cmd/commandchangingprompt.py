@@ -36,8 +36,8 @@ class CommandChangingPrompt(CommandTextualGeneric, metaclass=abc.ABCMeta):
         :param prompt_after_login: prompt after login before send export PS1. If you do not change prompt exporting PS1
          then leave it None.
         """
-        super(CommandChangingPrompt, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                                    runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
 
         # Parameters defined by calling the command
         self._re_expected_prompt = CommandTextualGeneric._calculate_prompt(expected_prompt)  # Expected prompt on device
@@ -84,7 +84,7 @@ class CommandChangingPrompt(CommandTextualGeneric, metaclass=abc.ABCMeta):
 
         :return: A string representation of the CommandChangingPrompt object.
         """
-        base_str = super(CommandChangingPrompt, self).__str__()
+        base_str = super().__str__()
         expected_prompt = self._re_expected_prompt.pattern
         prompt_after_login = self._re_prompt_after_login.pattern
         # having expected prompt visible simplifies troubleshooting

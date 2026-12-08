@@ -26,7 +26,7 @@ class Tee(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Tee, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.path = path
         if isinstance(content, str):
@@ -57,7 +57,7 @@ class Tee(GenericUnixCommand):
         self._send_content_first_line()
         if is_full_line:
             self._send_one_line()
-        super(Tee, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     def _send_content_first_line(self):
         if not self._first_line_sent:

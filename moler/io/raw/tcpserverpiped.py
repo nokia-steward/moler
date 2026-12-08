@@ -58,7 +58,7 @@ class TcpServerPiped(Process):
     def __init__(self, host, port, pipe_in, buffer_size=1024, delay=0,
                  use_stderr_logger=False):
         """Create instance of TcpServerPiped"""
-        super(TcpServerPiped, self).__init__()
+        super().__init__()
         self.host = host
         self.port = port
         self.buffer_size = buffer_size

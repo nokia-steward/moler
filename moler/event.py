@@ -24,7 +24,7 @@ class Event(ConnectionObserver, metaclass=abc.ABCMeta):
         :param till_occurs_times: If -1 then infinite. If positive value match the number of times.
         :param runner: runner to run event.
         """
-        super(Event, self).__init__(connection=connection, runner=runner)
+        super().__init__(connection=connection, runner=runner)
         # By default events are infinite (100 years :-) so, they won't timeout since they are
         # mainly designed to catch something inside event_occurred(), notify interested parties and keep going.
         self.timeout = 60 * 60 * 24 * 356 * 100  # [sec]
@@ -48,7 +48,7 @@ class Event(ConnectionObserver, metaclass=abc.ABCMeta):
     def start(self, timeout: float = None, *args, **kwargs):
         """Start background execution of command."""
         self._validate_start(*args, **kwargs)
-        ret = super(Event, self).start(timeout, *args, **kwargs)
+        ret = super().start(timeout, *args, **kwargs)
         self.life_status._is_running = True  # pylint: disable=protected-access
         return ret
 

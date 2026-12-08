@@ -17,8 +17,8 @@ class Wait4prompt(Wait4):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(Wait4prompt, self).__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
-                                          detect_patterns=[prompt], match='any')
+        super().__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
+                         detect_patterns=[prompt], match='any')
 
 
 EVENT_OUTPUT = """

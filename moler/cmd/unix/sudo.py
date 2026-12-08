@@ -47,11 +47,11 @@ class Sudo(CommandChangingPrompt):
         """
         if expected_prompt is None or expected_prompt == '':
             expected_prompt = prompt
-        super(Sudo, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                   runner=runner, expected_prompt=expected_prompt, set_timeout=set_timeout,
-                                   set_prompt=set_prompt, target_newline=target_newline,
-                                   allowed_newline_after_prompt=allowed_newline_after_prompt,
-                                   prompt_after_login=prompt_after_login)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner, expected_prompt=expected_prompt, set_timeout=set_timeout,
+                         set_prompt=set_prompt, target_newline=target_newline,
+                         allowed_newline_after_prompt=allowed_newline_after_prompt,
+                         prompt_after_login=prompt_after_login)
 
         if isinstance(password, str):
             self.password = [password]
@@ -108,14 +108,14 @@ class Sudo(CommandChangingPrompt):
             self._line_for_sudo = True
         if is_full_line:
             self._sent_password = False
-        super(Sudo, self).on_new_line(line, is_full_line)
+        super().on_new_line(line, is_full_line)
 
     # pylint: disable=keyword-arg-before-vararg
     def start(self, timeout=None, *args, **kwargs):
         """Start background execution of connection-observer."""
         if timeout is not None:
             self.timeout_from_embedded_command = False
-        return super(Sudo, self).start(timeout=timeout, args=args, kwargs=kwargs)
+        return super().start(timeout=timeout, args=args, kwargs=kwargs)
 
     def _process_line_from_command(self, current_chunk, line, is_full_line):
         """
@@ -268,7 +268,7 @@ class Sudo(CommandChangingPrompt):
         :return: None
         :raises: CommandFailure if error in command settings.
         """
-        super(Sudo, self)._validate_start(*args, **kwargs)
+        super()._validate_start(*args, **kwargs)
         self._validate_passed_object_or_command_parameters()
         if self.cmd_object:
             self.ret_required = self.cmd_object.ret_required

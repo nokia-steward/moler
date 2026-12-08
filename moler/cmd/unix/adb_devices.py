@@ -29,7 +29,7 @@ class AdbDevices(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(AdbDevices, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -63,7 +63,7 @@ class AdbDevices(GenericUnixCommand):
                 self._device_2_elements(line)
             except ParsingDone:
                 pass
-        super(AdbDevices, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     # List of devices attached
     _re_ignore = re.compile(r"^\s*List of devices attached")

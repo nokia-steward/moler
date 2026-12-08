@@ -43,8 +43,8 @@ class FibocomIpPassThrough(GenericAtCommand):
         :param newline_chars: Newline characters to use for the command
         :param runner: Runner to use for the command
         """
-        super(FibocomIpPassThrough, self).__init__(connection, operation="execute", prompt=prompt,
-                                                   newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.state = int(state)
         self.conn_type = int(conn_type)
         self.mac = mac or ""

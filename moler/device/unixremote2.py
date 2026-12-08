@@ -119,11 +119,11 @@ class UnixRemote2(ProxyPc2):
                         commands and events when they are required for the first time.
         """
         initial_state = initial_state if initial_state is not None else UNIX_REMOTE
-        super(UnixRemote2, self).__init__(name=name, io_connection=io_connection,
-                                          io_type=io_type, variant=variant,
-                                          io_constructor_kwargs=io_constructor_kwargs,
-                                          sm_params=sm_params, initial_state=initial_state,
-                                          lazy_cmds_events=lazy_cmds_events)
+        super().__init__(name=name, io_connection=io_connection,
+                         io_type=io_type, variant=variant,
+                         io_constructor_kwargs=io_constructor_kwargs,
+                         sm_params=sm_params, initial_state=initial_state,
+                         lazy_cmds_events=lazy_cmds_events)
 
     @mark_to_call_base_class_method_with_same_name
     def _get_default_sm_configuration_with_proxy_pc(self):
@@ -380,7 +380,7 @@ class UnixRemote2(ProxyPc2):
         :return: None
         """
         if self._use_local_unix_state:
-            super(UnixRemote2, self).on_connection_made(connection)
+            super().on_connection_made(connection)
         elif self._use_proxy_pc:
             self._set_state(PROXY_PC)
             self._detect_after_open_prompt(self._set_after_open_prompt)
@@ -598,7 +598,7 @@ class UnixRemote2(ProxyPc2):
         :param sm_params: dict with parameters of state machine for device.
         :return: None
         """
-        super(UnixRemote2, self)._configure_state_machine(sm_params)
+        super()._configure_state_machine(sm_params)
         self._update_depending_on_ux_prompt()
         self._update_depending_on_proxy_prompt()
 
@@ -627,7 +627,7 @@ class UnixRemote2(ProxyPc2):
         :param observer: observer type, available: cmd, events
         :return: available cmds or events for specific device state.
         """
-        available = super(UnixRemote2, self)._get_packages_for_state(state, observer)
+        available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if (state == UNIX_REMOTE) or (state == UNIX_REMOTE_ROOT):

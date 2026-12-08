@@ -21,9 +21,9 @@ class Tail(Cat):
         :param runner: Runner to run command.
         :param failure_only_in_first_line: Set False to find errors in all lines, True otherwise.
         """
-        super(Tail, self).__init__(connection=connection, path=path, options=options, prompt=prompt,
-                                   newline_chars=newline_chars, runner=runner,
-                                   failure_only_in_first_line=failure_only_in_first_line)
+        super().__init__(connection=connection, path=path, options=options, prompt=prompt,
+                         newline_chars=newline_chars, runner=runner,
+                         failure_only_in_first_line=failure_only_in_first_line)
 
     def build_command_string(self):
         """

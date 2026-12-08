@@ -29,8 +29,8 @@ class SetApn(GenericAtCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(SetApn, self).__init__(connection, operation='execute', prompt=prompt,
-                                     newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.apn_name = apn_name.strip('\"')
         self.context_identifier = context_identifier.strip('\"')
         self.pdp_type = pdp_type.strip('\"')

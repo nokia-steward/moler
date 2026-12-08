@@ -26,8 +26,8 @@ class TillDoneThread(threading.Thread):
         if name is None:
             name = f"TillDoneThread-{TillDoneThread._tdh_nr}"
             TillDoneThread._tdh_nr += 1
-        super(TillDoneThread, self).__init__(target=target, name=name,
-                                             kwargs=kwargs)
+        super().__init__(target=target, name=name,
+                         kwargs=kwargs)
         self.done_event = done_event
         self.daemon = True
 
@@ -37,4 +37,4 @@ class TillDoneThread(threading.Thread):
         Set event indicating "I'm done" before awaiting.
         """
         self.done_event.set()
-        super(TillDoneThread, self).join(timeout=timeout)
+        super().join(timeout=timeout)

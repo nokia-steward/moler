@@ -24,7 +24,7 @@ class Touch(GenericUnixCommand):
         :param runner: Runner to run command.
         :param options: Options of unix touch command
         """
-        super(Touch, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.options = options
         self.path = path

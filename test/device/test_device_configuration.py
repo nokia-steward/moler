@@ -764,11 +764,11 @@ class UnixLocalWithExtraParam(UnixLocal):
     def __init__(self, sm_params=None, name=None, io_connection=None, io_type=None, variant=None,
                  io_constructor_kwargs=None, initial_state=None, lazy_cmds_events=False, extra_param_name=None,
                  extra_param2=None):
-        super(UnixLocalWithExtraParam, self).__init__(sm_params=sm_params, name=name, io_connection=io_connection,
-                                                      io_type=io_type, variant=variant,
-                                                      io_constructor_kwargs=io_constructor_kwargs,
-                                                      initial_state=initial_state,
-                                                      lazy_cmds_events=lazy_cmds_events)
+        super().__init__(sm_params=sm_params, name=name, io_connection=io_connection,
+                         io_type=io_type, variant=variant,
+                         io_constructor_kwargs=io_constructor_kwargs,
+                         initial_state=initial_state,
+                         lazy_cmds_events=lazy_cmds_events)
         self.extra_value = extra_param_name
         self.extra_value2 = extra_param2
 

@@ -18,7 +18,7 @@ class Grep(GenericUnixCommand):
     def __init__(
         self, connection, options, prompt=None, newline_chars=None, runner=None
     ):
-        super(Grep, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -47,7 +47,7 @@ class Grep(GenericUnixCommand):
                 self._parse_lines(line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Grep, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _process_line(self, line, regexp, key_list):
         if self._regex_helper.search_compiled(regexp, line):

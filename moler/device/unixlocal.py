@@ -76,7 +76,7 @@ class UnixLocal(TextualDevice):
         self.pause_prompts_event_on_state_change: bool = False  # Set True to pause the prompt event when _execute_command_to_change_state is being called
         initial_state = initial_state if initial_state is not None else UnixLocal.unix_local
 
-        super(UnixLocal, self).__init__(
+        super().__init__(
             sm_params=sm_params,
             name=name,
             io_connection=io_connection,
@@ -92,7 +92,7 @@ class UnixLocal(TextualDevice):
         Create State Machine default configuration.
         :return: default sm configuration.
         """
-        config = super(UnixLocal, self)._get_default_sm_configuration()
+        config = super()._get_default_sm_configuration()
         default_config = {
             UnixLocal.connection_hops: {
                 UnixLocal.unix_local: {  # from
@@ -126,7 +126,7 @@ class UnixLocal(TextualDevice):
         Prepare transitions to change states.
         :return: None
         """
-        super(UnixLocal, self)._prepare_transitions()
+        super()._prepare_transitions()
 
         transitions = {
             UnixLocal.unix_local: {
@@ -153,7 +153,7 @@ class UnixLocal(TextualDevice):
         Prepare textual prompt for each state.
         :return: None
         """
-        super(UnixLocal, self)._prepare_state_prompts()
+        super()._prepare_state_prompts()
 
         state_prompts = {
             UnixLocal.unix_local: self._configurations[UnixLocal.connection_hops][
@@ -170,7 +170,7 @@ class UnixLocal(TextualDevice):
         Prepare newline char for each state.
         :return: None
         """
-        super(UnixLocal, self)._prepare_newline_chars()
+        super()._prepare_newline_chars()
 
         newline_chars = {
             UnixLocal.unix_local: self._configurations[UnixLocal.connection_hops][

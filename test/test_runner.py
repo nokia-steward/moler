@@ -165,7 +165,7 @@ def observer_runner():
 
 class NetworkDownDetector(ConnectionObserver):
     def __init__(self, connection=None, runner=None):
-        super(NetworkDownDetector, self).__init__(connection=connection, runner=runner)
+        super().__init__(connection=connection, runner=runner)
         self.all_data_received = []
 
     def data_received(self, data, recv_time):
@@ -194,7 +194,7 @@ class MyEvent(Event):
 
 class MyCommand(Command):
     def __init__(self, connection=None, runner=None):
-        super(MyCommand, self).__init__(connection=connection, runner=runner)
+        super().__init__(connection=connection, runner=runner)
         self.command_string = 'hi'
 
     def data_received(self, data, recv_time):

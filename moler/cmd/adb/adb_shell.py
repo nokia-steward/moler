@@ -48,11 +48,11 @@ class AdbShell(CommandChangingPrompt):
             if serial_number and (not set_prompt):
                 set_prompt = fr'export PS1="adb_shell@{serial_number} \$ "'
                 expected_prompt = re.compile(self.re_generated_prompt.format(serial_number))  # pylint: disable=consider-using-f-string
-        super(AdbShell, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                       runner=runner, expected_prompt=expected_prompt, set_timeout=set_timeout,
-                                       set_prompt=set_prompt, target_newline=target_newline,
-                                       allowed_newline_after_prompt=allowed_newline_after_prompt,
-                                       prompt_after_login=prompt_after_login)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner, expected_prompt=expected_prompt, set_timeout=set_timeout,
+                         set_prompt=set_prompt, target_newline=target_newline,
+                         allowed_newline_after_prompt=allowed_newline_after_prompt,
+                         prompt_after_login=prompt_after_login)
         self.serial_number = serial_number
         self.ret_required = False
         self.remove_all_known_special_chars_from_terminal_output = True
@@ -80,7 +80,7 @@ class AdbShell(CommandChangingPrompt):
             self._command_failure(line)
         except ParsingDone:
             pass
-        super(AdbShell, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     _re_command_fail = re.compile(f"{r_cmd_failure_cause_alternatives}|^error:", re.IGNORECASE)
 

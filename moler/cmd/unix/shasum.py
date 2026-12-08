@@ -33,7 +33,7 @@ class Shasum(GenericUnixCommand):
         :param newline_chars: characters to split lines.
         :param runner: Runner to run command.
         """
-        super(Shasum, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -69,7 +69,7 @@ class Shasum(GenericUnixCommand):
                 self._parse_sum(line)
             except ParsingDone:
                 pass
-        return super(Shasum, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_parse_sum = re.compile(r"(?P<SUM>[\da-f]+)\s+(?P<FILE>\S+)")
 

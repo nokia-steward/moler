@@ -28,8 +28,8 @@ class EnableEcho(GenericAtCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(EnableEcho, self).__init__(connection, operation="execute", prompt=prompt,
-                                         newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
 
     def build_command_string(self):

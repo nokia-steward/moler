@@ -21,7 +21,7 @@ class AdbForward(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(AdbForward, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -48,7 +48,7 @@ class AdbForward(GenericUnixCommand):
         if is_full_line:
             self.current_ret["LINES"].append(line)
 
-        super(AdbForward, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
 
 COMMAND_OUTPUT = """adb forward tcp:5678 localfilesystem:/dev/socket/adb_atci_socket

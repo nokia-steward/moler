@@ -42,7 +42,7 @@ def test_event_has_means_to_retrieve_embedded_detect_pattern(lineevent_class):
 def test_str_conversion_of_event_object():
     class Wait4(LineEvent):
         def __init__(self, connection=None):
-            super(Wait4, self).__init__(connection=connection, detect_patterns=['Connection close'])
+            super().__init__(connection=connection, detect_patterns=['Connection close'])
 
         def data_received(self, data, recv_time):
             pass  # not important now
@@ -152,14 +152,14 @@ def test_event_unicode_error(buffer_connection):
         def __init__(self, *args, **kwargs):
             self.raise_unicode = True
             self.nr = 0
-            super(Wait4promptUnicodeError, self).__init__(*args, **kwargs)
+            super().__init__(*args, **kwargs)
 
         def on_new_line(self, line, is_full_line):
             if self.raise_unicode:
                 self.nr += 1
                 exc = UnicodeDecodeError("utf-8", b'abcdef', 0, 1, "Unknown")
                 raise exc
-            super(Wait4promptUnicodeError, self).on_new_line(line, is_full_line)
+            super().on_new_line(line, is_full_line)
 
     timeout = _EVENT_TIMEOUT
     output = "bash\n"

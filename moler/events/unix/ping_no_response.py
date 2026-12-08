@@ -21,8 +21,8 @@ class PingNoResponse(GenericUnixLineEvent):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(PingNoResponse, self).__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
-                                             detect_patterns=[PingNoResponse._re_detect_pattern], match='any')
+        super().__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
+                         detect_patterns=[PingNoResponse._re_detect_pattern], match='any')
 
 
 EVENT_OUTPUT = """ute@SC5G-HUB-079:~$ ping -O 192.168.255.126

@@ -35,8 +35,8 @@ class QuectelNetworkPreferences(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(QuectelNetworkPreferences, self).__init__(connection, operation="execute", prompt=prompt,
-                                                        newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.config_option = config_option
         self.option_value = option_value

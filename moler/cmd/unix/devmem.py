@@ -30,7 +30,7 @@ class Devmem(GenericUnixCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(Devmem, self).__init__(connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.address = address
         self.value = value
         self.size = size
@@ -67,7 +67,7 @@ class Devmem(GenericUnixCommand):
                 self._parse_memory_value(line)
             except ParsingDone:
                 pass
-        return super(Devmem, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_memory_value = re.compile(r"(?P<VALUE>0x[\dABCDEF]+)")
 

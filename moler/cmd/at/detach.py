@@ -23,8 +23,8 @@ class Detach(GenericAtCommand):
     """
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of Detach class"""
-        super(Detach, self).__init__(connection, operation="execute", prompt=prompt,
-                                     newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
 
     def build_command_string(self):

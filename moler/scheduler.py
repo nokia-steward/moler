@@ -77,7 +77,7 @@ class Scheduler:
         with Scheduler._lock:
             if Scheduler._object:
                 raise WrongUsage("Scheduler object already created. Cannot create more than one instance.")
-            super(Scheduler, self).__init__()
+            super().__init__()
             self._scheduler_type = None
             self._scheduler = None
             self._swap_scheduler(scheduler_type)
@@ -138,7 +138,7 @@ class DecoratedCallable:
 class Job:
 
     def __init__(self, job):
-        super(Job, self).__init__()
+        super().__init__()
         self._job = job
 
     def start(self):
@@ -163,7 +163,7 @@ class MolerThreadScheduler(BackgroundScheduler):
     forwarding_handler = None
 
     def _configure(self, config):
-        super(MolerThreadScheduler, self)._configure(config)
+        super()._configure(config)
         if not MolerThreadScheduler.forwarding_handler:
             self._logger.propagate = False
             self._logger.setLevel(1)
@@ -175,7 +175,7 @@ class MolerAsyncioScheduler(AsyncIOScheduler):
     forwarding_handler = None
 
     def _configure(self, config):
-        super(MolerAsyncioScheduler, self)._configure(config)
+        super()._configure(config)
         if not MolerAsyncioScheduler.forwarding_handler:
             self._logger.propagate = False
             self._logger.setLevel(1)

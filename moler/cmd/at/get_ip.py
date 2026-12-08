@@ -35,7 +35,7 @@ class GetIp(GenericAtCommand):
         runner=None,
     ):
         """Create instance of GetIp class"""
-        super(GetIp, self).__init__(
+        super().__init__(
             connection,
             operation="execute",
             prompt=prompt,
@@ -67,7 +67,7 @@ class GetIp(GenericAtCommand):
                 self._parse_ip(line)
             except ParsingDone:
                 pass
-        return super(GetIp, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # +CGPADDR: 1,"40.1.1.105"
     _re_apn = re.compile(

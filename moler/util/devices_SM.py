@@ -306,7 +306,7 @@ class RemoteConnection(ThreadedFifoBuffer):
         self.input_bytes = None
         self.send_last_prompt_on_error = False
         self._last_prompt = "".encode("utf-8")
-        super(RemoteConnection, self).__init__(
+        super().__init__(
             moler_connection=moler_connection,
             echo=echo,
             name=name,

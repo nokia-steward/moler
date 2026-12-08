@@ -36,7 +36,7 @@ class Mount(GenericUnixCommand):
         :param newline_chars: newline chars to split the lines.
         :param runner: runner to run command.
         """
-        super(Mount, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -70,7 +70,7 @@ class Mount(GenericUnixCommand):
                 self._command_failure(line)
             except ParsingDone:
                 pass
-        return super(Mount, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _add_line_to_result(self, line):
         self.current_ret["RESULT"].append(line)

@@ -36,8 +36,8 @@ class SetCellIdGprs(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(SetCellIdGprs, self).__init__(connection, operation='execute', prompt=prompt,
-                                            newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.selected_mode = int(selected_mode)
         self.ret_required = False
 

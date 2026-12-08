@@ -23,7 +23,7 @@ class Iptables(GenericUnixCommand):
         newline_chars=None,
         runner=None,
     ):
-        super(Iptables, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -54,7 +54,7 @@ class Iptables(GenericUnixCommand):
                 self._parse_details(line)
             except ParsingDone:
                 pass
-        return super(Iptables, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Chain INPUT (policy DROP 0 packets, 0 bytes)
     _re_parse_chain = re.compile(

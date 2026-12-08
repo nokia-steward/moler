@@ -42,14 +42,14 @@ class Su(Sudo):
         :param cmd_params: params for cmd_class_name. If cmd_object is passed this parameter is ignored.
         """
 
-        super(Su, self).__init__(connection=connection, password=password, cmd_object=cmd_object,
-                                 cmd_class_name=cmd_class_name, cmd_params=cmd_params, prompt=prompt,
-                                 newline_chars=newline_chars, runner=runner, encrypt_password=encrypt_password,
-                                 expected_prompt=expected_prompt, set_timeout=set_timeout, set_prompt=set_prompt,
-                                 target_newline=target_newline,
-                                 allowed_newline_after_prompt=allowed_newline_after_prompt,
-                                 prompt_after_login=prompt_after_login,
-                                 repeat_password=repeat_password)
+        super().__init__(connection=connection, password=password, cmd_object=cmd_object,
+                         cmd_class_name=cmd_class_name, cmd_params=cmd_params, prompt=prompt,
+                         newline_chars=newline_chars, runner=runner, encrypt_password=encrypt_password,
+                         expected_prompt=expected_prompt, set_timeout=set_timeout, set_prompt=set_prompt,
+                         target_newline=target_newline,
+                         allowed_newline_after_prompt=allowed_newline_after_prompt,
+                         prompt_after_login=prompt_after_login,
+                         repeat_password=repeat_password)
 
         # Parameters defined by calling the command
         self.options = options

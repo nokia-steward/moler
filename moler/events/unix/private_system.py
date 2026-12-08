@@ -27,11 +27,11 @@ class PrivateSystem(GenericUnixLineEvent):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(PrivateSystem, self).__init__(connection=connection,
-                                            runner=runner,
-                                            till_occurs_times=till_occurs_times,
-                                            detect_patterns=PrivateSystem._re_warning,
-                                            match='all')
+        super().__init__(connection=connection,
+                         runner=runner,
+                         till_occurs_times=till_occurs_times,
+                         detect_patterns=PrivateSystem._re_warning,
+                         match='all')
 
         self.process_full_lines_only = True
 

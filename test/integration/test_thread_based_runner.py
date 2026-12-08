@@ -81,7 +81,7 @@ def observer_runner():
 
 class NetworkDownDetector(ConnectionObserver):
     def __init__(self, connection=None, runner=None):
-        super(NetworkDownDetector, self).__init__(connection=connection, runner=runner)
+        super().__init__(connection=connection, runner=runner)
         self.all_data_received = []
 
     def data_received(self, data, recv_time):

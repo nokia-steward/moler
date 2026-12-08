@@ -16,7 +16,7 @@ from moler.exceptions import ParsingDone
 class Tshark(GenericUnixCommand):
 
     def __init__(self, connection, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Tshark, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         # Parameters defined by calling the command
         self.options = options
         self.pckt_count = None
@@ -37,7 +37,7 @@ class Tshark(GenericUnixCommand):
                 self._parse_pckts_captured(line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Tshark, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # 1 0.000000000    127.0.0.1 → 127.0.0.1    ICMP 98 Echo (ping) request  id=0x693b, seq=48/12288, ttl=64
     _re_pckt_time_src_dst_proto_id_seq_ttl = re.compile(

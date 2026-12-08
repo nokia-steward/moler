@@ -69,11 +69,11 @@ class AdbRemote(UnixRemote):
                         commands and events when they are required for the first time.
         """
         initial_state = initial_state if initial_state is not None else AdbRemote.adb_shell
-        super(AdbRemote, self).__init__(name=name, io_connection=io_connection,
-                                        io_type=io_type, variant=variant,
-                                        io_constructor_kwargs=io_constructor_kwargs,
-                                        sm_params=sm_params, initial_state=initial_state,
-                                        lazy_cmds_events=lazy_cmds_events)
+        super().__init__(name=name, io_connection=io_connection,
+                         io_type=io_type, variant=variant,
+                         io_constructor_kwargs=io_constructor_kwargs,
+                         sm_params=sm_params, initial_state=initial_state,
+                         lazy_cmds_events=lazy_cmds_events)
 
     @mark_to_call_base_class_method_with_same_name
     def _get_default_sm_configuration_with_proxy_pc(self):
@@ -136,7 +136,7 @@ class AdbRemote(UnixRemote):
         """
         Overwrite prompts for some states to easily configure the SM.
         """
-        super(AdbRemote, self)._overwrite_prompts()
+        super()._overwrite_prompts()
         hops_config = self._configurations[AdbRemote.connection_hops]
         cfg_ux2adb = hops_config[AdbRemote.unix_remote][AdbRemote.adb_shell]
         cfg_adb2adbroot = hops_config[AdbRemote.adb_shell][AdbRemote.adb_shell_root]
@@ -349,7 +349,7 @@ class AdbRemote(UnixRemote):
         :param sm_params: dict with parameters of state machine for device.
         :return: None
         """
-        super(AdbRemote, self)._configure_state_machine(sm_params)
+        super()._configure_state_machine(sm_params)
 
         hops_config = self._configurations[AdbRemote.connection_hops]
 
@@ -382,7 +382,7 @@ class AdbRemote(UnixRemote):
         :param observer: observer type, available: cmd, events
         :return: available cmds or events for specific device state.
         """
-        available = super(AdbRemote, self)._get_packages_for_state(state, observer)
+        available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if (state == AdbRemote.adb_shell) or (state == AdbRemote.adb_shell_root):

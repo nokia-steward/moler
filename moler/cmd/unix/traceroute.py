@@ -33,7 +33,7 @@ class Traceroute(GenericUnixCommand):
         :param newline_chars: characters to split lines.
         :param runner: Runner to run command
         """
-        super(Traceroute, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -70,7 +70,7 @@ class Traceroute(GenericUnixCommand):
                 self._parse_asterisks(line=line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Traceroute, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     #  1  gateway (10.0.2.2)  0.222 ms  0.191 ms  0.176 ms
     _re_hop = re.compile(

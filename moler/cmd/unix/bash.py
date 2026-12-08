@@ -21,7 +21,7 @@ class Bash(GenericUnixCommand):
         :param runner: Runner to run command.
         :param bash: Command to send over connection to run bash.
         """
-        super(Bash, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.bash = bash
         self.ret_required = False
 

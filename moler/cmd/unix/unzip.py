@@ -36,7 +36,7 @@ class Unzip(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Unzip, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -85,7 +85,7 @@ class Unzip(GenericUnixCommand):
                 self._parse_v_option(line)
         except ParsingDone:
             pass  # line has been fully parsed by one of above parse-methods
-        return super(Unzip, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_info_output = re.compile(r"extracting:+\s*(?P<FILE_NAME>\S*)")
 

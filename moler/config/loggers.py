@@ -900,7 +900,7 @@ class RawTraceFormatter(RawDataFormatter):
 
     def format(self, record):
         """We want to see info about binary data log-record"""
-        raw_bytes = super(RawTraceFormatter, self).format(record)
+        raw_bytes = super().format(record)
         bytesize = len(raw_bytes)
         timestamp = self.date_formatter.format(record)
         direction = (
@@ -922,7 +922,7 @@ class RawTraceFormatter(RawDataFormatter):
 class RawFileHandler(logging.FileHandler):
     def __init__(self, *args, **kwargs):
         """RawFileHandler must use RawDataFormatter and level == RAW_DATA only"""
-        super(RawFileHandler, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._moler_owned = True
         raw_formatter = RawDataFormatter()
         self.setFormatter(raw_formatter)
@@ -982,7 +982,7 @@ class MultilineWithDirectionFormatter(logging.Formatter):
             fmt = "%(asctime)s.%(msecs)03d %(transfer_direction)s|%(message)s"
         else:  # message should be last part of format
             assert fmt.endswith("|%(message)s")
-        super(MultilineWithDirectionFormatter, self).__init__(fmt=fmt, datefmt=datefmt)
+        super().__init__(fmt=fmt, datefmt=datefmt)
 
     def format(self, record):
         if not hasattr(record, "transfer_direction"):
@@ -991,7 +991,7 @@ class MultilineWithDirectionFormatter(logging.Formatter):
             record.log_name = ""
 
         msg_lines = record.getMessage().splitlines(True)
-        base_output = super(MultilineWithDirectionFormatter, self).format(record)
+        base_output = super().format(record)
         out_lines = base_output.splitlines(True)
         output = out_lines[0]
 
@@ -1046,7 +1046,7 @@ class MolerMainMultilineWithDirectionFormatter(MultilineWithDirectionFormatter):
 
         record.msg = f"{record.log_name:<20}|{record.msg}"
 
-        return super(MolerMainMultilineWithDirectionFormatter, self).format(record)
+        return super().format(record)
 
     def _calculate_empty_prefix(self, message_first_line, output_first_line):
         prefix_len = output_first_line.index("|")

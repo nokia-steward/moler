@@ -33,7 +33,7 @@ class Command(ConnectionObserver, metaclass=ABCMeta):
         Create instance of Command class
         :param connection: connection used to start CMD and receive its output
         """
-        super(Command, self).__init__(connection=connection, runner=runner)
+        super().__init__(connection=connection, runner=runner)
         self.command_string: Optional[str] = None
         self.cmd_name: str = Command.observer_name
 
@@ -45,7 +45,7 @@ class Command(ConnectionObserver, metaclass=ABCMeta):
 
     def _validate_start(self, *args, **kwargs) -> None:
         # check base class invariants first
-        super(Command, self)._validate_start(*args, **kwargs)
+        super()._validate_start(*args, **kwargs)
         # then what is needed for command
         if self.command_string is None:
             # no chance to start CMD

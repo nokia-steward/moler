@@ -33,7 +33,7 @@ class Tcpdump(GenericUnixCommand):
         :param runner: Runner to run command.
         :param break_exec_regex: if set then if occurs in on_new_line then break_cmd will be called.
         """
-        super(Tcpdump, self).__init__(connection, prompt, newline_chars, runner)
+        super().__init__(connection, prompt, newline_chars, runner)
         # Parameters defined by calling the command
         self.options = options
         self.packets_counter = 0
@@ -73,7 +73,7 @@ class Tcpdump(GenericUnixCommand):
             except ParsingDone:
                 pass
 
-        return super(Tcpdump, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # listening on eth0, link-type EN10MB (Ethernet), capture size 262144 bytes
     _re_port_linktype_capture_size = re.compile(

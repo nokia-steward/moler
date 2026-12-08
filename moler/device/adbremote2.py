@@ -139,11 +139,11 @@ class AdbRemote2(UnixRemote2):
                         commands and events when they are required for the first time.
         """
         initial_state = initial_state if initial_state is not None else ADB_SHELL
-        super(AdbRemote2, self).__init__(name=name, io_connection=io_connection,
-                                         io_type=io_type, variant=variant,
-                                         io_constructor_kwargs=io_constructor_kwargs,
-                                         sm_params=sm_params, initial_state=initial_state,
-                                         lazy_cmds_events=lazy_cmds_events)
+        super().__init__(name=name, io_connection=io_connection,
+                         io_type=io_type, variant=variant,
+                         io_constructor_kwargs=io_constructor_kwargs,
+                         sm_params=sm_params, initial_state=initial_state,
+                         lazy_cmds_events=lazy_cmds_events)
 
     @mark_to_call_base_class_method_with_same_name
     def _get_default_sm_configuration_with_proxy_pc(self):
@@ -510,7 +510,7 @@ class AdbRemote2(UnixRemote2):
         :param sm_params: dict with parameters of state machine for device.
         :return: None
         """
-        super(AdbRemote2, self)._configure_state_machine(sm_params)
+        super()._configure_state_machine(sm_params)
         self._update_depending_on_adbshell_prompt()
 
     def _update_depending_on_ux_prompt(self):
@@ -546,7 +546,7 @@ class AdbRemote2(UnixRemote2):
         :param observer: observer type, available: cmd, events
         :return: available cmds or events for specific device state.
         """
-        available = super(AdbRemote2, self)._get_packages_for_state(state, observer)
+        available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if (state == ADB_SHELL) or (state == ADB_SHELL_ROOT):

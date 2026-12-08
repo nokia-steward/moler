@@ -22,8 +22,8 @@ class Read(GenericScpiState):
         :param newline_chars:  new line chars on device (a list).
         :param runner: runner to run command.
         """
-        super(Read, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                   runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
 
     def build_command_string(self):
         return "READ?"
@@ -36,7 +36,7 @@ class Read(GenericScpiState):
             if self._regex_helper.search_compiled(self._re_value, line):
                 self.current_ret['VALUE_RAW'] = self._regex_helper.group("VALUE")
                 self.current_ret['VALUE_FLOAT'] = float(self._regex_helper.group("VALUE"))
-        super(Read, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
 
 COMMAND_OUTPUT = """READ?

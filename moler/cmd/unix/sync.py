@@ -18,7 +18,7 @@ class Sync(GenericUnixCommand):
         :param newline_chars: characters to split lines.
         :param runner: Runner to run command
         """
-        super(Sync, self).__init__(connection, prompt, newline_chars, runner=runner)
+        super().__init__(connection, prompt, newline_chars, runner=runner)
         self.ret_required = False
 
     def build_command_string(self):

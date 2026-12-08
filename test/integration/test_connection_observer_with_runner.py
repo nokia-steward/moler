@@ -77,7 +77,7 @@ def test_connection_observer_behaves_like_future(net_down_detector_and_ping_outp
 
 class NetworkDownDetector(ConnectionObserver):
     def __init__(self, connection=None):
-        super(NetworkDownDetector, self).__init__(connection=connection)
+        super().__init__(connection=connection)
 
     def data_received(self, data, recv_time):
         """

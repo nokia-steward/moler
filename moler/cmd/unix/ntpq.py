@@ -17,7 +17,7 @@ class Ntpq(GenericUnixCommand):
     def __init__(
         self, connection, options=None, prompt=None, newline_chars=None, runner=None
     ):
-        super(Ntpq, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -39,7 +39,7 @@ class Ntpq(GenericUnixCommand):
                 self._parse_tab_details(line)
             except ParsingDone:
                 pass
-        return super(Ntpq, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_parse_tab_details = re.compile(r"(?P<VALUE>\S+)")
 

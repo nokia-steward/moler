@@ -28,7 +28,7 @@ class RunnerSingleThread(ConnectionObserverRunner):
     _th_nr = 1
 
     def __init__(self):
-        super(RunnerSingleThread, self).__init__()
+        super().__init__()
         self.logger = logging.getLogger("moler.runner.connection-runner")
         self._connections_observers = []
         self._copy_of_connections_observers = []

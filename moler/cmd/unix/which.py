@@ -24,7 +24,7 @@ class Which(GenericUnixCommand):
         newline_chars=None,
         runner=None,
     ):
-        super(Which, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -53,7 +53,7 @@ class Which(GenericUnixCommand):
                 self._parse_line(line)
             except ParsingDone:
                 pass
-        return super(Which, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _parse_line(self, line):
         if not self._compiled_regex:
@@ -78,7 +78,7 @@ class Which(GenericUnixCommand):
             self._result_set = True
 
     def _validate_start(self, *args, **kwargs):
-        super(Which, self)._validate_start(*args, **kwargs)
+        super()._validate_start(*args, **kwargs)
         # _validate_start is called before running command on connection, so we raise exception instead of setting it
         self._set_result()
 

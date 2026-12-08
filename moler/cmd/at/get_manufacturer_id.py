@@ -26,8 +26,8 @@ class GetManufacturerId(GenericAtCommand):
     """
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of GetManufacturerId class"""
-        super(GetManufacturerId, self).__init__(connection, operation='execute', prompt=prompt,
-                                                newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
 
     def build_command_string(self):
         return "AT+CGMI"
@@ -49,7 +49,7 @@ class GetManufacturerId(GenericAtCommand):
                 self._parse_manufacturer(line)
             except ParsingDone:
                 pass
-        return super(GetManufacturerId, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_manufacturer = re.compile(r'^\s*(?P<manufacturer>\S.*)\s*$')
 

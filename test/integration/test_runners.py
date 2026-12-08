@@ -755,7 +755,7 @@ def async_runner(request):
 
 class NetworkDownDetector(ConnectionObserver):
     def __init__(self, connection=None, runner=None):
-        super(NetworkDownDetector, self).__init__(connection=connection, runner=runner)
+        super().__init__(connection=connection, runner=runner)
         self.all_data_received = []
 
     def data_received(self, data, recv_time):
@@ -794,7 +794,7 @@ def failing_net_down_detector(fail_on_data, fail_by_raising, runner):
         def data_received(self, data, recv_time):
             if data == fail_on_data:
                 raise fail_by_raising
-            return super(FailingNetworkDownDetector, self).data_received(data, recv_time)
+            return super().data_received(data, recv_time)
 
     moler_conn = ThreadedMolerConnection()
     failing_detector = FailingNetworkDownDetector(connection=moler_conn, runner=runner)

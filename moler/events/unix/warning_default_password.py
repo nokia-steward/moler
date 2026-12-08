@@ -22,11 +22,11 @@ class WarningDefaultPassword(GenericUnixLineEvent):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(WarningDefaultPassword, self).__init__(connection=connection,
-                                                     runner=runner,
-                                                     till_occurs_times=till_occurs_times,
-                                                     detect_patterns=[WarningDefaultPassword._re_warning, ],
-                                                     match='any')
+        super().__init__(connection=connection,
+                         runner=runner,
+                         till_occurs_times=till_occurs_times,
+                         detect_patterns=[WarningDefaultPassword._re_warning, ],
+                         match='any')
 
         self.process_full_lines_only = True
 

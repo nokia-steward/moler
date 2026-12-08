@@ -43,8 +43,8 @@ class GetImei(GenericAtCommand):
 
         :param sn_type: "default", "imei", "imeisv", "svn"
         """
-        super(GetImei, self).__init__(connection, operation='execute', prompt=prompt,
-                                      newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.sn_type = sn_type
 
     _serial_variants = {"default": "AT+CGSN",
@@ -78,7 +78,7 @@ class GetImei(GenericAtCommand):
                 self._parse_imei(line)
             except ParsingDone:
                 pass
-        return super(GetImei, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_sn = re.compile(r'^\s*(?P<sn>\S.*)\s*$')
     _re_imei = re.compile(r'^\s*\+CGSN: "(?P<tac>\d{8})(?P<snr>\d{6})(?P<cd>\d{1})"\s*$')  # taken from standard
@@ -134,7 +134,7 @@ class GetImei(GenericAtCommand):
         """
         if self.sn_type == 'default':
             return 'imei' in self.current_ret
-        return super(GetImei, self).is_end_of_cmd_output(line)
+        return super().is_end_of_cmd_output(line)
 
 
 # -----------------------------------------------------------------------------

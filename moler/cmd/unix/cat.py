@@ -26,7 +26,7 @@ class Cat(GenericUnixCommand):
         :param runner: Runner to run command.
         :param failure_only_in_first_line: Set False to find errors in all lines, True otherwise.
         """
-        super(Cat, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.path = path
         self.options = options
         self.failure_only_in_first_line = failure_only_in_first_line
@@ -61,7 +61,7 @@ class Cat(GenericUnixCommand):
                 self._parse_line(line)
             except ParsingDone:
                 pass
-        return super(Cat, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # cat: moler.log: Permission denied
     _re_parse_error = re.compile(r'^.*:.*:\s*(No such file or directory|command not found|Permission denied|'
@@ -79,7 +79,7 @@ class Cat(GenericUnixCommand):
                 self._log(logging.WARNING, f"The exception ({exception}) is tried to be set but was ignored (requested).")
             self._exception_warn = True
             return
-        return super(Cat, self).set_exception(exception)
+        return super().set_exception(exception)
 
     def is_failure_indication(self, line, is_full_line):
         """

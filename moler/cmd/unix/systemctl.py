@@ -37,7 +37,7 @@ class Systemctl(Service):
         :param runner: Runner to run command.
         :param encrypt_password: If True then * will be in logs when password is sent, otherwise plain text.
         """
-        super(Systemctl, self).__init__(
+        super().__init__(
             connection=connection,
             options=options,
             prompt=prompt,
@@ -82,7 +82,7 @@ class Systemctl(Service):
             self._parse_line(line, is_full_line)
             self._parse_send_space_or_q(line)
 
-            return super(Systemctl, self).on_new_line(line, is_full_line)
+            return super().on_new_line(line, is_full_line)
         except ParsingDone:
             pass
         if is_full_line:

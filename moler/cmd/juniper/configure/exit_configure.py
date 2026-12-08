@@ -26,8 +26,8 @@ class ExitConfigure(GenericJuniperCommand):
         :param target_newline: newline chars on remote system where ssh connects
         :param runner: Runner to run command
         """
-        super(ExitConfigure, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                            runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.ret_required = False
         self.target_newline = target_newline
         # Parameters defined by calling the command

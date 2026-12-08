@@ -24,7 +24,7 @@ class Cd(GenericUnixCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(Cd, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
 
         # Parameters defined by calling the command
         self.path = path
@@ -58,7 +58,7 @@ class Cd(GenericUnixCommand):
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
         else:
-            super(Cd, self).on_new_line(line, is_full_line)
+            super().on_new_line(line, is_full_line)
 
     def _is_target_prompt(self, line):
         """

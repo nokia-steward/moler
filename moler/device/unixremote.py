@@ -100,7 +100,7 @@ class UnixRemote(ProxyPc):
         initial_state = (
             initial_state if initial_state is not None else UnixRemote.unix_remote
         )
-        super(UnixRemote, self).__init__(
+        super().__init__(
             name=name,
             io_connection=io_connection,
             io_type=io_type,
@@ -115,7 +115,7 @@ class UnixRemote(ProxyPc):
         """
         Overwrite prompts for some states to easily configure the SM.
         """
-        super(UnixRemote, self)._overwrite_prompts()
+        super()._overwrite_prompts()
         try:
             if self._use_proxy_pc:
                 self._configurations[UnixRemote.connection_hops][UnixRemote.unix_remote][UnixRemote.proxy_pc][
@@ -346,7 +346,7 @@ class UnixRemote(ProxyPc):
         :param observer: observer type, available: cmd, events
         :return: available cmds or events for specific device state.
         """
-        available = super(UnixRemote, self)._get_packages_for_state(state, observer)
+        available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if state == UnixRemote.unix_remote or state == UnixRemote.unix_remote_root:

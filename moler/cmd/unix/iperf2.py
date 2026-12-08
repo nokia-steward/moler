@@ -77,7 +77,7 @@ class Iperf2(GenericUnixCommand, Publisher):
         :param newline_chars: expected newline characters of iperf output
         :param runner: runner used for command
         """
-        super(Iperf2, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -97,7 +97,7 @@ class Iperf2(GenericUnixCommand, Publisher):
         self._output_parsed = False
 
     def __str__(self):
-        str_base_value = super(Iperf2, self).__str__()
+        str_base_value = super().__str__()
         str_value = f"{str_base_value[:-1]}, awaited_prompt='{self._re_prompt.pattern}')"
         return str_value
 
@@ -200,7 +200,7 @@ class Iperf2(GenericUnixCommand, Publisher):
                 self._parse_connection_headers(line)
             except ParsingDone:
                 pass
-        return super(Iperf2, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _process_line_from_command(self, current_chunk, line, is_full_line):
         decoded_line = self._decode_line(line=line)
@@ -246,10 +246,10 @@ class Iperf2(GenericUnixCommand, Publisher):
         if self.server:
             if self._has_all_reports():
                 self._stop_server()
-                return super(Iperf2, self).is_end_of_cmd_output(line)
+                return super().is_end_of_cmd_output(line)
             return False
         else:
-            return super(Iperf2, self).is_end_of_cmd_output(line)
+            return super().is_end_of_cmd_output(line)
 
     def on_inactivity(self):
         """
@@ -645,7 +645,7 @@ class Iperf2(GenericUnixCommand, Publisher):
                 return was_version
             else:
                 self._output_parsed = True  # we don't exepect any specific data for this instance.
-            ret_value = super(Iperf2, self).has_any_result()
+            ret_value = super().has_any_result()
         return ret_value
 
 

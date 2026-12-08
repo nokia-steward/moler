@@ -22,9 +22,9 @@ class Quit(CommandChangingPrompt):
         :param runner: runner to run command.
         :param target_newline: newline on device when command is finished and prompt is changed.
         """
-        super(Quit, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner,
-                                   expected_prompt=expected_prompt, target_newline=target_newline,
-                                   allowed_newline_after_prompt=allowed_newline_after_prompt)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner,
+                         expected_prompt=expected_prompt, target_newline=target_newline,
+                         allowed_newline_after_prompt=allowed_newline_after_prompt)
 
     def build_command_string(self):
         """

@@ -28,8 +28,8 @@ class PlinkSerial(CommandChangingPrompt):
         """
         self.serial_devname = serial_devname
         proxy_prompt = f"{serial_devname}>"
-        super(PlinkSerial, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                          expected_prompt=proxy_prompt, target_newline=target_newline, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         expected_prompt=proxy_prompt, target_newline=target_newline, runner=runner)
         self.ret_required = False
         self._python_shell_exit_sent = False
         self.allowed_newline_after_prompt = True
@@ -59,7 +59,7 @@ class PlinkSerial(CommandChangingPrompt):
             self._check_command_failure(line)
         except ParsingDone:
             pass
-        super(PlinkSerial, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     _re_command_fail = re.compile(r_cmd_failure_cause_alternatives, re.IGNORECASE)
 

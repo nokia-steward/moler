@@ -37,7 +37,7 @@ class Ps(GenericUnixCommand):
         :param newline_chars: characters to split lines
         :param runner: Runner to run command
         """
-        super(Ps, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -64,7 +64,7 @@ class Ps(GenericUnixCommand):
                 self._parse_line_data(line=line)
             except ParsingDone:
                 pass
-        return super(Ps, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # USER       PID    VSZ SZ  MEM   RSS COMMAND
     _re_headers = re.compile(

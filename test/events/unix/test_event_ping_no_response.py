@@ -60,8 +60,8 @@ def test_erase_not_full_line_on_pause(buffer_connection):
         def _process_line_from_output(self, current_chunk, line, is_full_line):
             processed['process'] += 1
             MolerTest.sleep(seconds=sleep_time)
-            super(PingNoResponseDelay, self)._process_line_from_output(current_chunk=current_chunk,
-                                                                       line=line, is_full_line=is_full_line)
+            super()._process_line_from_output(current_chunk=current_chunk,
+                                              line=line, is_full_line=is_full_line)
 
     event = PingNoResponseDelay(connection=buffer_connection.moler_connection, till_occurs_times=2)
     event.start()

@@ -18,7 +18,7 @@ class Nft(GenericUnixCommand):
     def __init__(
         self, connection, options=None, prompt=None, newline_chars=None, runner=None
     ):
-        super(Nft, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -43,7 +43,7 @@ class Nft(GenericUnixCommand):
                 self._parse_data_line(line=line)
             except ParsingDone:
                 pass
-        return super(Nft, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # table inet filter {
     _begin_bracket = re.compile(r"^\s*(?P<KEY>\S.*\S|\S+)\s*{\s*$")

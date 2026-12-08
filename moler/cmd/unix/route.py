@@ -16,7 +16,7 @@ from moler.exceptions import ParsingDone
 
 class Route(GenericUnixCommand):
     def __init__(self, connection, prompt=None, newline_chars=None, options=None, runner=None):
-        super(Route, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.options = options
         self.headers = []
         self.values = []
@@ -37,7 +37,7 @@ class Route(GenericUnixCommand):
                 self._parse_fail(line)
             except ParsingDone:
                 pass
-        return super(Route, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
     _re_headers = re.compile(

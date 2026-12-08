@@ -26,8 +26,8 @@ class ReadMeter(GenericPdu):
         :param newline_chars:  new line chars on device (a list).
         :param runner: runner to run command.
         """
-        super(ReadMeter, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                        runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.outlet = outlet
         self.format = output_format
         self.target = target
@@ -49,7 +49,7 @@ class ReadMeter(GenericPdu):
                 self._parse_value(line=line)
             except ParsingDone:
                 pass
-        super(ReadMeter, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     # V:233.13
     _re_value = re.compile(r"(?P<TYPE>\w*)\s*:?\s*(?P<VALUE>[\d\.]+)", re.IGNORECASE)

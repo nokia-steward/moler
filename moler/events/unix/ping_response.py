@@ -21,8 +21,8 @@ class PingResponse(GenericUnixLineEvent):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(PingResponse, self).__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
-                                           detect_patterns=[PingResponse._re_detect_pattern], match='any')
+        super().__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
+                         detect_patterns=[PingResponse._re_detect_pattern], match='any')
 
 
 EVENT_OUTPUT = """

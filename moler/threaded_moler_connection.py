@@ -62,7 +62,7 @@ class ThreadedMolerConnection(AbstractMolerConnection):
         If logger_name == "" - take logger "moler.connection.<name>"
         If logger_name is None - don't use logging
         """
-        super(ThreadedMolerConnection, self).__init__(
+        super().__init__(
             how2send,
             encoder,
             decoder,
@@ -175,7 +175,7 @@ class ThreadedMolerConnection(AbstractMolerConnection):
                 handler.request_stop()
             self._observer_wrappers = {}
             self._connection_closed_handlers = {}
-        super(ThreadedMolerConnection, self).shutdown()
+        super().shutdown()
 
     def notify_observers(self, data, recv_time):
         """

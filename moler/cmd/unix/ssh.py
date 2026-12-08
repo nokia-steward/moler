@@ -90,18 +90,18 @@ class Ssh(GenericTelnetSsh):
         :param failure_indication: String with regex or regex object to fail command. If None then default values will be used.
          was found.
         """
-        super(Ssh, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner,
-                                  port=port, host=host, login=login, password=password,
-                                  expected_prompt=expected_prompt, set_timeout=set_timeout, set_prompt=set_prompt,
-                                  term_mono=term_mono, encrypt_password=encrypt_password,
-                                  target_newline=target_newline,
-                                  allowed_newline_after_prompt=allowed_newline_after_prompt,
-                                  repeat_password=repeat_password,
-                                  failure_exceptions_indication=failure_exceptions_indication,
-                                  prompt_after_login=prompt_after_login,
-                                  send_enter_after_connection=send_enter_after_connection,
-                                  username=username, failure_indication=failure_indication
-                                  )
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner,
+                         port=port, host=host, login=login, password=password,
+                         expected_prompt=expected_prompt, set_timeout=set_timeout, set_prompt=set_prompt,
+                         term_mono=term_mono, encrypt_password=encrypt_password,
+                         target_newline=target_newline,
+                         allowed_newline_after_prompt=allowed_newline_after_prompt,
+                         repeat_password=repeat_password,
+                         failure_exceptions_indication=failure_exceptions_indication,
+                         prompt_after_login=prompt_after_login,
+                         send_enter_after_connection=send_enter_after_connection,
+                         username=username, failure_indication=failure_indication
+                         )
 
         # Parameters defined by calling the command
         self.known_hosts_on_failure = known_hosts_on_failure
@@ -158,7 +158,7 @@ class Ssh(GenericTelnetSsh):
             self._permission_denied_key_pass_keyboard(line)
         except ParsingDone:
             pass
-        super(Ssh, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     def _override_permission_denied_key_pass_keyboard(self, line: str) -> None:
         """

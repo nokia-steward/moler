@@ -16,7 +16,7 @@ from moler.exceptions import CommandFailure, ParsingDone
 class Ln(GenericUnixCommand):
 
     def __init__(self, connection, prompt=None, newline_chars=None, options=None, runner=None):
-        super(Ln, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         # Parameters defined by calling the command
         self.options = options
         self.ret_required = False
@@ -33,7 +33,7 @@ class Ln(GenericUnixCommand):
                 self._parse_failure_via_output_line(line)
             except ParsingDone:
                 pass
-        return super(Ln, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_ln_line = re.compile(r'(?P<error>ln:.*File exists)')
 

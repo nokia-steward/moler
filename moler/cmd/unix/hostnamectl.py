@@ -22,7 +22,7 @@ class Hostnamectl(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Hostnamectl, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.add_failure_indication("Unknown command verb")
         self.options = options
 
@@ -49,7 +49,7 @@ class Hostnamectl(GenericUnixCommand):
                 self._parse_name_value(line)
             except ParsingDone:
                 pass
-        return super(Hostnamectl, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Operating System: Ubuntu 22.04.5 LTS
     _re_name_value = re.compile(r"(?P<NAME>\S.*\S|\S+)\s*:\s*(?P<VALUE>\S.*\S|\S+)")

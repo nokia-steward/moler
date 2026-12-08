@@ -20,8 +20,8 @@ class AdbRoot(GenericUnixCommand):
         :param runner: Runner to run command.
         :param options: Options for command.
         """
-        super(AdbRoot, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                      runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.options = options
         self.ret_required = False
 

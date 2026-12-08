@@ -79,9 +79,9 @@ class Scpi3(ProxyPc3):
         """
         sm_params = sm_params.copy()
         initial_state = initial_state if initial_state is not None else Scpi3.scpi
-        super(Scpi3, self).__init__(sm_params=sm_params, name=name, io_connection=io_connection, io_type=io_type,
-                                    variant=variant, io_constructor_kwargs=io_constructor_kwargs,
-                                    initial_state=initial_state, lazy_cmds_events=lazy_cmds_events)
+        super().__init__(sm_params=sm_params, name=name, io_connection=io_connection, io_type=io_type,
+                         variant=variant, io_constructor_kwargs=io_constructor_kwargs,
+                         initial_state=initial_state, lazy_cmds_events=lazy_cmds_events)
         self.logger = logging.getLogger('moler.scpi')
 
     @mark_to_call_base_class_method_with_same_name
@@ -287,7 +287,7 @@ class Scpi3(ProxyPc3):
         :param observer: observer type, available: cmd, events
         :return: available cmds or events for specific device state.
         """
-        available = super(Scpi3, self)._get_packages_for_state(state, observer)
+        available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if state == Scpi3.scpi:

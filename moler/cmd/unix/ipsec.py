@@ -16,7 +16,7 @@ from moler.exceptions import ParsingDone
 class Ipsec(GenericUnixCommand):
 
     def __init__(self, connection, options, prompt=None, newline_chars=None, runner=None):
-        super(Ipsec, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.options = options
         self.ret_required = False
 
@@ -46,7 +46,7 @@ class Ipsec(GenericUnixCommand):
                 self._parse_child_group(line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Ipsec, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Status of IKE charon daemon (strongSwan 5.2.2, Linux 4.4.112-rt127, armv7l):
     _re_status_deamon = re.compile(r"^(?P<STATUS>Status[\w\s]*\w)\s*\((?P<DAEMON>\S+)\s+(?P<DAEMON_VER>\S+),.*\):$")

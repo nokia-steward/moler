@@ -42,8 +42,8 @@ class GtCellLock(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(GtCellLock, self).__init__(connection, operation="execute", prompt=prompt,
-                                         newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.enable = enable
         self.net_mode = convert_to_int(net_mode, none_if_cannot_convert=True)

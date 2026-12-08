@@ -34,11 +34,11 @@ class ExitTelnet(CommandChangingPrompt):
         :param prompt_after_login: prompt after login before send export PS1. If you do not change prompt exporting PS1
          then leave it None.
         """
-        super(ExitTelnet, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                         runner=runner, expected_prompt=expected_prompt, set_timeout=set_timeout,
-                                         set_prompt=set_prompt, target_newline=target_newline,
-                                         allowed_newline_after_prompt=allowed_newline_after_prompt,
-                                         prompt_after_login=prompt_after_login)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner, expected_prompt=expected_prompt, set_timeout=set_timeout,
+                         set_prompt=set_prompt, target_newline=target_newline,
+                         allowed_newline_after_prompt=allowed_newline_after_prompt,
+                         prompt_after_login=prompt_after_login)
 
         self.target_newline = target_newline
         self.ret_required = False
@@ -58,7 +58,7 @@ class ExitTelnet(CommandChangingPrompt):
         """
         try:
             self._is_telnet_prompt(line)
-            super(ExitTelnet, self).on_new_line(line=line, is_full_line=is_full_line)
+            super().on_new_line(line=line, is_full_line=is_full_line)
         except ParsingDone:
             pass
 

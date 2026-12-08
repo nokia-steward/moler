@@ -33,8 +33,8 @@ class QuectelLockNrEarfcn(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(QuectelLockNrEarfcn, self).__init__(connection, operation="execute", prompt=prompt,
-                                                  newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.earfcn = int(earfcn)
         self.scs = int(scs)

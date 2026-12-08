@@ -31,7 +31,7 @@ class Sftp(GenericUnixCommand):
         timeout=60,
         runner=None,
     ):
-        super(Sftp, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -98,7 +98,7 @@ class Sftp(GenericUnixCommand):
                 self._parse_line_from_prompt(line)
         except ParsingDone:
             pass
-        super(Sftp, self).on_new_line(line, is_full_line)
+        super().on_new_line(line, is_full_line)
 
     _re_confirm_connection = re.compile(
         r"Are\syou\ssure\syou\swant\sto\scontinue\sconnecting\s\(yes/no\)\?", re.I

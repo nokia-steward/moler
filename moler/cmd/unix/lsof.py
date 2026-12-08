@@ -30,7 +30,7 @@ class Lsof(GenericUnixCommand):
         :param runner: Runner to run command.
         :param options: Options for command lsof
         """
-        super(Lsof, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -69,7 +69,7 @@ class Lsof(GenericUnixCommand):
                 self._parse_data(line)
             except ParsingDone:
                 pass
-        super(Lsof, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     # Output information may be incomplete.
     _re_warnings = re.compile(r"can't stat|may be incomplete")

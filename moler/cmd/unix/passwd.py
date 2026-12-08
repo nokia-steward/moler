@@ -29,7 +29,7 @@ class Passwd(GenericUnixCommand):
         :param prompt: prompt on system where passwd is executed
         :param runner: Runner to run command
         """
-        super(Passwd, self).__init__(connection=connection, newline_chars=newline_chars, runner=runner, prompt=prompt)
+        super().__init__(connection=connection, newline_chars=newline_chars, runner=runner, prompt=prompt)
         self.user = user
         self.current_password = current_password
         self.new_password = new_password
@@ -79,7 +79,7 @@ class Passwd(GenericUnixCommand):
             self._parse_retype_new_password(line)
         except ParsingDone:
             pass
-        return super(Passwd, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Current password:
     _re_current_password = re.compile(r'Current .*password:')

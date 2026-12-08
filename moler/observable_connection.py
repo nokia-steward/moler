@@ -36,5 +36,5 @@ class ObservableConnection(ThreadedMolerConnection):
         If logger_name == "" - take logger "moler.connection.<name>"
         If logger_name is None - don't use logging
         """
-        super(ObservableConnection, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._log(logging.WARNING, "Class ObservableConnection is deprecated now. Please use ThreadedMolerConnection.")

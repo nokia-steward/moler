@@ -17,7 +17,7 @@ class Ifconfig(GenericUnixCommand):
     def __init__(
         self, connection, options=None, prompt=None, newline_chars=None, runner=None
     ):
-        super(Ifconfig, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -48,7 +48,7 @@ class Ifconfig(GenericUnixCommand):
                 self._parse_v6(line)
             except ParsingDone:
                 pass
-        return super(Ifconfig, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _process_line(self, line, regexp, key_list, dict_type):
         if self._regex_helper.search_compiled(regexp, line):

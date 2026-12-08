@@ -24,7 +24,7 @@ class Id(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Id, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
 
         # Parameters defined by calling the command
         self.user = user
@@ -53,7 +53,7 @@ class Id(GenericUnixCommand):
                 self._parse_uid_gid_groups(line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Id, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # uid=1000(user) gid=1000(user) groups=1000(user),24(cdrom),25(floppy),29(audio),30(dip),44(video),46(plugdev),
     # 108(netdev),110(lpadmin),113(scanner),118(bluetooth)

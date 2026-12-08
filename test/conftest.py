@@ -163,7 +163,7 @@ def nice_cmd():
 
     class NiceCommand(Command):
         def __init__(self, nice='', connection=None):
-            super(NiceCommand, self).__init__(connection=connection)
+            super().__init__(connection=connection)
             self.nice = nice
 
         def data_received(self, data, recv_time):

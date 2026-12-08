@@ -17,7 +17,7 @@ class Hciconfig(GenericUnixCommand):
     def __init__(
         self, connection, options=None, prompt=None, newline_chars=None, runner=None
     ):
-        super(Hciconfig, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -43,7 +43,7 @@ class Hciconfig(GenericUnixCommand):
                 self._parse_details(line)
             except ParsingDone:
                 pass
-        return super(Hciconfig, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_interface = re.compile(
         r"^(?P<INTERFACE>\S+):\s+Type:\s(?P<TYPE>.*)\s+Bus:\s+(?P<BUS>.*)$"

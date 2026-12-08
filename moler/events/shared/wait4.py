@@ -19,8 +19,8 @@ class Wait4(GenericSharedLineEvent):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(Wait4, self).__init__(connection=connection, runner=runner, match=match,
-                                    till_occurs_times=till_occurs_times, detect_patterns=detect_patterns)
+        super().__init__(connection=connection, runner=runner, match=match,
+                         till_occurs_times=till_occurs_times, detect_patterns=detect_patterns)
 
 
 EVENT_OUTPUT_any = """

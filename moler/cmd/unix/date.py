@@ -14,7 +14,7 @@ from moler.cmd.unix.genericunix import GenericUnixCommand
 
 class Date(GenericUnixCommand):
     def __init__(self, connection, options=None, date_table_output=True, prompt=None, newline_chars=None, runner=None):
-        super(Date, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
 
         self.ret_required = False
         self.options = options
@@ -86,7 +86,7 @@ MONTH:%t%t%-m (%B)'"
             elif self._regex_helper.search_compiled(Date._re_month_line, line):
                 self.current_ret["MONTH_NUMBER"] = int(self._regex_helper.group(1))
                 self.current_ret["MONTH_NAME"] = self._regex_helper.group(2)
-        return super(Date, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
 
 COMMAND_OUTPUT = """user@server:~> date '+DATE:%t%t%d-%m-%Y%nTIME:%t%t%H:%M:%S%nZONE:%t%t%z %Z%nEPOCH:%t%t%s%nWEEK_NUMBER:%t%-V%nDAY_OF_YEAR:%t%-j%nDAY_OF_WEEK:%t%u (%A)%nMONTH:%t%t%-m (%B)'

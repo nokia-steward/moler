@@ -35,11 +35,11 @@ class ProxyPc(UnixLocal, metaclass=abc.ABCMeta):
         """
         initial_state = initial_state if initial_state is not None else ProxyPc.unix_local
         self._use_proxy_pc = self._is_proxy_pc_in_sm_params(sm_params, ProxyPc.proxy_pc)
-        super(ProxyPc, self).__init__(name=name, io_connection=io_connection,
-                                      io_type=io_type, variant=variant,
-                                      io_constructor_kwargs=io_constructor_kwargs,
-                                      sm_params=sm_params, initial_state=initial_state,
-                                      lazy_cmds_events=lazy_cmds_events)
+        super().__init__(name=name, io_connection=io_connection,
+                         io_type=io_type, variant=variant,
+                         io_constructor_kwargs=io_constructor_kwargs,
+                         sm_params=sm_params, initial_state=initial_state,
+                         lazy_cmds_events=lazy_cmds_events)
 
     def _get_forbidden_states_no_proxy_pc(self):
         """
@@ -127,7 +127,7 @@ class ProxyPc(UnixLocal, metaclass=abc.ABCMeta):
         Create State Machine default configuration.
         :return: default sm configuration.
         """
-        config = super(ProxyPc, self)._get_default_sm_configuration()
+        config = super()._get_default_sm_configuration()
         default_config = self._get_default_sm_configuration_with_proxy_pc()
 
         self._update_dict(config, default_config)
@@ -177,7 +177,7 @@ class ProxyPc(UnixLocal, metaclass=abc.ABCMeta):
 
         stored_is_proxy_pc = self._use_proxy_pc
         self._use_proxy_pc = True
-        super(ProxyPc, self)._prepare_transitions()
+        super()._prepare_transitions()
         self._use_proxy_pc = stored_is_proxy_pc
         transitions = self._prepare_transitions_with_proxy_pc()
         self._add_transitions(transitions=transitions)
@@ -210,7 +210,7 @@ class ProxyPc(UnixLocal, metaclass=abc.ABCMeta):
         Prepare textual prompt for each state.
         :return: None
         """
-        super(ProxyPc, self)._prepare_state_prompts()
+        super()._prepare_state_prompts()
 
         if self._use_proxy_pc:
             state_prompts = self._prepare_state_prompts_with_proxy_pc()
@@ -247,7 +247,7 @@ class ProxyPc(UnixLocal, metaclass=abc.ABCMeta):
         Prepare newline char for each state.
         :return: None
         """
-        super(ProxyPc, self)._prepare_newline_chars()
+        super()._prepare_newline_chars()
 
         if self._use_proxy_pc:
             newline_chars = self._prepare_newline_chars_with_proxy_pc()
@@ -306,7 +306,7 @@ class ProxyPc(UnixLocal, metaclass=abc.ABCMeta):
         :param observer: observer type, available: cmd, events
         :return: available cmds or events for specific device state.
         """
-        available = super(ProxyPc, self)._get_packages_for_state(state, observer)
+        available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if state == ProxyPc.proxy_pc:

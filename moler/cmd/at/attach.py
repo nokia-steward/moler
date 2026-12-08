@@ -23,8 +23,8 @@ class Attach(GenericAtCommand):
     """
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of Attach class"""
-        super(Attach, self).__init__(connection, operation="execute", prompt=prompt,
-                                     newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.timeout = 180
         self.ret_required = False
 

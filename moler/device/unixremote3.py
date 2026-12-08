@@ -85,11 +85,11 @@ class UnixRemote3(ProxyPc3):
                         commands and events when they are required for the first time.
         """
         initial_state = initial_state if initial_state is not None else UnixRemote3.unix_remote
-        super(UnixRemote3, self).__init__(name=name, io_connection=io_connection,
-                                          io_type=io_type, variant=variant,
-                                          io_constructor_kwargs=io_constructor_kwargs,
-                                          sm_params=sm_params, initial_state=initial_state,
-                                          lazy_cmds_events=lazy_cmds_events)
+        super().__init__(name=name, io_connection=io_connection,
+                         io_type=io_type, variant=variant,
+                         io_constructor_kwargs=io_constructor_kwargs,
+                         sm_params=sm_params, initial_state=initial_state,
+                         lazy_cmds_events=lazy_cmds_events)
 
     @mark_to_call_base_class_method_with_same_name
     def _get_default_sm_configuration_with_proxy_pc(self):
@@ -428,7 +428,7 @@ class UnixRemote3(ProxyPc3):
         :param sm_params: dict with parameters of state machine for device.
         :return: None
         """
-        super(UnixRemote3, self)._configure_state_machine(sm_params)
+        super()._configure_state_machine(sm_params)
         self._overwrite_prompts()
 
     def _overwrite_prompts(self):
@@ -463,7 +463,7 @@ class UnixRemote3(ProxyPc3):
         :param observer: observer type, available: cmd, events
         :return: available cmds or events for specific device state.
         """
-        available = super(UnixRemote3, self)._get_packages_for_state(state, observer)
+        available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if state == UnixRemote3.unix_remote or state == UnixRemote3.unix_remote_root:

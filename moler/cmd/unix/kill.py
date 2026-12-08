@@ -16,7 +16,7 @@ from moler.exceptions import ParsingDone
 
 class Kill(GenericUnixCommand):
     def __init__(self, connection, pid, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Kill, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.pid = pid
         self.options = options
         self.ret_required = False
@@ -36,7 +36,7 @@ class Kill(GenericUnixCommand):
                 self._parse_no_process(line)
             except ParsingDone:
                 pass
-        return super(Kill, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _parse_no_permit(self, line):
         if self._regex_helper.search(r'(Operation not permitted)', line):

@@ -37,5 +37,5 @@ class Connection(AbstractMolerConnection):
         :param args: parameters for base class.
         :param kwargs: parameters for base class.
         """
-        super(Connection, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._log(logging.WARNING, "Class Connection is deprecated now. Please use AbstractMolerConnection.")

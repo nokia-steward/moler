@@ -32,7 +32,7 @@ class GetApns(GenericAtCommand):
 
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of GetApns class"""
-        super(GetApns, self).__init__(
+        super().__init__(
             connection,
             operation="execute",
             prompt=prompt,
@@ -67,7 +67,7 @@ class GetApns(GenericAtCommand):
                 self._parse_apns(line)
             except ParsingDone:
                 pass
-        return super(GetApns, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # +CGDCONT: 1,"IPV4V6","apnscp1","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0
     # +CGDCONT: 1,"IPV4V6","apn1-ips-05","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0

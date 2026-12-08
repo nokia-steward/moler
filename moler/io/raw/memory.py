@@ -54,7 +54,7 @@ class FifoBuffer(IOConnection):
         If logger_name == "" - take logger "<moler-connection-logger>.io"
         If logger_name is None - don't use logging
         """
-        super(FifoBuffer, self).__init__(moler_connection=moler_connection)
+        super().__init__(moler_connection=moler_connection)
         if name:
             self._name = name
             self.moler_connection.name = name
@@ -200,16 +200,16 @@ class ThreadedFifoBuffer(FifoBuffer):
 
     def __init__(self, moler_connection, echo=True, name=None, logger_name=""):
         """Initialization of FIFO-mem-threaded connection."""
-        super(ThreadedFifoBuffer, self).__init__(moler_connection=moler_connection,
-                                                 echo=echo,
-                                                 name=name,
-                                                 logger_name=logger_name)
+        super().__init__(moler_connection=moler_connection,
+                         echo=echo,
+                         name=name,
+                         logger_name=logger_name)
         self.pulling_thread = None
         self.injections = Queue()
 
     def open(self):
         """Start thread pulling data from FIFO buffer."""
-        ret = super(ThreadedFifoBuffer, self).open()
+        ret = super().open()
         done = threading.Event()
         if self.pulling_thread is None:
             self.pulling_thread = TillDoneThread(target=self.pull_data,
@@ -226,7 +226,7 @@ class ThreadedFifoBuffer(FifoBuffer):
         if self.pulling_thread:
             self.pulling_thread.join()
             self.pulling_thread = None
-        super(ThreadedFifoBuffer, self).close()
+        super().close()
         self._log(msg=f"closed {self}", level=logging.INFO)
         self._notify_on_disconnect()
         self.moler_connection.shutdown()

@@ -56,7 +56,7 @@ def test_str_conversion_of_connection_observer_object():
 
     class TransferCounter(ConnectionObserver):
         def __init__(self, connection=None):
-            super(TransferCounter, self).__init__(connection=connection)
+            super().__init__(connection=connection)
             self.received_bytes = 0
 
         def data_received(self, data, recv_time):
@@ -86,7 +86,7 @@ def test_repr_conversion_of_connection_observer_object():
 
     class TransferCounter(ConnectionObserver):
         def __init__(self, connection=None):
-            super(TransferCounter, self).__init__(connection=connection)
+            super().__init__(connection=connection)
             self.received_bytes = 0
 
         def data_received(self, data, recv_time):
@@ -426,7 +426,7 @@ def test_connection_observer_parses_data_inside_data_received_in_order_to_produc
     class DiskUsageObserver(connection_observer_major_base_class):
         def __init__(self):
             """observing output of 'du -s /home/greg'"""
-            super(DiskUsageObserver, self).__init__()
+            super().__init__()
 
         def data_received(self, data, recv_time):
             # 7538128    /home/greg
