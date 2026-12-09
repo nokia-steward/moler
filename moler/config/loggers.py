@@ -1035,6 +1035,8 @@ class MolerMainMultilineWithDirectionFormatter(MultilineWithDirectionFormatter):
             fmt = "%(asctime)s.%(msecs)03d %(transfer_direction)s|%(message)s"
         else:  # message should be last part of format
             assert fmt.endswith("%(message)s")
+        # Intentionally skips MultilineWithDirectionFormatter.__init__ - its assert requires "|%(message)s",
+        # which the main log format doesn't satisfy. Don't replace with no-args super().
         super(MultilineWithDirectionFormatter, self).__init__(fmt=fmt, datefmt=datefmt)
 
     def format(self, record):

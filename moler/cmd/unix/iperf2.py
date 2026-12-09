@@ -232,7 +232,7 @@ class Iperf2(GenericUnixCommand, Publisher):
 
     #     :param subscriber: function to be called to notify about data.
     #     """
-    #     super(Iperf2, self).subscribe(subscriber)
+    #     super().subscribe(subscriber)
 
     def is_end_of_cmd_output(self, line):
         """
