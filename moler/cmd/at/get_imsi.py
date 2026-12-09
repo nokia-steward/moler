@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 import re
@@ -27,8 +27,8 @@ class GetImsi(GenericAtCommand):
     """
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of GetImsi class"""
-        super(GetImsi, self).__init__(connection, operation='execute', prompt=prompt,
-                                      newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
 
     def build_command_string(self):
         return "AT+CIMI"
@@ -51,7 +51,7 @@ class GetImsi(GenericAtCommand):
                 self._parse_imsi_number(line)
             except ParsingDone:
                 pass
-        return super(GetImsi, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_imsi = re.compile(r'^\s*(?P<imsi>\d+)\s*$')
 

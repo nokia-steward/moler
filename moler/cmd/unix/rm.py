@@ -4,7 +4,7 @@ Rm command module.
 """
 
 __author__ = 'Bartosz Odziomek, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2025, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'bartosz.odziomek@nokia.com, marcin.usielski@nokia.com'
 
 from moler.helpers import copy_list
@@ -22,7 +22,7 @@ class Rm(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Rm, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
 
         self.file = file
         self.options = options

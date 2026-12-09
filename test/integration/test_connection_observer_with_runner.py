@@ -7,7 +7,7 @@ Testing connection observer with runner based on threads
 """
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 import threading
@@ -77,7 +77,7 @@ def test_connection_observer_behaves_like_future(net_down_detector_and_ping_outp
 
 class NetworkDownDetector(ConnectionObserver):
     def __init__(self, connection=None):
-        super(NetworkDownDetector, self).__init__(connection=connection)
+        super().__init__(connection=connection)
 
     def data_received(self, data, recv_time):
         """

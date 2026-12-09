@@ -4,7 +4,7 @@ LxcInfo command module.
 """
 
 __author__ = "Piotr Frydrych, Marcin Usielski"
-__copyright__ = "Copyright (C) 2019-2020, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "piotr.frydrych@nokia.com, marcin.usielski@nokia.com"
 
 
@@ -36,7 +36,7 @@ class LxcInfo(GenericUnixCommand):
         :param runner: Runner to run command
         :param options: command options as string
         """
-        super(LxcInfo, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -73,7 +73,7 @@ class LxcInfo(GenericUnixCommand):
                 self._parse_table_row(line)
             except ParsingDone:
                 pass
-        return super(LxcInfo, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # lxc-info: invalid option -- 'z'
     _re_command_error = re.compile(r"(?P<ERROR>lxc-info:\s+.+)", re.I)

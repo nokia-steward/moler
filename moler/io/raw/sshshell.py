@@ -59,7 +59,7 @@ class SshShell:
         :param logger: logger to use (None means no logging)
         :param existing_client: (internal use) for reusing ssh transport of existing sshshell
         """
-        super(SshShell, self).__init__()
+        super().__init__()
         self.host = host
         self.port = port
         if (username is not None) and (login is not None):
@@ -345,7 +345,7 @@ class ThreadedSshShell(IOConnection):
         """
         if name:
             moler_connection.name = name
-        super(ThreadedSshShell, self).__init__(moler_connection=moler_connection)
+        super().__init__(moler_connection=moler_connection)
         self.logger = self._select_logger(logger_name, self.name, moler_connection)
         self.sshshell = SshShell(host=host, port=port, username=username, login=login, password=password,
                                  receive_buffer_size=receive_buffer_size,

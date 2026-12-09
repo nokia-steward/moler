@@ -4,7 +4,7 @@ Uptime command module.
 """
 
 __author__ = 'Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2024, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com'
 
 import re
@@ -24,7 +24,7 @@ class Uptime(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Uptime, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         # Parameters defined by calling the command
         self.options = options
 
@@ -53,7 +53,7 @@ class Uptime(GenericUnixCommand):
                 self._parse_since(line)
             except ParsingDone:
                 pass
-        return super(Uptime, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Linux:
     # 10:38am  up 3 days  2:14,  29 users,  load average: 0.09, 0.10, 0.07

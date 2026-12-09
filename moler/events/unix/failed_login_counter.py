@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = 'Marcin Usielski'
-__copyright__ = 'Copyright (C) 2019, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com'
 
 import datetime
@@ -23,11 +23,11 @@ class FailedLoginCounter(GenericUnixLineEvent):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(FailedLoginCounter, self).__init__(connection=connection,
-                                                 runner=runner,
-                                                 till_occurs_times=till_occurs_times,
-                                                 detect_patterns=[FailedLoginCounter._re_attempts, ],
-                                                 match='any')
+        super().__init__(connection=connection,
+                         runner=runner,
+                         till_occurs_times=till_occurs_times,
+                         detect_patterns=[FailedLoginCounter._re_attempts, ],
+                         match='any')
 
         self.process_full_lines_only = True
 

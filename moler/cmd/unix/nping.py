@@ -4,7 +4,7 @@ Nping command module.
 """
 
 __author__ = "Marcin Usielski"
-__copyright__ = "Copyright (C) 2021, Nokia"
+__copyright__ = "Copyright (C) 2021-2026, Nokia"
 __email__ = "marcin.usielski@nokia.com"
 
 import re
@@ -33,7 +33,7 @@ class Nping(GenericUnixCommand):
         :param newline_chars: characters to split lines.
         :param runner: Runner to run command
         """
-        super(Nping, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -71,7 +71,7 @@ class Nping(GenericUnixCommand):
                 self._parse_statistics(line=line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Nping, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Raw packets sent: 4 (160B) | Rcvd: 3 (128B) | Lost: 1 (25.00%)
     _re_packets_sent = re.compile(

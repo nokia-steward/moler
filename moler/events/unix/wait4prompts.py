@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = "Michal Ernst, Marcin Usielski"
-__copyright__ = "Copyright (C) 2019-2024, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "michal.ernst@nokia.com, marcin.usielski@nokia.com"
 
 import datetime
@@ -21,7 +21,7 @@ class Wait4prompts(GenericUnixTextualEvent):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(Wait4prompts, self).__init__(
+        super().__init__(
             connection=connection, runner=runner, till_occurs_times=till_occurs_times
         )
         self.compiled_prompts_regex = (

@@ -4,7 +4,7 @@ Ping command module.
 """
 
 __author__ = 'Julia Patacz, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2025, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'julia.patacz@nokia.com, marcin.usielski@nokia.com'
 
 import re
@@ -26,7 +26,7 @@ class Ping(GenericUnixCommand):
         :param newline_chars: characters to split lines.
         :param runner: Runner to run command
         """
-        super(Ping, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         # Parameters defined by calling the command
         self.options = options
         self.destination = destination
@@ -60,7 +60,7 @@ class Ping(GenericUnixCommand):
                 self._parse_min_avg_max_mdev_unit_time(line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Ping, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # 11 packets transmitted, 11 received, 0 % packet loss, time 9999 ms
     _re_trans_recv_loss_time = re.compile(

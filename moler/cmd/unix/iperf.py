@@ -11,7 +11,7 @@ This command returned value requires additional parsing and doesn't provide fina
 """
 
 __author__ = "Adrianna Pienkowska"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "adrianna.pienkowska@nokia.com"
 
 
@@ -49,7 +49,7 @@ class Iperf(GenericUnixCommand):
     def __init__(
         self, connection, options, prompt=None, newline_chars=None, runner=None
     ):
-        super(Iperf, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -80,7 +80,7 @@ class Iperf(GenericUnixCommand):
                 self._parse_connection_headers(line)
             except ParsingDone:
                 pass
-        return super(Iperf, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_command_failure = re.compile(
         r"(?P<FAILURE_MSG>.*failed.*|.*error.*|.*command not found.*|.*iperf:.*)"

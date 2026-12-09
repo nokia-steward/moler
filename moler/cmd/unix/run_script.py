@@ -35,7 +35,7 @@ class RunScript(GenericUnixCommand):
         :param runner: Runner to run command.
         :param success_regex: Regex must be found in output to success command. Regex or list of regex.
         """
-        super(RunScript, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -65,7 +65,7 @@ class RunScript(GenericUnixCommand):
             self._find_success(line)
         except ParsingDone:
             pass
-        return super(RunScript, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _find_success(self, line):
         for success_regex in self.success_regexes:
@@ -101,7 +101,7 @@ class RunScript(GenericUnixCommand):
 
     @property
     def _is_done(self):
-        return super(RunScript, self)._is_done
+        return super()._is_done
 
     @_is_done.setter
     def _is_done(self, value):

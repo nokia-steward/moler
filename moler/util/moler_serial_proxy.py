@@ -1,3 +1,5 @@
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
+
 import serial
 import serial.threaded
 import threading
@@ -13,7 +15,7 @@ class IOSerial:
     """Serial-IO connection."""
     def __init__(self, port, baudrate=115200, stopbits=serial.STOPBITS_ONE,
                  parity=serial.PARITY_NONE, timeout=2, xonxoff=1):
-        super(IOSerial, self).__init__()
+        super().__init__()
         self.port = port
         self.baudrate = baudrate
         self.stopbits = stopbits
@@ -65,8 +67,8 @@ class IoThreadedSerial(IOSerial):
     """Threaded Serial-IO connection."""
     def __init__(self, port, protocol_factory, baudrate=115200, stopbits=serial.STOPBITS_ONE,
                  parity=serial.PARITY_NONE, timeout=2, xonxoff=1):
-        super(IoThreadedSerial, self).__init__(port=port, baudrate=baudrate, stopbits=stopbits,
-                                               parity=parity, timeout=timeout, xonxoff=xonxoff)
+        super().__init__(port=port, baudrate=baudrate, stopbits=stopbits,
+                         parity=parity, timeout=timeout, xonxoff=xonxoff)
         self.pulling_thread = None
         self.protocol_factory = protocol_factory
         self.transport = None
@@ -79,7 +81,7 @@ class IoThreadedSerial(IOSerial):
 
         Return context manager to allow for:  with connection.open() as conn:
         """
-        super(IoThreadedSerial, self).open()
+        super().open()
         self.pulling_thread = serial.threaded.ReaderThread(self._serial_connection, self.protocol_factory)
         self.pulling_thread.start()
         transport, protocol = self.pulling_thread.connect()
@@ -105,7 +107,7 @@ class AtToStdout(serial.threaded.LineReader):
     """ATserial->stdout"""
 
     def __init__(self, prefix, verbose=False):
-        super(AtToStdout, self).__init__()
+        super().__init__()
         self.prefix = prefix
         self.verbose = verbose
         self.awaited_output = None
@@ -116,7 +118,7 @@ class AtToStdout(serial.threaded.LineReader):
         return self
 
     def connection_made(self, transport):
-        super(AtToStdout, self).connection_made(transport)
+        super().connection_made(transport)
         if self.verbose:
             msg = f"{self.prefix} opened"
             sys.stdout.write(f'{msg}\n')
@@ -144,7 +146,7 @@ class AtToStdout(serial.threaded.LineReader):
     def send(self, line):
         if self.verbose:
             print(f"sending line: {line!r}")
-        super(AtToStdout, self).write_line(line)
+        super().write_line(line)
         # self.transport.serial.flush()  # TODO: do we need it
 
     def send_and_await_response(self, line, response, timeout=4):
@@ -179,7 +181,7 @@ class AtToStdout(serial.threaded.LineReader):
 class AtConsoleProxy:
     """Class to proxy AT commands console into stdin/stdout"""
     def __init__(self, port, verbose=False, at_echo=False):
-        super(AtConsoleProxy, self).__init__()
+        super().__init__()
         ser_to_stdout = AtToStdout(f"{hostname}:{port}  port", verbose=verbose)
         self._serial_io = IoThreadedSerial(port=port, protocol_factory=ser_to_stdout)
         self.verbose = verbose

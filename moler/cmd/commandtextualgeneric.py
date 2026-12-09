@@ -58,7 +58,7 @@ class CommandTextualGeneric(Command, metaclass=abc.ABCMeta):
         self._multiline_cmd = False
         self.__command_string = None  # String representing command on device
         self._cmd_escaped = None  # Escaped regular expression string with command
-        super(CommandTextualGeneric, self).__init__(
+        super().__init__(
             connection=connection, runner=runner
         )
         self.terminating_timeout = 3.0  # value for terminating command if it timeouts. Set positive value for command
@@ -220,7 +220,7 @@ class CommandTextualGeneric(Command, metaclass=abc.ABCMeta):
 
     @property
     def _is_done(self) -> bool:
-        return super(CommandTextualGeneric, self)._is_done
+        return super()._is_done
 
     @_is_done.setter
     def _is_done(self, value: bool) -> None:
@@ -228,7 +228,7 @@ class CommandTextualGeneric(Command, metaclass=abc.ABCMeta):
             if self._stored_exception:
                 exception = self._stored_exception
                 self._stored_exception = None
-                super(CommandTextualGeneric, self)._set_exception_without_done(
+                super()._set_exception_without_done(
                     exception=exception
                 )
             if value and not self._is_done:
@@ -500,7 +500,7 @@ class CommandTextualGeneric(Command, metaclass=abc.ABCMeta):
         :return: False if already cancelled or already done, True otherwise.
         """
         self.break_cmd(silent=True)
-        return super(CommandTextualGeneric, self).cancel()
+        return super().cancel()
 
     def set_exception(self, exception: Exception) -> None:
         """
@@ -510,7 +510,7 @@ class CommandTextualGeneric(Command, metaclass=abc.ABCMeta):
         :return: None
         """
         if self.done() or not self.wait_for_prompt_on_exception:
-            super(CommandTextualGeneric, self).set_exception(exception=exception)
+            super().set_exception(exception=exception)
         else:
             if self._stored_exception is None:
                 self._log(
@@ -555,7 +555,7 @@ class CommandTextualGeneric(Command, metaclass=abc.ABCMeta):
         """
         if self.break_on_timeout:
             self.break_cmd()
-        return super(CommandTextualGeneric, self).on_timeout()
+        return super().on_timeout()
 
     def has_any_result(self) -> bool:
         """
@@ -611,7 +611,7 @@ class CommandTextualGeneric(Command, metaclass=abc.ABCMeta):
             self.break_cmd()
 
     def __str__(self):
-        base_str = super(CommandTextualGeneric, self).__str__()
+        base_str = super().__str__()
         expected_prompt = "[NOT_SET]"
         if self._re_prompt:
             expected_prompt = self._re_prompt.pattern

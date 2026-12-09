@@ -13,7 +13,7 @@ It has backdoor connection over pipe that forms control-service which can:
 """
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 import logging
@@ -58,7 +58,7 @@ class TcpServerPiped(Process):
     def __init__(self, host, port, pipe_in, buffer_size=1024, delay=0,
                  use_stderr_logger=False):
         """Create instance of TcpServerPiped"""
-        super(TcpServerPiped, self).__init__()
+        super().__init__()
         self.host = host
         self.port = port
         self.buffer_size = buffer_size

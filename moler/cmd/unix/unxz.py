@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = 'Aleksander Lagierski'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'aleksander.lagierski@nokia.com'
 
 from moler.cmd.unix.genericunix import GenericUnixCommand
@@ -20,7 +20,7 @@ class Unxz(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Unxz, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         # Parameters defined by calling the command
         self.options = options
         self.xz_file = xz_file

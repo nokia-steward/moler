@@ -7,13 +7,13 @@ from moler.exceptions import ParsingDone
 import re
 
 __author__ = 'Sylwester Golonka'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'sylwester.golonka@nokia.com'
 
 
 class Md5sum(GenericUnixCommand):
     def __init__(self, connection, path, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Md5sum, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.path = path
         self.options = options
 
@@ -31,7 +31,7 @@ class Md5sum(GenericUnixCommand):
                 self._parse_line(line)
             except ParsingDone:
                 pass
-        return super(Md5sum, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_parse_line = re.compile(r'(?P<SUM>[\da-f]{32})\s+(?P<FILE>\S+)')
 

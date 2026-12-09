@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 __author__ = 'Marcin Usielski, Michal Ernst'
-__copyright__ = 'Copyright (C) 2018-2020, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com, michal.ernst@nokia.com'
 import datetime
 
@@ -17,8 +17,8 @@ class Wait4prompt(Wait4):
         :param till_occurs_times: number of event occurrence
         :param runner: Runner to run event
         """
-        super(Wait4prompt, self).__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
-                                          detect_patterns=[prompt], match='any')
+        super().__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
+                         detect_patterns=[prompt], match='any')
 
 
 EVENT_OUTPUT = """

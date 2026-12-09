@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = "Jakub Kupiec, Marcin Usielski"
-__copyright__ = "Copyright (C) 2020, Nokia"
+__copyright__ = "Copyright (C) 2020-2026, Nokia"
 __email__ = "jakub.kupiec@nokia.com, marcin.usielski@nokia.com"
 
 import re
@@ -25,7 +25,7 @@ class Ss(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Ss, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -62,7 +62,7 @@ class Ss(GenericUnixCommand):
                 self._parse_sctp_streams(line)
         except ParsingDone:
             pass  # line has been fully parsed by one of above parse-methods
-        return super(Ss, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Netid     State       Recv-Q Send-Q       Local Address:Port      Peer Address:Port
     _re_parse_groups = re.compile(

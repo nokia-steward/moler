@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = "Mateusz Szczurek"
-__copyright__ = "Copyright (C) 2019, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "mateusz.m.szczurek@nokia.com"
 
 import datetime
@@ -25,7 +25,7 @@ class W(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(W, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -74,7 +74,7 @@ class W(GenericUnixCommand):
                 self._parse_header(line)
         except ParsingDone:
             pass  # line has been fully parsed by one of above parse-methods
-        return super(W, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # 09:07:41 up 148 days, 21:57, 11 users,  load average: 1.92, 1.82, 1.81
     _re_general_info = re.compile(

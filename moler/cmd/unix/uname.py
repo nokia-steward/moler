@@ -4,7 +4,7 @@ Uname command module.
 """
 
 __author__ = "Agnieszka Bylica"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "agnieszka.bylica@nokia.com"
 
 
@@ -18,7 +18,7 @@ class Uname(GenericUnixCommand):
     def __init__(
         self, connection, options=None, prompt=None, newline_chars=None, runner=None
     ):
-        super(Uname, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -40,7 +40,7 @@ class Uname(GenericUnixCommand):
                 self._parse(line)
             except ParsingDone:
                 pass
-        return super(Uname, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_invalid_option = re.compile(
         r"uname:\s(invalid|unknown)\soption\s(?P<OPTION>.*)", re.IGNORECASE

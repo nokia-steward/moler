@@ -4,7 +4,7 @@ Whoami command module.
 """
 
 __author__ = 'Yeshu Yang'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'yeshu.yang@nokia-sbell.com'
 
 import re
@@ -16,7 +16,7 @@ from moler.exceptions import ParsingDone
 class Whoami(GenericUnixCommand):
 
     def __init__(self, connection, prompt=None, newline_chars=None, runner=None):
-        super(Whoami, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
 
     def build_command_string(self):
         cmd = "whoami"
@@ -28,7 +28,7 @@ class Whoami(GenericUnixCommand):
                 self._parse_user(line)
             except ParsingDone:
                 pass
-        return super(Whoami, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_user = re.compile(r"(?P<User>\S+)\s*$")
 

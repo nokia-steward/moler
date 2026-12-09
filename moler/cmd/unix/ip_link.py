@@ -4,7 +4,7 @@ Ip link command module.
 """
 
 __author__ = 'Julia Patacz'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'julia.patacz@nokia.com'
 
 import re
@@ -15,7 +15,7 @@ from moler.exceptions import ParsingDone
 
 class IpLink(GenericUnixCommand):
     def __init__(self, connection, action, prompt=None, newline_chars=None, options=None, runner=None):
-        super(IpLink, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.action = action
         self.options = options
@@ -35,7 +35,7 @@ class IpLink(GenericUnixCommand):
                 self._parse_line_int_trans_mtu_qdisc_state_mode_group(line)
             except ParsingDone:
                 pass
-        return super(IpLink, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     _re_link_brd = re.compile(

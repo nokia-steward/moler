@@ -12,7 +12,7 @@ The only 3 requirements for these connections are:
 """
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 # pylint: skip-file
@@ -28,7 +28,7 @@ class AsyncioTcp(IOConnection):
     """Implementation of TCP connection using asyncio."""
     def __init__(self, moler_connection, port, host="localhost", receive_buffer_size=64 * 4096, logger=None):
         """Initialization of TCP connection."""
-        super(AsyncioTcp, self).__init__(moler_connection=moler_connection)
+        super().__init__(moler_connection=moler_connection)
         self.moler_connection.how2send = self._send  # need to map synchronous methods
         # TODO: do we want connection.name?
         self.name = moler_connection.name
@@ -122,7 +122,7 @@ class AsyncioInThreadTcp(IOConnection):
 
     def __init__(self, moler_connection, port, host="localhost", receive_buffer_size=64 * 4096, logger=None):
         """Initialization of TCP connection."""
-        super(AsyncioInThreadTcp, self).__init__(moler_connection=moler_connection)
+        super().__init__(moler_connection=moler_connection)
         self.name = moler_connection.name
         # self.moler_connection.how2send = self._send  # need to map synchronous methods
         # TODO: do we want connection.name?
@@ -132,7 +132,7 @@ class AsyncioInThreadTcp(IOConnection):
 
     def open(self):
         """Open TCP connection."""
-        ret = super(AsyncioInThreadTcp, self).open()
+        ret = super().open()
         thread4async = get_asyncio_loop_thread()
         thread4async.run_async_coroutine(self._async_tcp.open(), timeout=0.5)
         return ret

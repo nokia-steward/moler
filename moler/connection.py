@@ -13,7 +13,7 @@ Connection responsibilities:
 """
 
 __author__ = 'Grzegorz Latuszek, Marcin Usielski, Michal Ernst'
-__copyright__ = 'Copyright (C) 2018-2020, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com, marcin.usielski@nokia.com, michal.ernst@nokia.com'
 
 from moler.abstract_moler_connection import AbstractMolerConnection
@@ -37,5 +37,5 @@ class Connection(AbstractMolerConnection):
         :param args: parameters for base class.
         :param kwargs: parameters for base class.
         """
-        super(Connection, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._log(logging.WARNING, "Class Connection is deprecated now. Please use AbstractMolerConnection.")

@@ -76,11 +76,11 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         self._use_proxy_pc = self._should_use_proxy_pc(sm_params, PROXY_PC)
         base_or_final_state = PROXY_PC if self._use_proxy_pc else base_state
         initial_state = initial_state if initial_state is not None else base_or_final_state
-        super(ProxyPc2, self).__init__(name=name, io_connection=io_connection,
-                                       io_type=io_type, variant=variant,
-                                       io_constructor_kwargs=io_constructor_kwargs,
-                                       sm_params=sm_params, initial_state=initial_state,
-                                       lazy_cmds_events=lazy_cmds_events)
+        super().__init__(name=name, io_connection=io_connection,
+                         io_type=io_type, variant=variant,
+                         io_constructor_kwargs=io_constructor_kwargs,
+                         sm_params=sm_params, initial_state=initial_state,
+                         lazy_cmds_events=lazy_cmds_events)
         self._prompt_detector_timeout = 3.9
         self._after_open_prompt_detector = None
         self._warn_about_temporary_life_of_class()
@@ -130,7 +130,7 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
             fix = 'You need io of type "terminal" to have unix-local states'
             err_msg = f"{msg} {why}. {fix}."
             raise ValueError(err_msg)
-        super(ProxyPc2, self).goto_state(state=state, *args, **kwargs)
+        super().goto_state(state=state, *args, **kwargs)
 
     def _get_default_sm_configuration(self):
         """
@@ -139,7 +139,7 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         """
         config = {}
         if self._use_local_unix_state:
-            config = super(ProxyPc2, self)._get_default_sm_configuration()
+            config = super()._get_default_sm_configuration()
 
         if self._use_proxy_pc:
             default_config = self._get_default_sm_configuration_with_proxy_pc()
@@ -201,7 +201,7 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         :return: None
         """
         if self._use_local_unix_state:
-            super(ProxyPc2, self)._prepare_transitions()
+            super()._prepare_transitions()
 
         if self._use_proxy_pc:
             transitions = self._prepare_transitions_with_proxy_pc()
@@ -266,7 +266,7 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         """
         self.logger.info(f"Connection made: {connection}")
         if self._use_local_unix_state:
-            super(ProxyPc2, self).on_connection_made(connection)
+            super().on_connection_made(connection)
             self._prompt_detected = True  # prompt defined in SM
         else:
             self._prompt_detected = False  # prompt not defined in SM
@@ -327,7 +327,7 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         :return: None
         """
         if self._use_local_unix_state:
-            super(ProxyPc2, self)._prepare_state_prompts()
+            super()._prepare_state_prompts()
 
         if self._use_proxy_pc:
             state_prompts = self._prepare_state_prompts_with_proxy_pc()
@@ -366,7 +366,7 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         :return: None
         """
         if self._use_local_unix_state:
-            super(ProxyPc2, self)._prepare_newline_chars()
+            super()._prepare_newline_chars()
 
         if self._use_proxy_pc:
             newline_chars = self._prepare_newline_chars_with_proxy_pc()
@@ -404,7 +404,7 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         :return: None
         """
         if self._use_local_unix_state:
-            super(ProxyPc2, self)._prepare_state_hops()
+            super()._prepare_state_hops()
 
         if self._use_proxy_pc:
             state_hops = self._prepare_state_hops_with_proxy_pc()
@@ -451,7 +451,7 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         """
         available = []
         if self._use_local_unix_state:
-            available = super(ProxyPc2, self)._get_packages_for_state(state, observer)
+            available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if state == PROXY_PC:
@@ -476,9 +476,9 @@ class ProxyPc2(UnixLocal, metaclass=abc.ABCMeta):
         """
         if not self._prompt_detected:
             self._detect_prompt_get_cmd()
-        return super(ProxyPc2, self).get_cmd(cmd_name=cmd_name, cmd_params=cmd_params,
-                                             check_state=check_state,
-                                             for_state=for_state)
+        return super().get_cmd(cmd_name=cmd_name, cmd_params=cmd_params,
+                               check_state=check_state,
+                               for_state=for_state)
 
     def _detect_prompt_get_cmd(self):
         self.logger.debug("get_cmd was called but prompt has not been detected yet.")

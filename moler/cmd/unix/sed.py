@@ -4,7 +4,7 @@ Sed command module.
 """
 
 __author__ = "Agnieszka Bylica, Marcin Usielski, Michal Ernst"
-__copyright__ = "Copyright (C) 2018-2019, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = (
     "agnieszka.bylica@nokia.com, marcin.usielski@nokia.com, michal.ernst@nokia.com"
 )
@@ -28,7 +28,7 @@ class Sed(GenericUnixCommand):
         script_files=None,
         output_file=None,
     ):
-        super(Sed, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -69,7 +69,7 @@ class Sed(GenericUnixCommand):
                 self._parse_line(line)
             except ParsingDone:
                 pass
-        return super(Sed, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_command_error = re.compile(r"sed:\s(?P<ERROR>.*)", re.IGNORECASE)
 
@@ -97,7 +97,7 @@ class Sed(GenericUnixCommand):
             )
 
     def _validate_start(self, *args, **kwargs):
-        super(Sed, self)._validate_start(*args, **kwargs)
+        super()._validate_start(*args, **kwargs)
         # _validate_start is called before running command on connection, so we raise exception instead of setting it
         self._is_input_file()
 

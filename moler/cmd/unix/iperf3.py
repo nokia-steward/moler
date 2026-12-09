@@ -14,7 +14,7 @@ Important changes (in comparison to Iperf2) to note:
 """
 
 __author__ = "Kacper Kozik,Marcin Usielski"
-__copyright__ = "Copyright (C) 2023-2024, Nokia"
+__copyright__ = "Copyright (C) 2023-2026, Nokia"
 __email__ = "kacper.kozik@nokia.com, marcin.usielski@nokia.com"
 
 
@@ -69,11 +69,11 @@ class Iperf3(Iperf2):
         :param newline_chars: expected newline characters of iperf3 output
         :param runner: runner used for command
         """
-        super(Iperf3, self).__init__(connection=connection,
-                                     prompt=prompt,
-                                     newline_chars=newline_chars,
-                                     runner=runner,
-                                     options=options)
+        super().__init__(connection=connection,
+                         prompt=prompt,
+                         newline_chars=newline_chars,
+                         runner=runner,
+                         options=options)
 
     def _validate_options(self, options):
         client_only_options = [

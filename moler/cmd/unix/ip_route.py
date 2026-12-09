@@ -4,7 +4,7 @@ ip route command module.
 """
 
 __author__ = "Yang Snackwell, Marcin Usielski, Grzegorz Latuszek"
-__copyright__ = "Copyright (C) 2018-2019, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "snackwell.yang@nokia-sbell.com, marcin.usielski@nokia.com, grzegorz.latuszek@nokia.com"
 
 import re
@@ -38,7 +38,7 @@ class IpRoute(GenericUnixCommand):
         :param addr_get: Address get, parameter of unix ip route command.
         :param addr_from: From address, parameter of unix ip route command.
         """
-        super(IpRoute, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -91,7 +91,7 @@ class IpRoute(GenericUnixCommand):
                 self._parse_dev_src(line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(IpRoute, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def get_default_route(self):
         """

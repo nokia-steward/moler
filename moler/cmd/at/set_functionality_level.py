@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Kamil Pielka'
-__copyright__ = 'Copyright (C) 2022, Nokia'
+__copyright__ = 'Copyright (C) 2022-2026, Nokia'
 __email__ = 'kamil.pielka@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand
@@ -41,8 +41,8 @@ class SetFunctionalityLevel(GenericAtCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(SetFunctionalityLevel, self).__init__(connection=connection, operation='execute', prompt=prompt,
-                                                    newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.fun_level = fun_level
         self.rst = rst
         self.ret_required = False

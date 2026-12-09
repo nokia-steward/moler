@@ -44,7 +44,7 @@ class Scp(GenericUnixCommand):
         :param runner: Runner to run command
         :param repeat_password: If True then repeat last password if no more provided. If False then exception is set.
         """
-        super(Scp, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -99,7 +99,7 @@ class Scp(GenericUnixCommand):
             pass
         if is_full_line:
             self._sent_password = False  # Clear flag for multi passwords connections
-        return super(Scp, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_parse_success = re.compile(r"^(?P<FILENAME>\S+)\s+.*\d+%.*")
 

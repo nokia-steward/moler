@@ -8,7 +8,7 @@ from moler.exceptions import CommandFailure
 import re
 
 __author__ = 'Marcin Usielski'
-__copyright__ = 'Copyright (C) 2019-2020, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com'
 
 
@@ -26,8 +26,8 @@ class RunCommand(GenericScpiState):
         :param newline_chars:  new line chars on device (a list).
         :param runner: runner to run command.
         """
-        super(RunCommand, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                         runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.command = command
         self.error_regex = error_regex
         self.ret_required = False
@@ -39,7 +39,7 @@ class RunCommand(GenericScpiState):
         if is_full_line:
             if self.error_regex and self._regex_helper.search_compiled(self.error_regex, line):
                 self.set_exception(CommandFailure(self, f"Found error regex in line '{line}'"))
-        super(RunCommand, self).on_new_line(line, is_full_line)
+        super().on_new_line(line, is_full_line)
 
 
 COMMAND_OUTPUT_conf = """CONF:FREQ 1, (@1)

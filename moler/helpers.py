@@ -499,7 +499,7 @@ class ForwardingHandler(logging.Handler):
     """
 
     def __init__(self, target_logger_name):
-        super(ForwardingHandler, self).__init__(level=1)
+        super().__init__(level=1)
         self.target_logger_name = target_logger_name
         self.target_logger = logging.getLogger("moler")
 

@@ -8,7 +8,7 @@ from moler.exceptions import ParsingDone
 import re
 
 __author__ = 'Mateusz Szczurek, Sylwester Golonka'
-__copyright__ = 'Copyright (C) 2019, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'mateusz.m.szczurek@nokia.com, sylwester.golonka@nokia.com'
 
 
@@ -26,7 +26,7 @@ class Head(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Head, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.path = path
         self.options = options
         self.current_ret["LINES"] = []
@@ -58,7 +58,7 @@ class Head(GenericUnixCommand):
                 self._parse_line(line)
             except ParsingDone:
                 pass
-        return super(Head, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_parse_error = re.compile(r'head:\s(?P<PATH>.*):\s(?P<ERROR>.*)')
 

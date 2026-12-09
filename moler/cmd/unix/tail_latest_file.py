@@ -8,7 +8,7 @@ import time
 from moler.cmd.unix.genericunix import GenericUnixCommand
 
 __author__ = 'Tomasz Krol, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2020-2024, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'tomasz.krol@nokia.com, marcin.usielski@nokia.com'
 
 
@@ -26,8 +26,8 @@ class TailLatestFile(GenericUnixCommand):
         :param time_for_failure: time (in seconds) for failure indication from first line of output. Set to 0 if skip
         all failure indications.
         """
-        super(TailLatestFile, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                             runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
 
         self.directory = directory
         self.file_pattern = file_pattern
@@ -84,7 +84,7 @@ class TailLatestFile(GenericUnixCommand):
         if is_full_line:
             if not self._first_line_time:
                 self._first_line_time = time.monotonic()
-        super(TailLatestFile, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     def is_failure_indication(self, line, is_full_line):
         """

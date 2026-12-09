@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Adam Klekowski'
-__copyright__ = 'Copyright (C) 2021, Nokia'
+__copyright__ = 'Copyright (C) 2021-2026, Nokia'
 __email__ = 'adam.klekowski@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand
@@ -28,8 +28,8 @@ class SetMode(GenericAtCommand):
 
     def __init__(self, selected_mode, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of SetMode class"""
-        super(SetMode, self).__init__(connection, operation='execute', prompt=prompt,
-                                      newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.selected_mode = selected_mode.lower()
 
         if self.selected_mode not in SetMode.mode2cops_value:

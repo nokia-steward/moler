@@ -8,7 +8,7 @@ https://drive.google.com/file/d/1hnt_gnJT55Fr-aR4IhOX4HKuuLxWwhd_/view?pli=1
 """
 
 __author__ = 'Piotr Wojdan, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2024, Nokia'
+__copyright__ = 'Copyright (C) 2024-2026, Nokia'
 __email__ = 'piotr.wojdan@nokia.com, marcin.usielski@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand
@@ -42,8 +42,8 @@ class GtCellLock(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(GtCellLock, self).__init__(connection, operation="execute", prompt=prompt,
-                                         newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.enable = enable
         self.net_mode = convert_to_int(net_mode, none_if_cannot_convert=True)

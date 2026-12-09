@@ -39,8 +39,8 @@ class GenericUnixCommand(CommandTextualGeneric, metaclass=abc.ABCMeta):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(GenericUnixCommand, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                                 runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.remove_all_known_special_chars_from_terminal_output = True
         self.re_fail = re.compile(r_cmd_failure_cause_alternatives, re.IGNORECASE)
 
@@ -66,7 +66,7 @@ class GenericUnixCommand(CommandTextualGeneric, metaclass=abc.ABCMeta):
                 self._parse_control_z(line=line)
             except ParsingDone:
                 pass
-        return super(GenericUnixCommand, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def on_timeout(self) -> None:
         """
@@ -79,7 +79,7 @@ class GenericUnixCommand(CommandTextualGeneric, metaclass=abc.ABCMeta):
             self._ctrl_z_sent = True
             self._log_timeout()
         else:
-            super(GenericUnixCommand, self).on_timeout()
+            super().on_timeout()
 
     def set_timeout_action(self, action: str, all_instances: bool = False) -> str:
         """
@@ -127,7 +127,7 @@ class GenericUnixCommand(CommandTextualGeneric, metaclass=abc.ABCMeta):
         """
         if not self._kill_ctrl_z_job_done and self._ctrl_z_sent:
             return False
-        return super(GenericUnixCommand, self).is_end_of_cmd_output(line=line)
+        return super().is_end_of_cmd_output(line=line)
 
     # [2]+  Stopped
     _re_ctrl_z_stopped = re.compile(r"\[(?P<JOB_ID>\d+)\]\+\s+Stopped")

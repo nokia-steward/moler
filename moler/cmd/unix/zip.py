@@ -4,7 +4,7 @@ Zip command module.
 """
 
 __author__ = 'Haili Guo'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'haili.guo@nokia-sbell.com'
 
 
@@ -18,7 +18,7 @@ class Zip(GenericUnixCommand):
 
     def __init__(self, connection, options, file_name, zip_file, timeout=60, prompt=None, newline_chars=None,
                  runner=None):
-        super(Zip, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         # Parameters defined by calling the command
         self.options = options
         self.file_name = file_name
@@ -39,7 +39,7 @@ class Zip(GenericUnixCommand):
                 self._parse_error_via_output_line(line)
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
-        return super(Zip, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_zip_line = re.compile(r'(?P<error>zip error:.*)')
 

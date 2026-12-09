@@ -6,7 +6,7 @@ Moler's device has 2 main responsibilities:
 """
 
 __author__ = 'Grzegorz Latuszek, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2020-2025, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com, marcin.usielski@nokia.com'
 
 from moler.device.unixremote import UnixRemote
@@ -65,11 +65,11 @@ class AtRemote(UnixRemote):
                         commands and events when they are required for the first time.
         """
         initial_state = initial_state if initial_state is not None else AtRemote.at_remote
-        super(AtRemote, self).__init__(name=name, io_connection=io_connection,
-                                       io_type=io_type, variant=variant,
-                                       io_constructor_kwargs=io_constructor_kwargs,
-                                       sm_params=sm_params, initial_state=initial_state,
-                                       lazy_cmds_events=lazy_cmds_events)
+        super().__init__(name=name, io_connection=io_connection,
+                         io_type=io_type, variant=variant,
+                         io_constructor_kwargs=io_constructor_kwargs,
+                         sm_params=sm_params, initial_state=initial_state,
+                         lazy_cmds_events=lazy_cmds_events)
 
     def _overwrite_prompts(self):
         super()._overwrite_prompts()
@@ -251,7 +251,7 @@ class AtRemote(UnixRemote):
         :param sm_params: dict with parameters of state machine for device.
         :return: None
         """
-        super(AtRemote, self)._configure_state_machine(sm_params)
+        super()._configure_state_machine(sm_params)
 
         # copy prompt for AT_REMOTE/ctrl_c from UNIX_REMOTE_ROOT/exit
         hops_config = self._configurations[AtRemote.connection_hops]
@@ -266,7 +266,7 @@ class AtRemote(UnixRemote):
         :param observer: observer type, available: cmd, events
         :return: available cmds or events for specific device state.
         """
-        available = super(AtRemote, self)._get_packages_for_state(state, observer)
+        available = super()._get_packages_for_state(state, observer)
 
         if not available:
             if state == AtRemote.at_remote:

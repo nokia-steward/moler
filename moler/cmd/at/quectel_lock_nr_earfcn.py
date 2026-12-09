@@ -9,7 +9,7 @@ This is internal Quectel AT command
 """
 
 __author__ = 'Jakub Kochaniak'
-__copyright__ = 'Copyright (C) 2023, Nokia'
+__copyright__ = 'Copyright (C) 2023-2026, Nokia'
 __email__ = 'jakub.kochaniak@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand
@@ -33,8 +33,8 @@ class QuectelLockNrEarfcn(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(QuectelLockNrEarfcn, self).__init__(connection, operation="execute", prompt=prompt,
-                                                  newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.earfcn = int(earfcn)
         self.scs = int(scs)

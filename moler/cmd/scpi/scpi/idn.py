@@ -7,7 +7,7 @@ SCPI command idn module.
 from moler.cmd.scpi.scpi.genericscpistate import GenericScpiState
 
 __author__ = "Marcin Usielski"
-__copyright__ = "Copyright (C) 2019, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "marcin.usielski@nokia.com"
 
 
@@ -21,7 +21,7 @@ class Idn(GenericScpiState):
         :param newline_chars:  new line chars on device (a list).
         :param runner: runner to run command.
         """
-        super(Idn, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -35,7 +35,7 @@ class Idn(GenericScpiState):
     def on_new_line(self, line, is_full_line):
         if is_full_line:
             self.current_ret["RAW_OUTPUT"].append(line)
-        return super(Idn, self).on_new_line(line=line, is_full_line=is_full_line)
+        return super().on_new_line(line=line, is_full_line=is_full_line)
 
 
 COMMAND_OUTPUT = """*idn?

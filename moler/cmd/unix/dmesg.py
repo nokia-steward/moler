@@ -6,13 +6,13 @@ from moler.cmd.unix.genericunix import GenericUnixCommand
 from moler.exceptions import ParsingDone
 
 __author__ = 'Sylwester Golonka'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'sylwester.golonka@nokia.com'
 
 
 class Dmesg(GenericUnixCommand):
     def __init__(self, connection, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Dmesg, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.options = options
         self.current_ret["LINES"] = []
 
@@ -28,7 +28,7 @@ class Dmesg(GenericUnixCommand):
                 self._parse_line(line)
             except ParsingDone:
                 pass
-        return super(Dmesg, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _parse_line(self, line):
         if not line == "":

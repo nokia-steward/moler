@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Jakub Kochaniak'
-__copyright__ = 'Copyright (C) 2023, Nokia'
+__copyright__ = 'Copyright (C) 2023-2026, Nokia'
 __email__ = 'jakub.kochaniak@nokia.com'
 
 import re
@@ -34,8 +34,8 @@ class GetCellIdGprs(GenericAtCommand):
         :param newline_chars: Characters to split local lines - list.
         :param runner: Runner to run command.
         """
-        super(GetCellIdGprs, self).__init__(connection, operation='execute', prompt=prompt,
-                                            newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
 
     def build_command_string(self):
         return "AT+CGREG?"
@@ -64,7 +64,7 @@ class GetCellIdGprs(GenericAtCommand):
                 self._parse_cell_data_gprs(line)
             except ParsingDone:
                 pass
-        return super(GetCellIdGprs, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # +C(G)REG: <raw_output> / <n>
     _re_raw_data = re.compile(r'^\s*\+C(G)?REG:\s(?P<raw_output>(?P<n>\d+).*).*$')

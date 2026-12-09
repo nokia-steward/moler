@@ -4,7 +4,7 @@ Chgrp command module.
 """
 
 __author__ = 'Adrianna Pienkowska'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'adrianna.pienkowska@nokia.com'
 
 
@@ -16,7 +16,7 @@ import re
 
 class Chgrp(GenericUnixCommand):
     def __init__(self, connection, files, group, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Chgrp, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.options = options
         self.files = files
         self.group = group
@@ -39,7 +39,7 @@ class Chgrp(GenericUnixCommand):
                 self._command_failure(line)
             except ParsingDone:
                 pass
-        return super(Chgrp, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_error = re.compile(r"chgrp:\s(?P<ERROR_MSG>.*)", re.IGNORECASE)
 

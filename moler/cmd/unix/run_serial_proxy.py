@@ -4,7 +4,7 @@ Run moler_serial_proxy command
 """
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 import re
@@ -28,8 +28,8 @@ class RunSerialProxy(CommandChangingPrompt):
         """
         self.serial_devname = serial_devname
         proxy_prompt = fr"{serial_devname}>"
-        super(RunSerialProxy, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                             runner=runner, expected_prompt=proxy_prompt, target_newline=target_newline)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner, expected_prompt=proxy_prompt, target_newline=target_newline)
         self.ret_required = False
         self._python_shell_exit_sent = False
         self.allowed_newline_after_prompt = True
@@ -55,7 +55,7 @@ class RunSerialProxy(CommandChangingPrompt):
             self._check_command_failure(line)
         except ParsingDone:
             pass
-        super(RunSerialProxy, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     # error in python code of proxy - will show Traceback on python shell
     _re_command_fail = re.compile(fr"{r_cmd_failure_cause_alternatives}|traceback", re.IGNORECASE)

@@ -4,7 +4,7 @@ Ctrl+Z command module.
 """
 
 __author__ = 'Marcin Usielski'
-__copyright__ = 'Copyright (C) 2024, Nokia'
+__copyright__ = 'Copyright (C) 2024-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com'
 
 import re
@@ -60,7 +60,7 @@ class CtrlZ(CtrlC):
                 self._process_id(line)
             except ParsingDone:
                 pass
-        super(CtrlZ, self).on_new_line(line, is_full_line)
+        super().on_new_line(line, is_full_line)
 
     # [2]+  Stopped                 ping 10.83.200.200
     _re_ctrl_z = re.compile(r'\[(?P<ID>\d+)\]\+\s+Stopped\s+(?P<PROCESS>.*)')

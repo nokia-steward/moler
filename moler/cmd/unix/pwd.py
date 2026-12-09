@@ -8,7 +8,7 @@ from moler.cmd.unix.genericunix import GenericUnixCommand
 from moler.exceptions import ParsingDone
 
 __author__ = 'Yang Snackwell, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2020, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'snackwell.yang@nokia-sbell.com, marcin.usielski@nokia.com'
 
 
@@ -24,7 +24,7 @@ class Pwd(GenericUnixCommand):
         :param runner: Runner to run command.
         :param options: Options of unix ls command
         """
-        super(Pwd, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         self.ret_required = True
         self.options = options
 
@@ -52,7 +52,7 @@ class Pwd(GenericUnixCommand):
                 self._parse_pwd_line(line)
             except ParsingDone:
                 pass
-        return super(Pwd, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_pwd_line = re.compile(r"^(?P<full_path>(?P<path_to_current>.*)/(?P<current_path>.*))$")
 

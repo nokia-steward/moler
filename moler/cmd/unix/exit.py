@@ -4,7 +4,7 @@ Exit command module.
 """
 
 __author__ = 'Michal Ernst, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2023, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'michal.ernst@nokia.com, marcin.usielski@nokia.com'
 
 
@@ -23,9 +23,9 @@ class Exit(CommandChangingPrompt):
         :param target_newline: newline on device when command is finished and prompt is changed.
         :param start_command_immediately: set True to set command_started before execution, False otherwise
         """
-        super(Exit, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner,
-                                   expected_prompt=expected_prompt, target_newline=target_newline,
-                                   allowed_newline_after_prompt=allowed_newline_after_prompt)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner,
+                         expected_prompt=expected_prompt, target_newline=target_newline,
+                         allowed_newline_after_prompt=allowed_newline_after_prompt)
         self._cmd_output_started = start_command_immediately
 
     def build_command_string(self):

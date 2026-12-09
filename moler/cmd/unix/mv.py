@@ -4,7 +4,7 @@ Mv command module.
 """
 
 __author__ = 'Maciej Malczyk'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'maciej.malczyk@nokia.com'
 import re
 from moler.cmd.unix.genericunix import GenericUnixCommand
@@ -13,7 +13,7 @@ from moler.exceptions import CommandFailure, ParsingDone
 
 class Mv(GenericUnixCommand):
     def __init__(self, connection, src, dst, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Mv, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
 
         self.src = src
         self.dst = dst
@@ -29,7 +29,7 @@ class Mv(GenericUnixCommand):
                 self._parse_errors(line)
             except ParsingDone:
                 pass
-        return super(Mv, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _reg_fail = re.compile(
         r'(mv: cannot (re)?move .*?: Permission denied'

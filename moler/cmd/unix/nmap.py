@@ -4,7 +4,7 @@ Nmap command module.
 """
 
 __author__ = "Yeshu Yang, Marcin Usielski, Bartosz Odziomek, Marcin Szlapa"
-__copyright__ = "Copyright (C) 2018-2022, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = (
     "yeshu.yang@nokia-sbell.com, marcin.usielski@nokia.com, bartosz.odziomek@nokia.com,"
     "marcin.szlapa@nokia.com"
@@ -37,7 +37,7 @@ class Nmap(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Nmap, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -88,7 +88,7 @@ class Nmap(GenericUnixCommand):
                 self._parse_compressors_header(line)
             except ParsingDone:
                 pass
-        return super(Nmap, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # TLSv1.2:
     _re_ssl_type = re.compile(r"(?P<PROTO>(TLS|SSL)\S+):")

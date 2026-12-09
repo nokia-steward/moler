@@ -22,7 +22,7 @@ class LineEvent(TextualEvent, metaclass=abc.ABCMeta):
         match="any",
         runner=None,
     ):
-        super(LineEvent, self).__init__(
+        super().__init__(
             connection=connection, runner=runner, till_occurs_times=till_occurs_times
         )
         self.detect_patterns = copy_list(detect_patterns)
@@ -41,14 +41,14 @@ class LineEvent(TextualEvent, metaclass=abc.ABCMeta):
         """Start background execution of command."""
 
         self._validate_start(*args, **kwargs)
-        ret = super(LineEvent, self).start(timeout, *args, **kwargs)
+        ret = super().start(timeout, *args, **kwargs)
         self.life_status._is_running = True  # pylint: disable=protected-access
 
         return ret
 
     def _validate_start(self, *args, **kwargs):
         # check base class invariants first
-        super(LineEvent, self)._validate_start(*args, **kwargs)
+        super()._validate_start(*args, **kwargs)
         # then what is needed for command
         if not self.detect_patterns:
             # no chance to start CMD

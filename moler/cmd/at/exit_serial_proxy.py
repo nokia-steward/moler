@@ -2,7 +2,7 @@
 """Exit AtConsole<->stdio proxy"""
 
 __author__ = ' Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 import re
@@ -12,8 +12,8 @@ from moler.exceptions import ParsingDone
 
 class ExitSerialProxy(CommandTextualGeneric):
     def __init__(self, connection, prompt=None, newline_chars=None, runner=None):
-        super(ExitSerialProxy, self).__init__(connection=connection, prompt=prompt,
-                                              newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
         self.target_newline = "\n"
         self._python_shell_exit_sent = False
@@ -35,7 +35,7 @@ class ExitSerialProxy(CommandTextualGeneric):
         except ParsingDone:
             pass  # line has been fully parsed by one of above parse-methods
         else:
-            return super(ExitSerialProxy, self).on_new_line(line, is_full_line)
+            return super().on_new_line(line, is_full_line)
 
     def _exit_from_python_shell(self, line):
         """

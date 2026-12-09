@@ -3,7 +3,7 @@
 Testing of cd command.
 """
 __author__ = 'Michal Ernst'
-__copyright__ = 'Copyright (C) 2018-2020, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'michal.ernst@nokia.com'
 
 import pytest
@@ -36,14 +36,14 @@ def test_command_unicode_error(buffer_connection, command_output_and_expected_re
         def __init__(self, *args, **kwargs):
             self.raise_unicode = True
             self.nr = 0
-            super(CdUnicodeError, self).__init__(*args, **kwargs)
+            super().__init__(*args, **kwargs)
 
         def on_new_line(self, line, is_full_line):
             if self.raise_unicode:
                 self.nr += 1
                 exc = UnicodeDecodeError("utf-8", b'abcdef', 0, 1, "Unknown")
                 raise exc
-            super(CdUnicodeError, self).on_new_line(line, is_full_line)
+            super().on_new_line(line, is_full_line)
 
     cmd = CdUnicodeError(connection=buffer_connection.moler_connection, path="/home/user/")
     cmd_start_string = f"{cmd.command_string}\n"

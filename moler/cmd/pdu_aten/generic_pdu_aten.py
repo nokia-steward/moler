@@ -21,5 +21,5 @@ class GenericPduAten(CommandTextualGeneric, metaclass=abc.ABCMeta):
         :param runner: runner to run command.
         """
 
-        super(GenericPduAten, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                             runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)

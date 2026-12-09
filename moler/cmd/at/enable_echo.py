@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Adam Klekowski'
-__copyright__ = 'Copyright (C) 2020-2021, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'adam.klekowski@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand
@@ -28,8 +28,8 @@ class EnableEcho(GenericAtCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(EnableEcho, self).__init__(connection, operation="execute", prompt=prompt,
-                                         newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
 
     def build_command_string(self):

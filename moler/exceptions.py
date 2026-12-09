@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = 'Grzegorz Latuszek, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2025, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com, marcin.usielski@nokia.com'
 
 
@@ -28,7 +28,7 @@ class NoResultSinceCancelCalled(CancelledError):
     def __init__(self, connection_observer):
         """Create instance of NoResultSinceCancelCalled exception"""
         err_msg = f'for {connection_observer}'
-        super(NoResultSinceCancelCalled, self).__init__(err_msg)
+        super().__init__(err_msg)
         self.connection_observer = connection_observer
 
 
@@ -41,7 +41,7 @@ class ResultNotAvailableYet(InvalidStateError):
     def __init__(self, connection_observer):
         """Create instance of ResultNotAvailableYet exception"""
         err_msg = f'for {connection_observer}'
-        super(ResultNotAvailableYet, self).__init__(err_msg)
+        super().__init__(err_msg)
         self.connection_observer = connection_observer
 
 
@@ -49,7 +49,7 @@ class ConnectionObserverNotStarted(InvalidStateError):
     def __init__(self, connection_observer):
         """Create instance of ConnectionObserverNotStarted exception"""
         err_msg = f'for {connection_observer}'
-        super(ConnectionObserverNotStarted, self).__init__(err_msg)
+        super().__init__(err_msg)
         self.connection_observer = connection_observer
 
 
@@ -57,7 +57,7 @@ class ResultAlreadySet(InvalidStateError):
     def __init__(self, connection_observer):
         """Create instance of ResultAlreadySet exception"""
         err_msg = f'for {connection_observer}'
-        super(ResultAlreadySet, self).__init__(err_msg)
+        super().__init__(err_msg)
         self.connection_observer = connection_observer
 
 
@@ -71,16 +71,16 @@ class MolerTimeout(MolerException):
         else:
             timeout_str = str(timeout)
         err_msg = f'{kind} time {passed_time}>= {timeout_str} sec timeout'
-        super(MolerTimeout, self).__init__(err_msg)
+        super().__init__(err_msg)
         self.timeout = timeout
 
 
 class ConnectionObserverTimeout(MolerTimeout):
     def __init__(self, connection_observer, timeout, kind='run', passed_time=''):
         """Create instance of ConnectionObserverTimeout exception"""
-        super(ConnectionObserverTimeout, self).__init__(timeout=timeout,
-                                                        kind=f'{connection_observer} {kind}',
-                                                        passed_time=passed_time)
+        super().__init__(timeout=timeout,
+                         kind=f'{connection_observer} {kind}',
+                         passed_time=passed_time)
         self.connection_observer = connection_observer
 
 
@@ -93,7 +93,7 @@ class NoCommandStringProvided(MolerException):
         """Create instance of NoCommandStringProvided exception"""
         fix_info = 'fill .command_string member before starting command'
         err_msg = f'for {command}\nYou should {fix_info}'
-        super(NoCommandStringProvided, self).__init__(err_msg)
+        super().__init__(err_msg)
         self.command = command
 
 
@@ -102,7 +102,7 @@ class NoDetectPatternProvided(MolerException):
         """Create instance of NoDetectPatternProvided exception"""
         fix_info = 'fill .detect_patterns member before starting event'
         err_msg = f'for {command}\nYou should {fix_info}'
-        super(NoDetectPatternProvided, self).__init__(err_msg)
+        super().__init__(err_msg)
         self.command = command
 
 
@@ -110,7 +110,7 @@ class NoConnectionProvided(MolerException):
     def __init__(self, connection_observer):
         """Create instance of NoConnectionProvided exception"""
         err_msg = f'for {connection_observer}'
-        super(NoConnectionProvided, self).__init__(err_msg)
+        super().__init__(err_msg)
         self.connection_observer = connection_observer
 
 
@@ -118,33 +118,33 @@ class CommandFailure(MolerException):
     def __init__(self, command, message):
         err_msg = f"Command '{command.__class__.__module__}.{command.__class__.__name__}' ('{command.command_string}') failed with >>{message}<<."
         self.command = command
-        super(CommandFailure, self).__init__(err_msg)
+        super().__init__(err_msg)
 
 
 class CommandWrongState(MolerException):
     def __init__(self, command, expected_state, current_state):
         err_msg = f"Command '{command.command_string}' tried to run in state '{current_state}' but created in '{expected_state}'."
         self.command = command
-        super(CommandWrongState, self).__init__(err_msg)
+        super().__init__(err_msg)
 
 
 class EventWrongState(MolerException):
     def __init__(self, event, expected_state, current_state):
         err_msg = f"Event '{event.event_name}' tried to run in state '{current_state}' but created in '{expected_state}'."
         self.event = event
-        super(EventWrongState, self).__init__(err_msg)
+        super().__init__(err_msg)
 
 
 class ExecutionException(MolerException):
     def __init__(self, msg):
-        super(ExecutionException, self).__init__(msg)
+        super().__init__(msg)
 
 
 class DeviceFailure(MolerException):
     def __init__(self, device, message):
         self.device = device
         err_msg = f"Device '{device}' failed with '{message}'."
-        super(DeviceFailure, self).__init__(err_msg)
+        super().__init__(err_msg)
 
 
 class DeviceChangeStateFailure(DeviceFailure):
@@ -153,4 +153,4 @@ class DeviceChangeStateFailure(DeviceFailure):
             device_name = 'unknown name'
         self.device = device
         err_msg = f"Exception raised by device '{device}' ({device_name}) SM when try to changing state: '{exception}'."
-        super(DeviceChangeStateFailure, self).__init__(device, err_msg)
+        super().__init__(device, err_msg)

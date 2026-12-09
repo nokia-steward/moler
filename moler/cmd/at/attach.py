@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = ' Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 from moler.cmd.at.genericat import GenericAtCommand
@@ -23,8 +23,8 @@ class Attach(GenericAtCommand):
     """
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of Attach class"""
-        super(Attach, self).__init__(connection, operation="execute", prompt=prompt,
-                                     newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.timeout = 180
         self.ret_required = False
 

@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 
@@ -27,8 +27,8 @@ class At(GenericAtCommand):
         Create instance of At class
         :param connection: connection used to send command and receive its output
         """
-        super(At, self).__init__(connection, operation="execute", prompt=prompt,
-                                 newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation="execute", prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
         self.ret_required = False
 
     def build_command_string(self):

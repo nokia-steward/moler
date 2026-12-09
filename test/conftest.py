@@ -4,7 +4,7 @@ Testing resources for tests of AT commands.
 """
 
 __author__ = 'Grzegorz Latuszek, Marcin Usielski, Michal Ernst'
-__copyright__ = 'Copyright (C) 2018-2024, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com, marcin.usielski@nokia.com, michal.ernst@nokia.com'
 
 from pytest import fixture
@@ -163,7 +163,7 @@ def nice_cmd():
 
     class NiceCommand(Command):
         def __init__(self, nice='', connection=None):
-            super(NiceCommand, self).__init__(connection=connection)
+            super().__init__(connection=connection)
             self.nice = nice
 
         def data_received(self, data, recv_time):

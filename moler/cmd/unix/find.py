@@ -4,7 +4,7 @@ Find command module.
 """
 
 __author__ = "Adrianna Pienkowska, Marcin Usielski"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "adrianna.pienkowska@nokia.com, marcin.usielski@nokia.com"
 
 import re
@@ -34,7 +34,7 @@ class Find(GenericUnixCommand):
         :param operators: operators of unix command find
         :param runner: Runner to run command
         """
-        super(Find, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -74,7 +74,7 @@ class Find(GenericUnixCommand):
                 self._parse_file(line)
             except ParsingDone:
                 pass
-        return super(Find, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_permission_denied = re.compile(
         r"find:\s(?P<PERMISSION_DENIED>.*Permission denied)", re.IGNORECASE

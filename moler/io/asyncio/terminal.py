@@ -40,7 +40,7 @@ class AsyncioTerminal(IOConnection):
     """Implementation of Terminal connection using asyncio."""
     def __init__(self, moler_connection, cmd=None, first_prompt=None, dimensions=(100, 300), logger=None):
         """Initialization of Terminal connection."""
-        super(AsyncioTerminal, self).__init__(moler_connection=moler_connection)
+        super().__init__(moler_connection=moler_connection)
         self.moler_connection.how2send = self.send  # need to map synchronous methods
         # TODO: do we want connection.name?
         self.name = moler_connection.name
@@ -71,7 +71,7 @@ class AsyncioTerminal(IOConnection):
 
     async def open(self):
         """Open AsyncioTerminal connection & start running it inside asyncio loop."""
-        ret = super(AsyncioTerminal, self).open()
+        ret = super().open()
         if not self._transport:
             self._shell_operable = asyncio.Future()
             # TODO: pass self.dimensions into pty construction
@@ -124,7 +124,7 @@ class AsyncioTerminal(IOConnection):
             else:
                 return
         self.logger.debug(f"<|{data}")
-        super(AsyncioTerminal, self).data_received(data, recv_time)
+        super().data_received(data, recv_time)
 
     @property
     def name(self):
@@ -151,11 +151,11 @@ class AsyncioInThreadTerminal(IOConnection):
         """Initialization of Terminal connection."""
         self._async_terminal = AsyncioTerminal(moler_connection=moler_connection, cmd=cmd, first_prompt=first_prompt,
                                                dimensions=dimensions, logger=logger)
-        super(AsyncioInThreadTerminal, self).__init__(moler_connection=moler_connection)
+        super().__init__(moler_connection=moler_connection)
 
     def open(self):
         """Open TCP connection."""
-        ret = super(AsyncioInThreadTerminal, self).open()
+        ret = super().open()
         thread4async = get_asyncio_loop_thread()
         thread4async.run_async_coroutine(self._async_terminal.open(), timeout=600.5)  # await initial prompt may be longer
         # no need for 'def send()' in this class since sending goes via moler connection
@@ -222,7 +222,7 @@ class PtySubprocessProtocol(asyncio.SubprocessProtocol):
         self.transport = None
         self.pty_fd = pty_fd
         self.complete = asyncio.Future()
-        super(PtySubprocessProtocol, self).__init__()
+        super().__init__()
         self.forward_data = None  # expecting function like:   lambda data: ...
 
     def connection_made(self, transport):
@@ -232,7 +232,7 @@ class PtySubprocessProtocol(asyncio.SubprocessProtocol):
 
     def pipe_data_received(self, fd, data):
         # This function is not called (since pty's are being used)
-        super(PtySubprocessProtocol, self).pipe_data_received(fd, data)
+        super().pipe_data_received(fd, data)
 
     def pipe_connection_lost(self, fd, exc):
         """Called when a file descriptor associated with the child process is
@@ -240,7 +240,7 @@ class PtySubprocessProtocol(asyncio.SubprocessProtocol):
 
         fd is the int file descriptor that was closed.
         """
-        super(PtySubprocessProtocol, self).pipe_connection_lost(fd, exc)
+        super().pipe_connection_lost(fd, exc)
 
     def process_exited(self):
         """Called when subprocess has exited."""

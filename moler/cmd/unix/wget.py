@@ -3,7 +3,7 @@
 Wget command module.
 """
 __author__ = "Agnieszka Bylica, Michal Ernst"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "agnieszka.bylica@nokia.com, michal.ernst@nokia.com"
 
 import re
@@ -22,7 +22,7 @@ class Wget(GenericUnixCommand):
         newline_chars=None,
         runner=None,
     ):
-        super(Wget, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -49,7 +49,7 @@ class Wget(GenericUnixCommand):
                 self._parse_line_complete(line)
             except ParsingDone:
                 pass
-        super(Wget, self).on_new_line(line, is_full_line)
+        super().on_new_line(line, is_full_line)
 
     _re_command_error = []
     _re_command_error.append(

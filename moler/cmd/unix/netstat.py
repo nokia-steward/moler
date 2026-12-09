@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __author__ = "Mateusz Szczurek, Michal Ernst"
-__copyright__ = "Copyright (C) 2019, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "mateusz.m.szczurek@nokia.com, michal.ernst@nokia.com"
 
 import re
@@ -25,7 +25,7 @@ class Netstat(GenericUnixCommand):
         :param newline_chars: Characters to split lines - list.
         :param runner: Runner to run command.
         """
-        super(Netstat, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -67,7 +67,7 @@ class Netstat(GenericUnixCommand):
                 self._parse_statistics(line)
         except ParsingDone:
             pass  # line has been fully parsed by one of above parse-methods
-        return super(Netstat, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # Active UNIX domain sockets (w/o servers)
     _re_active = re.compile(

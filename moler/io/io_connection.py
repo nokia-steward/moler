@@ -50,7 +50,7 @@ class IOConnection:
 
         :param moler_connection: object of abstract class moler.connection.Connection
         """
-        super(IOConnection, self).__init__()
+        super().__init__()
         self._connect_subscribers: List[Callable] = []
         self._connect_subscribers_lock = Lock()
         self._disconnect_subscribers: List[Callable] = []

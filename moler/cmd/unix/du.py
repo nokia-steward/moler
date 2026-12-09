@@ -4,7 +4,7 @@ du command module.
 """
 
 __author__ = "Marcin Szlapa"
-__copyright__ = "Copyright (C) 2019-2023, Nokia"
+__copyright__ = "Copyright (C) 2019-2026, Nokia"
 __email__ = "marcin.szlapa@nokia.com"
 
 import re
@@ -29,7 +29,7 @@ class Du(GenericUnixCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(Du, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -63,7 +63,7 @@ class Du(GenericUnixCommand):
                 self._parse_du_bytes(line)
             except ParsingDone:
                 pass
-        return super(Du, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # 4       ./directory/directory2
     _re_du = re.compile(r"(?P<NUMBER>^\d+)\s+(?P<DIRECTORY>\S*$)")

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2019, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 
@@ -19,8 +19,8 @@ class Shutdown(GenericUnixLineEvent):
         :param till_occurs_times: number of event occurrences
         :param runner: Runner to run event
         """
-        super(Shutdown, self).__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
-                                       detect_patterns=[r"system is going down for (\w+) at (.+)"])
+        super().__init__(connection=connection, runner=runner, till_occurs_times=till_occurs_times,
+                         detect_patterns=[r"system is going down for (\w+) at (.+)"])
 
 
 EVENT_OUTPUT_SIMPLE = """

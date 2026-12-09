@@ -4,7 +4,7 @@ cd command module.
 """
 
 __author__ = 'Michal Ernst, Marcin Usielski, Tomasz Krol'
-__copyright__ = 'Copyright (C) 2018-2019, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'michal.ernst@nokia.com, marcin.usielski@nokia.com, tomasz.krol@nokia.com'
 
 
@@ -24,7 +24,7 @@ class Cd(GenericUnixCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(Cd, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
 
         # Parameters defined by calling the command
         self.path = path
@@ -58,7 +58,7 @@ class Cd(GenericUnixCommand):
             except ParsingDone:
                 pass  # line has been fully parsed by one of above parse-methods
         else:
-            super(Cd, self).on_new_line(line, is_full_line)
+            super().on_new_line(line, is_full_line)
 
     def _is_target_prompt(self, line):
         """

@@ -5,7 +5,7 @@ LxcAttach command module.
 
 
 __author__ = 'Agnieszka Bylica, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2019-2020, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'agnieszka.bylica@nokia.com, marcin.usielski@nokia.com'
 
 
@@ -31,8 +31,8 @@ class LxcAttach(CommandChangingPrompt):
         :param options: command options as string.
         :param expected_prompt: prompt after calling command.
         """
-        super(LxcAttach, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                        runner=runner, expected_prompt=expected_prompt)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner, expected_prompt=expected_prompt)
 
         self.name = name
         self.options = options
@@ -61,7 +61,7 @@ class LxcAttach(CommandChangingPrompt):
             self._command_error(line)
         except ParsingDone:
             pass
-        super(LxcAttach, self).on_new_line(line, is_full_line)
+        super().on_new_line(line, is_full_line)
 
     # lxc-attach: 0x2013: attach.c: lxc_attach: 843 Failed to get init pid.
     _re_command_error = re.compile(r'(?P<ERROR>lxc-attach:\s+.+)', re.I)

@@ -4,7 +4,7 @@ History command module.
 """
 
 __author__ = 'Marcin Szlapa'
-__copyright__ = 'Copyright (C) 2019, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'marcin.szlapa@nokia.com'
 
 from moler.cmd.unix.genericunix import GenericUnixCommand
@@ -24,8 +24,8 @@ class History(GenericUnixCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(History, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                      runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
 
     def build_command_string(self):
         """
@@ -47,7 +47,7 @@ class History(GenericUnixCommand):
                 self._parse_history(line)
             except ParsingDone:
                 pass
-        return super(History, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     #     8  cat directory/file
     _re_history = re.compile(r"\s*(?P<NUMBER>\d+)\s+(?P<CMD>.+)")

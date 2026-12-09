@@ -4,7 +4,7 @@ Sync command module.
 """
 
 __author__ = 'Julia Patacz, Bartosz Odziomek'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'julia.patacz@nokia.com, bartosz.odziomek@nokia.com'
 
 from moler.cmd.unix.genericunix import GenericUnixCommand
@@ -18,7 +18,7 @@ class Sync(GenericUnixCommand):
         :param newline_chars: characters to split lines.
         :param runner: Runner to run command
         """
-        super(Sync, self).__init__(connection, prompt, newline_chars, runner=runner)
+        super().__init__(connection, prompt, newline_chars, runner=runner)
         self.ret_required = False
 
     def build_command_string(self):

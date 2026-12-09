@@ -9,7 +9,7 @@ from moler.cmd.pdu_aten.pdu.generic_pdu import GenericPdu
 from moler.exceptions import ParsingDone
 
 __author__ = "Marcin Usielski"
-__copyright__ = "Copyright (C) 2020, Nokia"
+__copyright__ = "Copyright (C) 2020-2026, Nokia"
 __email__ = "marcin.usielski@nokia.com"
 
 
@@ -33,7 +33,7 @@ class ReadStatus(GenericPdu):
         :param newline_chars:  new line chars on device (a list).
         :param runner: runner to run command.
         """
-        super(ReadStatus, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -57,7 +57,7 @@ class ReadStatus(GenericPdu):
                 self._parse_value(line=line)
             except ParsingDone:
                 pass
-        super(ReadStatus, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     # Outlet 01 on
     _re_outlet = re.compile(r"Outlet (?P<ID>\d+) (?P<VALUE>on|off)", re.IGNORECASE)

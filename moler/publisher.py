@@ -33,7 +33,7 @@ class Publisher:
 
     def __init__(self):
         """Create Publisher instance."""
-        super(Publisher, self).__init__()
+        super().__init__()
         self._subscribers = {}
         self._subscribers_lock = Lock()
 

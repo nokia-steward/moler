@@ -4,7 +4,7 @@ Killall command module.
 """
 
 __author__ = "Yeshu Yang"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "yeshu.yang@nokia.com"
 
 import re
@@ -23,7 +23,7 @@ class Killall(GenericUnixCommand):
         newline_chars=None,
         runner=None,
     ):
-        super(Killall, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -47,7 +47,7 @@ class Killall(GenericUnixCommand):
                 self._parse_killall_verbose(line)
             except ParsingDone:
                 pass
-        return super(Killall, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _parse_no_permit(self, line):
         if self._regex_helper.search(r"(Operation not permitted)", line):

@@ -14,7 +14,7 @@ The only 3 requirements for these connections are:
 # pylint: skip-file
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 import logging
@@ -51,7 +51,7 @@ class Tcp:
     def __init__(self, port, host="localhost", receive_buffer_size=64 * 4096,
                  logger=None):
         """Initialization of TCP connection."""
-        super(Tcp, self).__init__()
+        super().__init__()
         # TODO: do we want connection.name?
         self.host = host
         self.port = port
@@ -173,9 +173,9 @@ class ThreadedTcp(Tcp):
                  port, host="localhost", receive_buffer_size=64 * 4096,
                  logger=None):
         """Initialization of TCP-threaded connection."""
-        super(ThreadedTcp, self).__init__(port=port, host=host,
-                                          receive_buffer_size=receive_buffer_size,
-                                          logger=logger)
+        super().__init__(port=port, host=host,
+                         receive_buffer_size=receive_buffer_size,
+                         logger=logger)
         self.pulling_thread = None
         # make Moler happy (3 requirements) :-)
         self.moler_connection = moler_connection  # (1)
@@ -183,7 +183,7 @@ class ThreadedTcp(Tcp):
 
     def open(self):
         """Open TCP connection & start thread pulling data from it."""
-        ret = super(ThreadedTcp, self).open()
+        ret = super().open()
         done = threading.Event()
         self.pulling_thread = TillDoneThread(target=self.pull_data,
                                              done_event=done,
@@ -196,7 +196,7 @@ class ThreadedTcp(Tcp):
         if self.pulling_thread:
             self.pulling_thread.join()
             self.pulling_thread = None
-        super(ThreadedTcp, self).close()
+        super().close()
 
     @tracked_thread.log_exit_exception
     def pull_data(self, pulling_done):

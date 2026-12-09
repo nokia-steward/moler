@@ -4,7 +4,7 @@ Run cu -l /dev/ttyS{} -s 19200 command.
 """
 
 __author__ = 'Adam Klekowski'
-__copyright__ = 'Copyright (C) 2020-2021, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'adam.klekowski@nokia.com'
 
 import re
@@ -34,12 +34,12 @@ class Cu(CommandChangingPrompt):
         self.serial_devname = serial_devname
         self.options = options
         proxy_prompt = r"Connected."
-        super(Cu, self).__init__(connection=connection,
-                                 prompt=prompt,
-                                 newline_chars=newline_chars,
-                                 expected_prompt=proxy_prompt,
-                                 target_newline=target_newline,
-                                 runner=runner)
+        super().__init__(connection=connection,
+                         prompt=prompt,
+                         newline_chars=newline_chars,
+                         expected_prompt=proxy_prompt,
+                         target_newline=target_newline,
+                         runner=runner)
         self.ret_required = False
         self._python_shell_exit_sent = False
         self.allowed_newline_after_prompt = True
@@ -68,7 +68,7 @@ class Cu(CommandChangingPrompt):
             self._check_command_failure(line)
         except ParsingDone:
             pass
-        super(Cu, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     _re_command_fail = re.compile(r_cmd_failure_cause_alternatives, re.IGNORECASE)
 

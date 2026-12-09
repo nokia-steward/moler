@@ -4,7 +4,7 @@ Cp command module.
 """
 
 __author__ = 'Julia Patacz, Marcin Usielski'
-__copyright__ = 'Copyright (C) 2018-2019, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'julia.patacz@nokia.com, marcin.usielski@nokia.com'
 
 
@@ -14,7 +14,7 @@ from moler.exceptions import CommandFailure
 
 class Cp(GenericUnixCommand):
     def __init__(self, connection, src, dst, options=None, prompt=None, newline_chars=None, runner=None):
-        super(Cp, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
 
         self.src = src
         self.dst = dst
@@ -33,7 +33,7 @@ class Cp(GenericUnixCommand):
     def on_new_line(self, line, is_full_line):
         if self._cmd_output_started and self._regex_helper.search(r'(cp\: cannot access)', line):
             self.set_exception(CommandFailure(self, f"ERROR: {self._regex_helper.group(1)}"))
-        return super(Cp, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
 
 COMMAND_OUTPUT = """

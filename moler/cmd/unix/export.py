@@ -4,7 +4,7 @@ Export command module.
 """
 
 __author__ = 'Yang Snackwell'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'snackwell.yang@nokia-sbell.com'
 
 import re
@@ -16,7 +16,7 @@ from moler.exceptions import ParsingDone
 class Export(GenericUnixCommand):
 
     def __init__(self, connection, prompt=None, newline_chars=None, ps1_param=None, set_param=None, runner=None):
-        super(Export, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars, runner=runner)
         if ps1_param or set_param:
             self.ret_required = False
         else:
@@ -38,7 +38,7 @@ class Export(GenericUnixCommand):
                 self._parse_export_line(line)
             except ParsingDone:
                 pass
-        return super(Export, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_export_line = re.compile(r"declare\s-x\s(?P<name>\S+)=\"(?P<value>.*)\"")
 

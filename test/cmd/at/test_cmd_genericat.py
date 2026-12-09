@@ -4,7 +4,7 @@ Testing AT commands base class.
 """
 
 __author__ = 'Lukasz Blaszkiewicz, Kamil Kania, Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'kamil.kania@nokia.com, grzegorz.latuszek@nokia.com'
 
 import pytest
@@ -81,7 +81,7 @@ def at_cmd_test_class():
     class AtCmdTest(GenericAtCommand):
         def __init__(self, at_command_string, connection=None, operation="execute"):
             self._at_command_string = at_command_string
-            super(AtCmdTest, self).__init__(connection, operation)
+            super().__init__(connection, operation)
 
         def build_command_string(self):
             return self._at_command_string
@@ -89,7 +89,7 @@ def at_cmd_test_class():
         def on_new_line(self, line, is_full_line):
             if is_full_line:
                 self._collect_output(line)
-            return super(AtCmdTest, self).on_new_line(line, is_full_line)
+            return super().on_new_line(line, is_full_line)
 
         def _collect_output(self, line):
             if self._is_at_cmd_echo(line):  # skip echo

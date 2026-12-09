@@ -4,7 +4,7 @@ Compress logs after time rotation.
 """
 
 __author__ = 'Marcin Usielski, Shubham Padkonde'
-__copyright__ = 'Copyright (C) 2022, Nokia'
+__copyright__ = 'Copyright (C) 2022-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com, shubhampadkonde12@gmail.com'
 
 import subprocess
@@ -20,14 +20,14 @@ class CompressedTimedRotatingFileHandler(TimedRotatingFileHandler):
                  *args, **kwargs):
         self.compress_command = compress_command
         self.compressed_file_extension = compressed_file_extension
-        super(CompressedTimedRotatingFileHandler, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
     def rotate(self, source, dest):
-        super(CompressedTimedRotatingFileHandler, self).rotate(source, dest)
+        super().rotate(source, dest)
         self._compress_file(filename=dest)
 
     def close(self):
-        super(CompressedTimedRotatingFileHandler, self).close()
+        super().close()
         self._compress_file(filename=self.baseFilename)
 
     def _compress_file(self, filename):

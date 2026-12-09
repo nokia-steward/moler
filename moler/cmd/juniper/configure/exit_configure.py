@@ -4,7 +4,7 @@ Exitconfigure command module.
 """
 
 __author__ = 'Sylwester Golonka'
-__copyright__ = 'Copyright (C) 2019, Nokia'
+__copyright__ = 'Copyright (C) 2019-2026, Nokia'
 __email__ = 'sylwester.golonka@nokia.com'
 
 from moler.cmd.juniper.genericjuniper import GenericJuniperCommand
@@ -26,8 +26,8 @@ class ExitConfigure(GenericJuniperCommand):
         :param target_newline: newline chars on remote system where ssh connects
         :param runner: Runner to run command
         """
-        super(ExitConfigure, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                            runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.ret_required = False
         self.target_newline = target_newline
         # Parameters defined by calling the command

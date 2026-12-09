@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 import re
@@ -26,8 +26,8 @@ class GetRevisionId(GenericAtCommand):
     """
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of GetRevisionId class"""
-        super(GetRevisionId, self).__init__(connection, operation='execute', prompt=prompt,
-                                            newline_chars=newline_chars, runner=runner)
+        super().__init__(connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
 
     def build_command_string(self):
         return "AT+CGMR"
@@ -49,7 +49,7 @@ class GetRevisionId(GenericAtCommand):
                 self._parse_revision(line)
             except ParsingDone:
                 pass
-        return super(GetRevisionId, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     _re_revision = re.compile(r'^\s*(?P<revision>\S.*)\s*$')
 

@@ -9,7 +9,7 @@ from moler.cmd.unix.genericunix import GenericUnixCommand
 from moler.exceptions import ParsingDone
 
 __author__ = "Marcin Szlapa"
-__copyright__ = "Copyright (C) 2020, Nokia"
+__copyright__ = "Copyright (C) 2020-2026, Nokia"
 __email__ = "marcin.szlapa@nokia.com"
 
 
@@ -28,7 +28,7 @@ class OpensslSClient(GenericUnixCommand):
         :param newline_chars: Characters to split lines
         :param runner: Runner to run command
         """
-        super(OpensslSClient, self).__init__(
+        super().__init__(
             connection, prompt=prompt, newline_chars=newline_chars, runner=runner
         )
         self.options = options
@@ -58,7 +58,7 @@ class OpensslSClient(GenericUnixCommand):
                 self._parse_properties(line)
             except ParsingDone:
                 pass
-        return super(OpensslSClient, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     #     Protocol  : TLSv1.1
     _re_properties = re.compile(

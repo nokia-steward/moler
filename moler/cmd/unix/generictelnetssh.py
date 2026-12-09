@@ -93,7 +93,7 @@ class GenericTelnetSsh(CommandChangingPrompt, metaclass=abc.ABCMeta):
         :param failure_indication: String with regex or regex object to fail command. If None then default values will be used.
          was found.
         """
-        super(GenericTelnetSsh, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -164,7 +164,7 @@ class GenericTelnetSsh(CommandChangingPrompt, metaclass=abc.ABCMeta):
             self._just_connected(line)
         except ParsingDone:
             pass
-        super(GenericTelnetSsh, self).on_new_line(line=line, is_full_line=is_full_line)
+        super().on_new_line(line=line, is_full_line=is_full_line)
 
     # Last login: Thu Nov 23 10:38:16 2017 from 127.0.0.1
     _re_last_login = re.compile(

@@ -8,7 +8,7 @@ google for: 3gpp specification 27.007
 """
 
 __author__ = 'Kamil Pielka'
-__copyright__ = 'Copyright (C) 2022, Nokia'
+__copyright__ = 'Copyright (C) 2022-2026, Nokia'
 __email__ = 'kamik.pielka@nokia.com'
 
 import re
@@ -27,8 +27,8 @@ class GetFunctionalityLevel(GenericAtCommand):
     """
     def __init__(self, connection=None, prompt=None, newline_chars=None, runner=None):
         """Create instance of GetFunctionalityLevel class"""
-        super(GetFunctionalityLevel, self).__init__(connection=connection, operation='execute', prompt=prompt,
-                                                    newline_chars=newline_chars, runner=runner)
+        super().__init__(connection=connection, operation='execute', prompt=prompt,
+                         newline_chars=newline_chars, runner=runner)
 
     def build_command_string(self):
         return "AT+CFUN?"
@@ -52,7 +52,7 @@ class GetFunctionalityLevel(GenericAtCommand):
                 self._parse_fun_level(line)
             except ParsingDone:
                 pass
-        return super(GetFunctionalityLevel, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     # +CFUN: 0
     _re_fun_level = re.compile(r'^\s*\+CFUN:\s*(?P<fun_level>[\d+]{1,3})\s*$')

@@ -6,7 +6,7 @@ Command sw.
 from moler.cmd.pdu_aten.pdu.generic_pdu import GenericPdu
 
 __author__ = 'Marcin Usielski'
-__copyright__ = 'Copyright (C) 2020, Nokia'
+__copyright__ = 'Copyright (C) 2020-2026, Nokia'
 __email__ = 'marcin.usielski@nokia.com'
 
 
@@ -24,8 +24,8 @@ class Sw(GenericPdu):
         :param newline_chars:  new line chars on device (a list).
         :param runner: runner to run command.
         """
-        super(Sw, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                 runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         self.outlet = outlet
         self.control = control
         self.option = option

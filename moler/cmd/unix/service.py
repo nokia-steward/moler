@@ -4,7 +4,7 @@ Service command module.
 """
 
 __author__ = 'Julia Patacz'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'julia.patacz@nokia.com'
 
 import re
@@ -16,8 +16,8 @@ from moler.exceptions import ParsingDone
 class Service(GenericUnixCommand):
 
     def __init__(self, connection, options, prompt=None, newline_chars=None, runner=None):
-        super(Service, self).__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
-                                      runner=runner)
+        super().__init__(connection=connection, prompt=prompt, newline_chars=newline_chars,
+                         runner=runner)
         # Parameters defined by calling the command
         self.options = options
         self.ret_required = False
@@ -37,7 +37,7 @@ class Service(GenericUnixCommand):
                 self._parse_key_value(line)
             except ParsingDone:
                 pass
-        return super(Service, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     #  [ + ]  acpid
     _re_status_service = re.compile(r"\s+(?P<STATUS>\[.*\])\s+(?P<SERVICE>\S+)")

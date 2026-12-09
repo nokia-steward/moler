@@ -140,7 +140,7 @@ def callback_exception(param_dict):
 
 class CallbackTest(object):
     def __init__(self):
-        super(CallbackTest, self).__init__()
+        super().__init__()
         self.counter = 0
 
     def callback_method(self, param_dict):

@@ -4,7 +4,7 @@ Useradd command module.
 """
 
 __author__ = "Agnieszka Bylica"
-__copyright__ = "Copyright (C) 2018, Nokia"
+__copyright__ = "Copyright (C) 2018-2026, Nokia"
 __email__ = "agnieszka.bylica@nokia.com"
 
 
@@ -25,7 +25,7 @@ class Useradd(GenericUnixCommand):
         defaults=False,
         user=None,
     ):
-        super(Useradd, self).__init__(
+        super().__init__(
             connection=connection,
             prompt=prompt,
             newline_chars=newline_chars,
@@ -59,7 +59,7 @@ class Useradd(GenericUnixCommand):
                 self._parse_line(line)
             except ParsingDone:
                 pass
-        return super(Useradd, self).on_new_line(line, is_full_line)
+        return super().on_new_line(line, is_full_line)
 
     def _parse_line(self, line):
         self.current_ret["RESULT"].append(line)

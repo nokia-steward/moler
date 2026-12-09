@@ -55,7 +55,7 @@ class ConnectionObserver(metaclass=ABCMeta):
         Create instance of ConnectionObserver class
         :param connection: connection used to receive data awaited for
         """
-        super(ConnectionObserver, self).__init__()
+        super().__init__()
         self.life_status: ConnectionObserverLifeStatus = ConnectionObserverLifeStatus()
         self.connection: AbstractMolerConnection = connection
         self.runner: ConnectionObserverRunner = self._get_runner(runner=runner)

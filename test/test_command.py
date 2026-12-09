@@ -11,7 +11,7 @@ inside test_connection_observer.py (as parametrized tests).
 """
 
 __author__ = 'Grzegorz Latuszek'
-__copyright__ = 'Copyright (C) 2018, Nokia'
+__copyright__ = 'Copyright (C) 2018-2026, Nokia'
 __email__ = 'grzegorz.latuszek@nokia.com'
 
 import importlib
@@ -36,7 +36,7 @@ def test_str_conversion_of_command_object():
     """
     class PingCmd(Command):
         def __init__(self, host='localhost', connection=None):
-            super(PingCmd, self).__init__(connection=connection)
+            super().__init__(connection=connection)
             self.command_string = f'ping {host}'
 
         def data_received(self, data, recv_time):
@@ -55,7 +55,7 @@ def test_str_conversion_of_command_object_encodes_newline_for_display():
     """Important for logs and troubleshooting"""
     class PingCmd(Command):
         def __init__(self, host='localhost', connection=None):
-            super(PingCmd, self).__init__(connection=connection)
+            super().__init__(connection=connection)
             self.command_string = f'ping {host}\n'
 
         def data_received(self, data, recv_time):
@@ -75,7 +75,7 @@ def test_repr_conversion_of_command_object():
 
     class LsCmd(Command):
         def __init__(self, options='-l', connection=None):
-            super(LsCmd, self).__init__(connection=connection)
+            super().__init__(connection=connection)
             self.command_string = f'ls {options}'
 
         def data_received(self, data, recv_time):
@@ -154,7 +154,7 @@ def test_calling_command_sends_command_string_over_connection(do_nothing_command
 
     class QuickCmd(do_nothing_command_class__for_major_base_class):
         def await_done(self, timeout=0.1):
-            return super(QuickCmd, self).await_done(timeout=timeout)
+            return super().await_done(timeout=timeout)
 
     ext_io = connection_to_remote
     ping = QuickCmd(connection=ext_io.moler_connection)
@@ -173,7 +173,7 @@ def test_calling_start_on_command_sends_command_string_over_connection(do_nothin
 
     class QuickCmd(do_nothing_command_class__for_major_base_class):
         def await_done(self, timeout=0.1):
-            return super(QuickCmd, self).await_done(timeout=timeout)
+            return super().await_done(timeout=timeout)
 
     ext_io = connection_to_remote
     ping = QuickCmd(connection=ext_io.moler_connection)
