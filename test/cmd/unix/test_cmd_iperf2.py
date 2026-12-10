@@ -600,6 +600,14 @@ def test_iperf_total_transfer_in_requested_unit(buffer_connection):
     assert iperf_cmd.total_transfer(unit="Bytes") == pytest.approx(265.0 * 2**20)
 
 
+def test_iperf_final_report_accessors_delegate_to_generic_unit_conversion(buffer_connection):
+    # final report: 222 Mbits/sec, 265 MBytes
+    iperf_cmd = _run_iperf2(buffer_connection, "basic_client")
+    assert iperf_cmd.final_bandwidth(unit="Gbits/sec") == pytest.approx(0.222)
+    assert iperf_cmd.total_transfer(unit="Mbits") == pytest.approx(265.0 * 2**20 * 8 / 10**6)
+    assert iperf_cmd.total_transfer(unit="GBytes") == pytest.approx(265.0 / 1024)
+
+
 def test_iperf_final_report_accessors_reject_unknown_unit(buffer_connection):
     iperf_cmd = _run_iperf2(buffer_connection, "basic_client")
     with pytest.raises(ValueError):
