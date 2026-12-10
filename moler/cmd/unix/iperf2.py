@@ -626,6 +626,80 @@ class Iperf2(GenericUnixCommand, Publisher):
             self.break_cmd()  # send Ctrl-C once more
             raise ParsingDone
 
+    # iperf bit units are decimal (1 Mbits == 10**6 bits), byte units are binary
+    # (1 MBytes == 2**20 Bytes) - see iperf.fr/iperf-doc.php
+    _bandwidth_unit_in_bits_per_sec = {
+        "bits/sec": 1,
+        "Kbits/sec": 10**3,
+        "Mbits/sec": 10**6,
+        "Gbits/sec": 10**9,
+        "Bytes/sec": 8,
+        "KBytes/sec": 8 * 2**10,
+        "MBytes/sec": 8 * 2**20,
+        "GBytes/sec": 8 * 2**30,
+    }
+    _transfer_unit_in_bytes = {
+        "Bytes": 1,
+        "KBytes": 2**10,
+        "MBytes": 2**20,
+        "GBytes": 2**30,
+    }
+
+    def final_bandwidth(self, unit="Mbits/sec", connection=None):
+        """
+        Bandwidth of the final report (interval 0 - max) recalculated to requested unit.
+
+        With -P the final report is the [SUM] one, so it is the only report of the command.
+
+        :param unit: one of: bits/sec, Kbits/sec, Mbits/sec, Gbits/sec, Bytes/sec, KBytes/sec, MBytes/sec, GBytes/sec
+        :param connection: key of report connection; needed only if command has more than one report (--dualtest)
+        :return: bandwidth as float or None if there is no final report (yet)
+        :raise ValueError: on unsupported unit or if more than one report exists and connection is not selected
+        """
+        divisor = self._unit_divisor(self._bandwidth_unit_in_bits_per_sec, unit)
+        report = self._get_final_report(connection)
+        if report is None:
+            return None
+        return report["Bandwidth"] * 8 / divisor
+
+    def total_transfer(self, unit="MBytes", connection=None):
+        """
+        Transfer of the final report (interval 0 - max) recalculated to requested unit.
+
+        :param unit: one of: Bytes, KBytes, MBytes, GBytes
+        :param connection: key of report connection; needed only if command has more than one report (--dualtest)
+        :return: transfer as float or None if there is no final report (yet)
+        :raise ValueError: on unsupported unit or if more than one report exists and connection is not selected
+        """
+        divisor = self._unit_divisor(self._transfer_unit_in_bytes, unit)
+        report = self._get_final_report(connection)
+        if report is None:
+            return None
+        return report["Transfer"] / divisor
+
+    @staticmethod
+    def _unit_divisor(known_units, unit):
+        try:
+            return known_units[unit]
+        except KeyError:
+            raise ValueError(
+                f"Unsupported unit '{unit}'. Supported units: {', '.join(known_units)}"
+            ) from None
+
+    def _get_final_report(self, connection):
+        reports = {
+            name: record["report"]
+            for name, record in self.current_ret["CONNECTIONS"].items()
+            if isinstance(record, dict) and "report" in record
+        }
+        if connection is not None:
+            return reports.get(connection)
+        if len(reports) > 1:
+            raise ValueError(
+                f"Found {len(reports)} final reports: {list(reports)}. Pass 'connection' to select one."
+            )
+        return next(iter(reports.values()), None)
+
     # iperf version 2.0.12 (25 June 2018) pthreads
     _re_version = re.compile(r"iperf\S*(\s+version)?\s+(?P<VERSION>\d.*\S)\s*$")
 
