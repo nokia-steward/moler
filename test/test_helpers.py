@@ -59,6 +59,86 @@ def test_converterhelper_seconds():
     assert 'm' == unit
 
 
+def test_converterhelper_data_unit_bytes_to_rate_units():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    assert converter.convert_data_unit(27750000, "Bytes/sec", "Mbits/sec") == pytest.approx(222.0)
+    assert converter.convert_data_unit(27750000, "Bytes/sec", "Kbits/sec") == pytest.approx(222000.0)
+    assert converter.convert_data_unit(27750000, "Bytes/sec", "bits/sec") == pytest.approx(222e6)
+    assert converter.convert_data_unit(27750000, "Bytes/sec", "MBytes/sec") == pytest.approx(27750000 / 2**20)
+
+
+def test_converterhelper_data_unit_size_units():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    assert converter.convert_data_unit(265, "MBytes", "KBytes") == pytest.approx(265 * 1024)
+    assert converter.convert_data_unit(265 * 2**20, "Bytes", "MBytes") == pytest.approx(265.0)
+    assert converter.convert_data_unit(1, "KBytes", "bits") == pytest.approx(8192)
+    assert converter.convert_data_unit(1, "Mbits", "bits") == pytest.approx(10**6)
+    assert converter.convert_data_unit(2, "GBytes", "Gbits") == pytest.approx(2 * 8 * 2**30 / 10**9)
+
+
+def test_converterhelper_data_unit_is_symmetric_for_same_unit():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    for unit in ("bits", "Bytes", "Kbits/sec", "GBytes/s", "Pbits", "Ebytes/sec", "Zbits", "Jbytes"):
+        assert converter.convert_data_unit(12.5, unit, unit) == pytest.approx(12.5)
+
+
+def test_converterhelper_data_unit_decimal_bytes():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    assert converter.convert_data_unit(1, "KBytes", "Bytes", binary_bytes=False) == pytest.approx(1000)
+    assert converter.convert_data_unit(1, "KBytes", "Bytes", binary_bytes=True) == pytest.approx(1024)
+    assert converter.convert_data_unit(1, "Mbits", "bits", binary_bytes=False) == pytest.approx(10**6)
+
+
+def test_converterhelper_data_unit_ignores_case_and_accepts_aliases():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    assert converter.convert_data_unit(1, "mbits/sec", "kbits/s") == pytest.approx(1000)
+    assert converter.convert_data_unit(1, "MBYTES", "kbyte") == pytest.approx(1024)
+    assert converter.convert_data_unit(8, "bit", "byte") == pytest.approx(1)
+
+
+def test_converterhelper_data_unit_none_value_is_passed_through():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    assert converter.convert_data_unit(None, "Bytes", "MBytes") is None
+
+
+def test_converterhelper_data_unit_zero_value():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    assert converter.convert_data_unit(0, "Bytes/sec", "Mbits/sec") == 0
+
+
+def test_converterhelper_data_unit_wrong_unit():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    for wrong_unit in ("furlongs", "", "Mbits/min", "Qbits", "Mbits/sec/sec", "M"):
+        with pytest.raises(ValueError):
+            converter.convert_data_unit(1, wrong_unit, "bits")
+        with pytest.raises(ValueError):
+            converter.convert_data_unit(1, "bits", wrong_unit)
+
+
+def test_converterhelper_data_unit_validates_units_when_value_is_none():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    with pytest.raises(ValueError):
+        converter.convert_data_unit(None, "Bytes", "furlongs")
+
+
+def test_converterhelper_data_unit_rejects_size_to_rate_conversion():
+    from moler.util.converterhelper import ConverterHelper
+    converter = ConverterHelper.get_converter_helper()
+    with pytest.raises(ValueError):
+        converter.convert_data_unit(1, "Bytes", "Mbits/sec")
+    with pytest.raises(ValueError):
+        converter.convert_data_unit(1, "Bytes/sec", "MBytes")
+
+
 def test_converterhelper_number_wrong_format():
     from moler.util.converterhelper import ConverterHelper
     converter = ConverterHelper.get_converter_helper()

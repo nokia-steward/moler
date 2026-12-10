@@ -626,6 +626,48 @@ class Iperf2(GenericUnixCommand, Publisher):
             self.break_cmd()  # send Ctrl-C once more
             raise ParsingDone
 
+    def final_bandwidth(self, unit="Mbits/sec", connection=None):
+        """
+        Bandwidth of the final report (interval 0 - max) recalculated to requested unit.
+
+        With -P the final report is the [SUM] one, so it is the only report of the command.
+
+        :param unit: any rate unit supported by ConverterHelper.convert_data_unit, e.g. Kbits/sec, MBytes/sec
+        :param connection: key of report connection; needed only if command has more than one report (--dualtest)
+        :return: bandwidth as float or None if there is no final report (yet)
+        :raise ValueError: on unsupported unit or if more than one report exists and connection is not selected
+        """
+        report = self._get_final_report(connection)
+        bandwidth = None if report is None else report["Bandwidth"]
+        return self._converter_helper.convert_data_unit(bandwidth, "Bytes/sec", unit)
+
+    def total_transfer(self, unit="MBytes", connection=None):
+        """
+        Transfer of the final report (interval 0 - max) recalculated to requested unit.
+
+        :param unit: any size unit supported by ConverterHelper.convert_data_unit, e.g. KBytes, Mbits
+        :param connection: key of report connection; needed only if command has more than one report (--dualtest)
+        :return: transfer as float or None if there is no final report (yet)
+        :raise ValueError: on unsupported unit or if more than one report exists and connection is not selected
+        """
+        report = self._get_final_report(connection)
+        transfer = None if report is None else report["Transfer"]
+        return self._converter_helper.convert_data_unit(transfer, "Bytes", unit)
+
+    def _get_final_report(self, connection):
+        reports = {
+            name: record["report"]
+            for name, record in self.current_ret["CONNECTIONS"].items()
+            if isinstance(record, dict) and "report" in record
+        }
+        if connection is not None:
+            return reports.get(connection)
+        if len(reports) > 1:
+            raise ValueError(
+                f"Found {len(reports)} final reports: {list(reports)}. Pass 'connection' to select one."
+            )
+        return next(iter(reports.values()), None)
+
     # iperf version 2.0.12 (25 June 2018) pthreads
     _re_version = re.compile(r"iperf\S*(\s+version)?\s+(?P<VERSION>\d.*\S)\s*$")
 

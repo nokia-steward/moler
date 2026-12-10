@@ -571,6 +571,85 @@ xyz@debian:~$"""
     assert iperf_cmd._cmd_output_started is True
 
 
+def _run_iperf2(buffer_connection, name):
+    from moler.cmd.unix import iperf2
+    output = getattr(iperf2, f"COMMAND_OUTPUT_{name}")
+    kwargs = getattr(iperf2, f"COMMAND_KWARGS_{name}")
+    buffer_connection.remote_inject_response([output])
+    iperf_cmd = iperf2.Iperf2(connection=buffer_connection.moler_connection, **kwargs)
+    iperf_cmd()
+    return iperf_cmd
+
+
+def test_iperf_final_bandwidth_in_requested_unit(buffer_connection):
+    # final report: 222 Mbits/sec
+    iperf_cmd = _run_iperf2(buffer_connection, "basic_client")
+    assert iperf_cmd.final_bandwidth() == pytest.approx(222.0)
+    assert iperf_cmd.final_bandwidth(unit="Mbits/sec") == pytest.approx(222.0)
+    assert iperf_cmd.final_bandwidth(unit="Kbits/sec") == pytest.approx(222000.0)
+    assert iperf_cmd.final_bandwidth(unit="bits/sec") == pytest.approx(222e6)
+    assert iperf_cmd.final_bandwidth(unit="MBytes/sec") == pytest.approx(27750000 / 2**20)
+
+
+def test_iperf_total_transfer_in_requested_unit(buffer_connection):
+    # final report: 265 MBytes
+    iperf_cmd = _run_iperf2(buffer_connection, "basic_client")
+    assert iperf_cmd.total_transfer() == pytest.approx(265.0)
+    assert iperf_cmd.total_transfer(unit="MBytes") == pytest.approx(265.0)
+    assert iperf_cmd.total_transfer(unit="KBytes") == pytest.approx(265.0 * 1024)
+    assert iperf_cmd.total_transfer(unit="Bytes") == pytest.approx(265.0 * 2**20)
+
+
+def test_iperf_final_report_accessors_delegate_to_generic_unit_conversion(buffer_connection):
+    # final report: 222 Mbits/sec, 265 MBytes
+    iperf_cmd = _run_iperf2(buffer_connection, "basic_client")
+    assert iperf_cmd.final_bandwidth(unit="Gbits/sec") == pytest.approx(0.222)
+    assert iperf_cmd.total_transfer(unit="Mbits") == pytest.approx(265.0 * 2**20 * 8 / 10**6)
+    assert iperf_cmd.total_transfer(unit="GBytes") == pytest.approx(265.0 / 1024)
+
+
+def test_iperf_final_report_accessors_reject_unknown_unit(buffer_connection):
+    iperf_cmd = _run_iperf2(buffer_connection, "basic_client")
+    with pytest.raises(ValueError):
+        iperf_cmd.final_bandwidth(unit="furlongs")
+    with pytest.raises(ValueError):
+        iperf_cmd.total_transfer(unit="Mbits/sec")
+
+
+def test_iperf_final_report_accessors_validate_unit_before_looking_for_report(buffer_connection):
+    iperf_cmd = Iperf2(connection=buffer_connection.moler_connection, options="-c 10.1.1.1")
+    with pytest.raises(ValueError):
+        iperf_cmd.final_bandwidth(unit="furlongs")
+    with pytest.raises(ValueError):
+        iperf_cmd.total_transfer(unit="furlongs")
+
+
+def test_iperf_final_report_accessors_need_connection_for_multiple_reports(buffer_connection):
+    iperf_cmd = _run_iperf2(buffer_connection, "bidirectional_udp_client")
+    with pytest.raises(ValueError):
+        iperf_cmd.final_bandwidth()
+    with pytest.raises(ValueError):
+        iperf_cmd.total_transfer()
+    connection = ("192.168.0.10", "5016@192.168.0.12")
+    # 5000 Kbits/sec, 3664 KBytes
+    assert iperf_cmd.final_bandwidth(unit="Kbits/sec", connection=connection) == pytest.approx(5000.0)
+    assert iperf_cmd.total_transfer(unit="KBytes", connection=connection) == pytest.approx(3664.0)
+    assert iperf_cmd.final_bandwidth(connection=("10.0.0.1", "1@10.0.0.2")) is None
+
+
+def test_iperf_final_report_accessors_use_sum_report_of_parallel_client(buffer_connection):
+    # [SUM] final report: 266 Mbits/sec, 344 MBytes
+    iperf_cmd = _run_iperf2(buffer_connection, "multiple_connections")
+    assert iperf_cmd.final_bandwidth(unit="Mbits/sec") == pytest.approx(266.0)
+    assert iperf_cmd.total_transfer(unit="MBytes") == pytest.approx(344.0)
+
+
+def test_iperf_final_report_accessors_return_none_when_no_report(buffer_connection):
+    iperf_cmd = Iperf2(connection=buffer_connection.moler_connection, options="-c 10.1.1.1")
+    assert iperf_cmd.final_bandwidth() is None
+    assert iperf_cmd.total_transfer() is None
+
+
 @pytest.fixture
 def command_output_and_expected_result_on_bind_failed():
     output = """xyz@debian>iperf -s
