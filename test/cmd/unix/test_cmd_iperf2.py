@@ -644,6 +644,19 @@ def test_iperf_final_report_accessors_use_sum_report_of_parallel_client(buffer_c
     assert iperf_cmd.total_transfer(unit="MBytes") == pytest.approx(344.0)
 
 
+def test_iperf_final_report_accessors_return_none_when_report_lacks_the_key(buffer_connection):
+    iperf_cmd = _run_iperf2(buffer_connection, "basic_client")
+    report = iperf_cmd.current_ret["CONNECTIONS"][("192.168.0.102", "5001@192.168.0.100")]["report"]
+    del report["Bandwidth"]
+    del report["Transfer"]
+    assert iperf_cmd.final_bandwidth() is None
+    assert iperf_cmd.total_transfer() is None
+    with pytest.raises(ValueError):
+        iperf_cmd.final_bandwidth(unit="furlongs")
+    with pytest.raises(ValueError):
+        iperf_cmd.total_transfer(unit="furlongs")
+
+
 def test_iperf_final_report_accessors_return_none_when_no_report(buffer_connection):
     iperf_cmd = Iperf2(connection=buffer_connection.moler_connection, options="-c 10.1.1.1")
     assert iperf_cmd.final_bandwidth() is None

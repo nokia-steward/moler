@@ -65,6 +65,11 @@ class Iperf2(GenericUnixCommand, Publisher):
 
     """
 
+    # Keys of the final report holding the rate and the transfer (both normalized to Bytes/sec and Bytes).
+    # Subclasses reporting under other names (iperf3 uses Bitrate) override them.
+    _report_rate_key = "Bandwidth"
+    _report_transfer_key = "Transfer"
+
     def __init__(
         self, connection, options, prompt=None, newline_chars=None, runner=None
     ):
@@ -634,11 +639,10 @@ class Iperf2(GenericUnixCommand, Publisher):
 
         :param unit: any rate unit supported by ConverterHelper.convert_data_unit, e.g. Kbits/sec, MBytes/sec
         :param connection: key of report connection; needed only if command has more than one report (--dualtest)
-        :return: bandwidth as float or None if there is no final report (yet)
+        :return: bandwidth as float or None if there is no final report (yet) or it has no rate
         :raise ValueError: on unsupported unit or if more than one report exists and connection is not selected
         """
-        report = self._get_final_report(connection)
-        bandwidth = None if report is None else report["Bandwidth"]
+        bandwidth = self._get_final_report_value(self._report_rate_key, connection)
         return self._converter_helper.convert_data_unit(bandwidth, "Bytes/sec", unit)
 
     def total_transfer(self, unit="MBytes", connection=None):
@@ -647,12 +651,15 @@ class Iperf2(GenericUnixCommand, Publisher):
 
         :param unit: any size unit supported by ConverterHelper.convert_data_unit, e.g. KBytes, Mbits
         :param connection: key of report connection; needed only if command has more than one report (--dualtest)
-        :return: transfer as float or None if there is no final report (yet)
+        :return: transfer as float or None if there is no final report (yet) or it has no transfer
         :raise ValueError: on unsupported unit or if more than one report exists and connection is not selected
         """
-        report = self._get_final_report(connection)
-        transfer = None if report is None else report["Transfer"]
+        transfer = self._get_final_report_value(self._report_transfer_key, connection)
         return self._converter_helper.convert_data_unit(transfer, "Bytes", unit)
+
+    def _get_final_report_value(self, key, connection):
+        report = self._get_final_report(connection)
+        return None if report is None else report.get(key)
 
     def _get_final_report(self, connection):
         reports = {

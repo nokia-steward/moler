@@ -59,6 +59,8 @@ class Iperf3(Iperf2):
 
     """
 
+    _report_rate_key = "Bitrate"
+
     def __init__(self, connection, options, prompt=None, newline_chars=None, runner=None):
         """
         Create iperf3 command

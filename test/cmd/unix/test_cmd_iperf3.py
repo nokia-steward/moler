@@ -539,3 +539,74 @@ iperf: option requires an argument -- i
 xyz@debian>"""
     result = dict()
     return output, result
+
+
+def _run_iperf3(buffer_connection, name):
+    from moler.cmd.unix import iperf3
+    output = getattr(iperf3, f"COMMAND_OUTPUT_{name}")
+    kwargs = getattr(iperf3, f"COMMAND_KWARGS_{name}")
+    buffer_connection.remote_inject_response([output])
+    iperf_cmd = iperf3.Iperf3(connection=buffer_connection.moler_connection, **kwargs)
+    iperf_cmd()
+    return iperf_cmd
+
+
+def test_iperf_final_bandwidth_reads_bitrate_of_client_report(buffer_connection):
+    # final (sender) report: 29.1 GBytes, 25.0 Gbits/sec
+    iperf_cmd = _run_iperf3(buffer_connection, "basic_client")
+    assert iperf_cmd.final_bandwidth() == pytest.approx(25000.0)
+    assert iperf_cmd.final_bandwidth(unit="Gbits/sec") == pytest.approx(25.0)
+    assert iperf_cmd.final_bandwidth(unit="MBytes/sec") == pytest.approx(3125000000 / 2**20)
+
+
+def test_iperf_total_transfer_reads_transfer_of_client_report(buffer_connection):
+    iperf_cmd = _run_iperf3(buffer_connection, "basic_client")
+    assert iperf_cmd.total_transfer(unit="Bytes") == pytest.approx(31245887078)
+    assert iperf_cmd.total_transfer(unit="GBytes") == pytest.approx(31245887078 / 2**30)
+    assert iperf_cmd.total_transfer() == pytest.approx(31245887078 / 2**20)
+
+
+def test_iperf_final_report_accessors_read_receiver_report_of_server(buffer_connection):
+    # final (receiver) report: 1321205 Bytes, 131250 Bytes/sec
+    iperf_cmd = _run_iperf3(buffer_connection, "basic_server")
+    assert iperf_cmd.final_bandwidth(unit="Bytes/sec") == pytest.approx(131250)
+    assert iperf_cmd.total_transfer(unit="Bytes") == pytest.approx(1321205)
+
+
+def test_iperf_final_report_accessors_use_sum_report_of_parallel_client(buffer_connection):
+    iperf_cmd = _run_iperf3(buffer_connection, "multiple_connections")
+    assert iperf_cmd.final_bandwidth(unit="Bytes/sec") == pytest.approx(2787500000)
+    assert iperf_cmd.total_transfer(unit="Bytes") == pytest.approx(27917287424)
+
+
+def test_iperf_final_report_accessors_read_udp_client_report(buffer_connection):
+    iperf_cmd = _run_iperf3(buffer_connection, "udp_client_params")
+    assert iperf_cmd.final_bandwidth(unit="Bytes/sec") == pytest.approx(627500)
+    assert iperf_cmd.total_transfer(unit="Bytes") == pytest.approx(3764387)
+
+
+def test_iperf_final_report_accessors_return_none_when_no_report(buffer_connection):
+    iperf_cmd = Iperf3(connection=buffer_connection.moler_connection, options="-c 10.1.1.1")
+    assert iperf_cmd.final_bandwidth() is None
+    assert iperf_cmd.total_transfer() is None
+
+
+def test_iperf_final_report_accessors_return_none_when_report_lacks_the_key(buffer_connection):
+    iperf_cmd = _run_iperf3(buffer_connection, "basic_client")
+    report = iperf_cmd.current_ret["CONNECTIONS"][("127.0.0.1", "5201@127.0.0.1")]["report"]
+    del report["Bitrate"]
+    del report["Transfer"]
+    assert iperf_cmd.final_bandwidth() is None
+    assert iperf_cmd.total_transfer() is None
+    with pytest.raises(ValueError):
+        iperf_cmd.final_bandwidth(unit="furlongs")
+    with pytest.raises(ValueError):
+        iperf_cmd.total_transfer(unit="furlongs")
+
+
+def test_iperf_final_report_accessors_reject_unknown_unit(buffer_connection):
+    iperf_cmd = _run_iperf3(buffer_connection, "basic_client")
+    with pytest.raises(ValueError):
+        iperf_cmd.final_bandwidth(unit="furlongs")
+    with pytest.raises(ValueError):
+        iperf_cmd.total_transfer(unit="Mbits/sec")
