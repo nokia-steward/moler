@@ -45,6 +45,12 @@ class ConverterHelper:
         "j": 1000 * 1000 * 1000 * 1000 * 1000 * 1000 * 1000 * 1000,
     }
 
+    # examples of matched units: bits, Kbits/sec, MBytes, GBytes/s
+    _re_data_unit = re.compile(
+        r"^(?P<PREFIX>[kmgtpezj]?)(?P<BASE>bits?|bytes?)(?:/(?P<TIME>s|sec))?$",
+        re.IGNORECASE,
+    )
+
     _seconds_multipliers = {
         "h": 3600,
         "m": 60,
@@ -277,6 +283,51 @@ class ConverterHelper:
                     f"Unsupported unit '{value_unit}' in passed value: '{str_bytes}'"
                 )
         return value_in_bytes, value_in_units, value_unit
+
+    def convert_data_unit(self, value, from_unit, to_unit, binary_bytes=True):
+        """
+        Method to convert size or rate between bit and byte units, e.g. 'Bytes/sec' to 'Mbits/sec'.
+
+        Bit units use decimal prefixes (1 Mbits == 1000 * 1000 bits). Byte units use binary prefixes
+        (1 MBytes == 1024 * 1024 Bytes) unless binary_bytes is False. This is the convention of iperf
+        and of most networking tools. Units are case insensitive, rate units end with '/s' or '/sec'.
+        :param value: numeric value in from_unit or None
+        :param from_unit: unit of value, e.g. 'KBytes', 'Mbits/sec'
+        :param to_unit: unit of returned value; must be of the same kind (size or rate) as from_unit
+        :param binary_bytes: If True then byte units use binary multipliers, if False then decimal
+        :return: float value in to_unit or None if value is None (units are validated anyway)
+        :raise ValueError: on unsupported unit or on conversion between size and rate
+        """
+        from_bits, from_is_rate = self._parse_data_unit(from_unit, binary_bytes)
+        to_bits, to_is_rate = self._parse_data_unit(to_unit, binary_bytes)
+        if from_is_rate != to_is_rate:
+            raise ValueError(
+                f"Cannot convert '{from_unit}' to '{to_unit}': size and rate units are incompatible"
+            )
+        if value is None:
+            return None
+        return value * from_bits / to_bits
+
+    @staticmethod
+    def _parse_data_unit(unit, binary_bytes):
+        """
+        :return: 2 values: number of bits in one unit, True if unit is a rate (per second)
+        """
+        m = re.match(ConverterHelper._re_data_unit, unit)
+        if m is None:
+            raise ValueError(
+                f"Unsupported unit '{unit}'. Expected bits or Bytes with optional prefix and optional '/sec', "
+                "e.g. 'Kbits/sec', 'MBytes'"
+            )
+        prefix = m.group("PREFIX").lower() or "b"
+        if m.group("BASE").lower().startswith("bit"):
+            bits = ConverterHelper._dec_multipliers[prefix]
+        else:
+            multipliers = ConverterHelper._binary_multipliers
+            if not binary_bytes:
+                multipliers = ConverterHelper._dec_multipliers
+            bits = 8 * multipliers[prefix]
+        return bits, m.group("TIME") is not None
 
     def to_seconds_str(self, str_time):
         """
