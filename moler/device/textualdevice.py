@@ -667,12 +667,14 @@ class TextualDevice(AbstractDevice):
         :param keep_state: if True and state is changed without goto_state then device tries to change state to state
          defined by goto_state.
         :param timeout_multiply: how many times multiply passed timeout to get final timeout.
-        :param sleep_after_change: Time in seconds to sleep after state change.
+        :param sleep_after_changed_state: Time in seconds to sleep after state change.
         :return: None
         :raise: DeviceChangeStateFailure if cannot change the state of device.
         """
         self._sleep_after_state_change = sleep_after_changed_state
         self._kept_state = None
+        # Explicit goto_state overrides states queued earlier for background goto_state (keep_state recovery).
+        self._drop_queued_states()
         if not self.has_established_connection():
             self.establish_connection()
         if self.current_state == state:
@@ -680,7 +682,6 @@ class TextualDevice(AbstractDevice):
                 self._kept_state = state
             return
 
-        self._queue_states.empty()
         self._goto_state_execute(
             dest_state=state,
             keep_state=keep_state,
@@ -858,6 +859,16 @@ class TextualDevice(AbstractDevice):
                     is_timeout = True
         if self._background_goto_aborted():
             return
+        if not is_dest_state:
+            exc = DeviceChangeStateFailure(
+                device=self.__class__.__name__,
+                exception=f"Timeout {final_timeout:.2f} s passed while going to state '{dest_state}'. Device stopped"
+                          f" in state '{self.current_state}' after {time.monotonic() - start_time:.2f} s.",
+                device_name=self.name,
+            )
+            if log_stacktrace_on_fail:
+                self._log(logging.ERROR, exc)
+            raise exc
         if self._sleep_after_state_change is not None and self._sleep_after_state_change > 0:
             time.sleep(self._sleep_after_state_change)
         if keep_state:
@@ -926,7 +937,7 @@ class TextualDevice(AbstractDevice):
     ):
         entered_state = False
         retrying = 0
-        while retrying <= rerun and (not entered_state) and (self.current_state is not next_state):
+        while retrying <= rerun and (not entered_state) and (self.current_state != next_state):
             try:
                 change_state_method(self.current_state, next_state, timeout=timeout)
                 entered_state = True

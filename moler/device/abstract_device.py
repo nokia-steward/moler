@@ -87,8 +87,9 @@ class AbstractDevice(metaclass=abc.ABCMeta):
         rerun=0,
         send_enter_after_changed_state=False,
         log_stacktrace_on_fail=True,
-        keep_state=True,
-        sleep_after_change=0.5
+        keep_state=False,
+        timeout_multiply=1.0,
+        sleep_after_changed_state=0.5,
     ):
         """
         Goes to state.
@@ -100,8 +101,10 @@ class AbstractDevice(metaclass=abc.ABCMeta):
         :param log_stacktrace_on_fail: Set True to log exceptions if command to enter state failed.
         :param keep_state: if True and state is changed without goto_state then device tries to change state to state
          defined by goto_state.
-        :param sleep_after_change: Time in seconds to sleep after state change.
+        :param timeout_multiply: how many times multiply passed timeout to get final timeout.
+        :param sleep_after_changed_state: Time in seconds to sleep after state change.
         :return: None
+        :raise: DeviceChangeStateFailure if cannot change the state of device.
         """
 
     @abc.abstractmethod
