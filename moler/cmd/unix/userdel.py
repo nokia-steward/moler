@@ -80,15 +80,67 @@ class Userdel(GenericUnixCommand):
     )
 
     def _parse_line_with_force_option(self, line):
-        if self.options:
-            if self.options.find("-f") or self.options.find("--force"):
-                if self._regex_helper.search_compiled(
-                    Userdel._re_command_error_user_used, line
-                ):
-                    self.current_ret["RESULT"].append(
-                        f"User {self._regex_helper.group('USER')} currently used by process {self._regex_helper.group('PROCESS')} was deleted"
-                    )
-                    raise ParsingDone
+        if self._is_force_option():
+            if self._regex_helper.search_compiled(
+                Userdel._re_command_error_user_used, line
+            ):
+                self.current_ret["RESULT"].append(
+                    f"User {self._regex_helper.group('USER')} currently used by process {self._regex_helper.group('PROCESS')} was deleted"
+                )
+                raise ParsingDone
+
+    def _is_force_option(self):
+        """
+        Checks if options contain force option: -f, --force or -f in group of short options (for example -rf).
+
+        :return: True if force option is in options, False otherwise.
+        """
+        if not self.options:
+            return False
+        short_options_with_argument = ("R", "P")  # -R CHROOT_DIR, -P PREFIX_DIR.
+        long_options_with_argument = ("--root", "--prefix")
+        skip_next = False
+        for option in self.options.split():
+            if skip_next:  # Argument of previous option.
+                skip_next = False
+                continue
+            if option == "--":  # End of options.
+                break
+            if option.startswith("--"):
+                long_option = Userdel._match_long_option(option)
+                if long_option is None:  # Unknown or ambiguous: userdel fails with usage, nothing is deleted.
+                    return False
+                if long_option == "--force":
+                    return True
+                if long_option in long_options_with_argument and "=" not in option:
+                    skip_next = True  # Argument is the next token.
+            elif option.startswith("-"):
+                for index, short_option in enumerate(option[1:], start=1):
+                    if short_option == "f":
+                        return True
+                    if short_option in short_options_with_argument:
+                        # Rest of the group is the argument, or the next token if this is the last char.
+                        skip_next = index == len(option) - 1
+                        break
+        return False
+
+    _long_options = ("--force", "--help", "--remove", "--root", "--prefix", "--selinux-user")
+
+    @staticmethod
+    def _match_long_option(option):
+        """
+        Resolves long option like getopt_long does: exact name or unambiguous prefix (for example --forc).
+
+        :param option: long option from command line, may contain =value.
+        :return: full name of long option or None if option is unknown or ambiguous.
+        """
+        name = option.split("=", 1)[0]
+        if name in Userdel._long_options:
+            return name
+        matches = [long_option for long_option in Userdel._long_options if long_option.startswith(name)]
+        if len(matches) == 1:
+            return matches[0]
+        return None
 
 
 COMMAND_OUTPUT = """xyz@debian:~$ userdel tmp_user

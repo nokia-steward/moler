@@ -228,6 +228,73 @@ def test_background_goto_state_stops_between_hops_after_remove(buffer_connection
         dev.remove()
 
 
+@pytest.mark.parametrize("dest_state", ["NOT_CONNECTED", "UNIX_LOCAL"])  # Already in state / real change.
+def test_goto_state_drops_states_queued_for_background_goto_state(buffer_connection, dest_state):
+    from moler.device.unixlocal import UnixLocal
+    dev = UnixLocal(io_connection=buffer_connection, name=f"GOTO_DROPS_QUEUE_{dest_state}")
+    for queued_state in ["UNIX_LOCAL_ROOT", "UNIX_LOCAL"]:
+        dev._queue_states.put({
+            "dest_state": queued_state, "keep_state": True, "timeout": 5, "rerun": 0,
+            "send_enter_after_changed_state": False, "log_stacktrace_on_fail": False,
+            "queue_if_goto_state_in_another_thread": False, "ignore_exceptions": True,
+        })
+    try:
+        assert "NOT_CONNECTED" == dev.current_state
+        with mock.patch.object(dev, "has_established_connection", return_value=True), \
+                mock.patch.object(dev, "_goto_state_execute") as goto_state_execute:
+            dev.goto_state(state=dest_state, sleep_after_changed_state=0)
+        assert dev._queue_states.empty()
+        assert (dest_state != "NOT_CONNECTED") == goto_state_execute.called
+    finally:
+        dev.remove()
+
+
+def test_trigger_change_state_loop_compares_states_by_value(buffer_connection):
+    from moler.device.unixlocal import UnixLocal
+    dev = UnixLocal(io_connection=buffer_connection, name="COMPARE_STATES_BY_VALUE")
+    dev.SM.set_state(state="UNIX_LOCAL")
+    next_state = "".join(["UNIX", "_LOCAL"])  # Equal to current state but a different object.
+    assert next_state is not dev.current_state
+    change_state_method = mock.Mock()
+    try:
+        dev._trigger_change_state_loop(
+            rerun=0, next_state=next_state, change_state_method=change_state_method, timeout=1,
+            log_stacktrace_on_fail=False, send_enter_after_changed_state=False,
+        )
+        assert not change_state_method.called
+    finally:
+        dev.remove()
+
+
+def test_goto_state_raises_when_timeout_passes_before_dest_state(buffer_connection):
+    import time
+    from moler.device.unixlocal import UnixLocal
+    from moler.exceptions import DeviceChangeStateFailure
+    dev = UnixLocal(io_connection=buffer_connection, name="GOTO_TIMEOUT_BETWEEN_HOPS")
+    dev._sleep_after_state_change = 0
+    hops = []
+
+    def trigger_change_state(**kwargs):
+        hops.append(kwargs["next_state"])
+        time.sleep(0.05)  # The first hop consumes whole timeout.
+        dev.SM.set_state(state=kwargs["next_state"])
+
+    try:
+        with mock.patch.object(dev, "_get_next_state", return_value="UNIX_LOCAL"), \
+                mock.patch.object(dev, "_trigger_change_state", side_effect=trigger_change_state):
+            with pytest.raises(DeviceChangeStateFailure) as err:
+                dev._goto_state_to_run_in_try(
+                    dest_state="UNIX_LOCAL_ROOT", keep_state=True, timeout=0.01, rerun=0,
+                    send_enter_after_changed_state=False, log_stacktrace_on_fail=False, timeout_multiply=1.0,
+                )
+        assert ["UNIX_LOCAL"] == hops
+        assert "UNIX_LOCAL_ROOT" in str(err.value)
+        assert "UNIX_LOCAL" == dev.current_state
+        assert dev._kept_state is None
+    finally:
+        dev.remove()
+
+
 def test_device_remove_cancels_observers_to_stop_busy_goto_state_thread(buffer_connection):
     import threading
     import time
