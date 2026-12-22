@@ -8,6 +8,7 @@ import errno
 import fcntl
 import logging
 import os
+import select
 import shlex
 import struct
 import sys
@@ -177,13 +178,45 @@ class PtyProcessUnicodeNotFork:
             else:
                 data_bytes = data
 
-            # Write data to the pty master
-            written = os.write(self.fd, data_bytes)
-            return written
+            # Write all data to the pty master (fd is O_NONBLOCK, so handle partial writes and EAGAIN)
+            return self._write_all(data_bytes)
         except OSError as e:
             if e.errno == errno.EIO:  # Input/output error - process might be dead
                 self.close(force=True)
                 self._closed = True
+            raise
+
+    def _write_all(self, data_bytes: bytes) -> int:
+        """Write all bytes to the non-blocking pty master."""
+        view = memoryview(data_bytes)
+        total_written = 0
+        while total_written < len(view):
+            if self._closed or self.fd < 0:
+                raise MolerException("Cannot write to closed pty process")
+            try:
+                written = os.write(self.fd, view[total_written:])
+            except OSError as exc:
+                if exc.errno in (errno.EAGAIN, errno.EWOULDBLOCK):
+                    self._wait_until_writable()
+                    continue
+                if exc.errno == errno.EINTR:
+                    continue
+                raise
+            if written == 0:
+                raise MolerException("Write to pty master returned 0 bytes")
+            total_written += written
+        return total_written
+
+    def _wait_until_writable(self, timeout: float = 0.1) -> None:
+        """Wait briefly for the pty master fd to become writable."""
+        fd = self.fd
+        if self._closed or fd < 0:
+            raise MolerException("Cannot write to closed pty process")
+        try:
+            select.select([], [fd], [], timeout)
+        except (OSError, ValueError) as exc:
+            if self._closed or self.fd < 0:
+                raise MolerException("Cannot write to closed pty process") from exc
             raise
 
     def read(self, size: int) -> str:

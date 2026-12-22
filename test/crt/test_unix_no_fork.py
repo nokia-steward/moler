@@ -231,6 +231,26 @@ def test_ps_ef(unix_terminal):
     assert matched > diff
 
 
+def test_tee_large_content(unix_terminal):
+    unix = unix_terminal
+    lines = [f"line_{i:04d}_" + "x" * 35 for i in range(750)]
+    payload = "\n".join(lines)
+    assert len(payload) > 30000
+
+    tmp_file = tempfile.NamedTemporaryFile(delete=False)
+    dst_path = tmp_file.name
+    tmp_file.close()
+    try:
+        cmd_tee = unix.get_cmd(cmd_name="tee", cmd_params={"path": dst_path, "content": payload})
+        cmd_tee(timeout=10)
+        with open(dst_path, "r", encoding="utf-8") as handle:
+            written_lines = handle.read().splitlines()
+        assert written_lines == lines
+    finally:
+        if os.path.exists(dst_path):
+            os.remove(dst_path)
+
+
 @pytest.fixture
 def unix_terminal():
     unix = UnixLocal(io_type='terminal_no_fork', variant='threaded')
